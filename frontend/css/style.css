@@ -8065,6 +8065,17 @@ body.gallery-lightbox-open{overflow:hidden}
 .prize-amount{display:block;font-family:'Poppins',sans-serif;font-size:2.1rem;font-weight:800;margin:.25em 0}
 .prize-extra{font-size:.85rem;opacity:.9}
 .prize-note{margin-top:20px;text-align:center;color:#5c6b84;font-size:.92rem}
+.rp-theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:28px}
+.rp-theme-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;transition:transform .22s ease,box-shadow .22s ease}
+.rp-theme-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-strong)}
+.rp-theme-card h3{margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid #0f9b8e;color:#132a57;font-size:1.02rem}
+.rp-theme-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.rp-theme-card li{position:relative;padding-left:18px;color:var(--muted);font-size:.88rem;line-height:1.45}
+.rp-theme-card li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#0f9b8e}
+.subtopic-hint{margin:10px 0 0;color:var(--muted);font-size:.85rem;font-style:italic}
+#researchPaperSubtopicOptions label.subtopic-free-text{flex-direction:column !important;align-items:stretch !important;gap:6px !important;margin-top:6px !important}
+#researchPaperSubtopicOptions label.subtopic-free-text span{color:var(--text);font-weight:800}
+#researchPaperSubtopicOptions label.subtopic-free-text input{width:100%;font-weight:600}
 @media(max-width:860px){.rp-banner{grid-template-columns:1fr}}
 
 /* ══════════════ ICAIH 2026 Research Book — inline auto-playing flipbook,
