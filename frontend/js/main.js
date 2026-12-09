@@ -117,18 +117,18 @@ navLinks?.querySelectorAll('a').forEach(a => {
   http://192.168.1.101:3000
 */
 const API_BASE = (() => {
-  const hostname = window.location.hostname;
+    const hostname = window.location.hostname;
 
-  if (
-    window.location.protocol === 'file:' ||
-    hostname === 'localhost' ||
-    hostname === '127.0.0.1' ||
-    hostname.startsWith('192.168.')
-  ) {
-    return `http://${hostname === '127.0.0.1' ? 'localhost' : hostname}:3000`;
-  }
+    if (
+        window.location.protocol === 'file:' ||
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
+        hostname.startsWith('192.168.')
+    ) {
+        return `http://${hostname === '127.0.0.1' ? 'localhost' : hostname}:3000`;
+    }
 
-  return 'https://icaih-2026-production.up.railway.app';
+    return 'https://icaih-2026-production.up.railway.app';
 })();
 
 /* ── Inline form messages ── */
@@ -1688,6 +1688,80 @@ const APPLICATION_FIELD_CLASS = {
   'award-nomination': 'award-nomination-fields'
 };
 
+const RESEARCH_PAPER_THEMES = {
+  'AI in Clinical Care': [
+    'AI-Augmented Clinical Decision Making',
+    'AI-Powered Diagnostics & Early Detection',
+    'Precision Medicine & Personalized Care',
+    'Multimodal AI in Healthcare',
+    'AI in Critical Care & Emergency Medicine',
+    'AI in Chronic Disease Management'
+  ],
+  'AI in Pharmaceutical Sciences': [
+    'AI in Drug Discovery & Development',
+    'AI-Driven Clinical Trials',
+    'AI for Pharmacovigilance & Drug Safety',
+    'AI in Medical Affairs & Scientific Communications',
+    'AI for Regulatory Intelligence & Compliance'
+  ],
+  'AI for Public Health & Population Health': [
+    'AI for Disease Surveillance & Outbreak Prediction',
+    'AI for Public Health Decision-Making',
+    'AI for Rural & Underserved Communities',
+    'Population Health Analytics & Predictive Intelligence',
+    'AI for Health Equity'
+  ],
+  'Emerging Frontiers': [
+    'AI & Digital Twins',
+    'AI-Powered Robotics',
+    'Agentic AI in Healthcare',
+    'AI and Longevity Science',
+    'Quantum Computing & AI for Healthcare',
+    'Future of Healthcare in the Age of Artificial General Intelligence (AGI)'
+  ],
+  'AI in Hospitals & Health Systems': [
+    'AI-Enabled Smart Hospitals',
+    'AI for Hospital Operations & Resource Optimization',
+    'AI for Workforce Productivity & Burnout Reduction',
+    'AI in Quality Improvement & Patient Safety'
+  ],
+  'AI for Nursing & Allied Health Professionals': [
+    'AI-Augmented Nursing Practice',
+    'AI for Allied Health Workforce Transformation',
+    'AI-Powered Clinical Training & Simulation',
+    'Future Skills for Healthcare Professionals in the AI Era'
+  ],
+  'AI in Diagnostics': [
+    'AI in Radiology',
+    'AI in Pathology',
+    'AI in Genomics & Precision Diagnostics',
+    'AI in Ophthalmology',
+    'AI in Laboratory Medicine'
+  ],
+  'Generative AI in Healthcare': [
+    'Large Language Models (LLMs) in Healthcare',
+    'Generative AI for Clinicians',
+    'Ambient AI & Clinical Documentation',
+    'AI Agents & Autonomous Healthcare Workflows',
+    'Generative AI for Medical Education & Training',
+    'AI-Powered Knowledge Management'
+  ],
+  'AI for Patients & Consumers': [
+    'AI-Powered Patient Engagement',
+    'Virtual Health Assistants & Digital Humans',
+    'AI in Mental Health & Wellbeing',
+    'AI for Behaviour Change & Preventive Care',
+    'AI for Remote Monitoring & Home Healthcare'
+  ],
+  'Responsible & Trustworthy AI': [
+    'AI Governance in Healthcare',
+    'Ethical AI & Responsible Innovation',
+    'Explainable AI in Clinical Practice',
+    'Bias, Fairness & Transparency in Healthcare AI',
+    'Cybersecurity for AI-Powered Health Systems'
+  ]
+};
+
 function getSafeApplicationType(type) {
   return Object.prototype.hasOwnProperty.call(APPLICATION_LABELS, type) ? type : 'pre-conference-competition';
 }
@@ -1806,6 +1880,7 @@ function setApplicationType(type) {
 
   setInactiveApplicationFields();
   setConditionalOtherFields();
+  renderResearchPaperSubtopics();
   applyApplicationRequiredFields();
   updateApplicationFileMailLinks();
   syncPreConferenceSubmissionTitle();
@@ -1843,6 +1918,74 @@ function validateApplicationFiles(form) {
 function isVisibleApplicationElement(element) {
   if (!element || element.disabled) return false;
   return Boolean(element.offsetParent || element.getClientRects().length);
+}
+
+function renderResearchPaperSubtopics() {
+  const container = document.getElementById('researchPaperSubtopicOptions');
+  const hint = document.getElementById('researchPaperSubtopicHint');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  const themeRadio = document.querySelector('.research-paper-fields input[name="topicTheme"]:checked:not(:disabled)');
+  const theme = themeRadio ? themeRadio.value : '';
+  const subtopics = RESEARCH_PAPER_THEMES[theme];
+
+  const wireSubtopicField = field => {
+    field.addEventListener('input', () => {
+      field.classList.remove('field-error');
+      setConditionalOtherFields();
+      applyApplicationRequiredFields();
+      updateApplicationFileMailLinks();
+    });
+    field.addEventListener('change', () => {
+      field.classList.remove('field-error');
+      setConditionalOtherFields();
+      applyApplicationRequiredFields();
+      updateApplicationFileMailLinks();
+    });
+  };
+
+  if (subtopics) {
+    subtopics.forEach(subtopic => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'topicSubtopic';
+      input.value = subtopic;
+      wireSubtopicField(input);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(` ${subtopic}`));
+      container.appendChild(label);
+    });
+    if (hint) hint.hidden = true;
+  } else {
+    if (theme === 'Other') {
+      const label = document.createElement('label');
+      label.className = 'subtopic-free-text';
+      const span = document.createElement('span');
+      span.textContent = 'Subtopic / Topic Area';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.name = 'topicSubtopic';
+      input.placeholder = 'Specify your subtopic or topic area';
+      wireSubtopicField(input);
+      label.appendChild(span);
+      label.appendChild(input);
+      container.appendChild(label);
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = 'Other theme selected — please specify the subtopic or topic area.';
+      }
+    } else {
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = 'Please select a Research Paper Theme above to view the relevant subtopics.';
+      }
+    }
+  }
+
+  if (typeof applyApplicationRequiredFields === 'function') applyApplicationRequiredFields();
 }
 
 function setConditionalOtherFields() {
@@ -2219,6 +2362,10 @@ document.querySelectorAll('a[href^="mailto:"], [data-file-mail-link]').forEach(l
 
 document.querySelectorAll('input[name="competitionCategory"], input[name="presentationType"], input[name="awardCategory"], input[name="topicTheme"]').forEach(input => {
   input.addEventListener('change', syncPreConferenceSubmissionTitle);
+});
+
+document.querySelectorAll('.research-paper-fields input[name="topicTheme"]').forEach(input => {
+  input.addEventListener('change', renderResearchPaperSubtopics);
 });
 
 document.querySelectorAll('#applicationForm input, #applicationForm select, #applicationForm textarea').forEach(field => {
