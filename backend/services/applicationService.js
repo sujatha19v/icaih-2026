@@ -2,6 +2,7 @@ const path = require('path');
 const ApplicationModel = require('../models/applicationModel');
 const SubmissionLookupModel = require('../models/submissionLookupModel');
 const { sendApplicationEmails } = require('./emailService');
+const RESEARCH_PAPER_THEMES = require('../utils/researchThemes');
 
 const allowedFileTypes = new Set([
   'application/octet-stream',
@@ -108,6 +109,7 @@ function validateApplicationRequiredDetails(body, applicationType) {
       ['participantCategory', 'Applicant category'],
       ['presentationType', 'Presentation type'],
       ['topicTheme', 'Conference theme / topic area'],
+      ['topicSubtopic', 'Research paper subtopic'],
       ['shortDescription', 'Abstract / short summary'],
       ['keywords', 'Keywords'],
       ['correspondingAuthor', 'Primary author name'],
@@ -172,6 +174,17 @@ function validateApplicationRequiredDetails(body, applicationType) {
     const err = new Error('Please specify the topic/theme area.');
     err.status = 400;
     throw err;
+  }
+
+  if (applicationType === 'research-paper') {
+    const theme = cleanWithOther(body, 'topicTheme', 'topicThemeOtherResearch');
+    const subtopic = clean(body.topicSubtopic);
+    const validSubtopics = RESEARCH_PAPER_THEMES[theme];
+    if (validSubtopics && !validSubtopics.includes(subtopic)) {
+      const err = new Error('Please select a valid research paper subtopic for the chosen theme.');
+      err.status = 400;
+      throw err;
+    }
   }
 
   // Individual / Team details removed from the application form.
@@ -251,6 +264,7 @@ const ApplicationService = {
       teamMemberNames: clean(body.teamMemberNames || body.individualMemberName),
       submissionTitle: normalizedSubmissionTitle,
       topicTheme: cleanWithOther(body, 'topicTheme', applicationType === 'research-paper' ? 'topicThemeOtherResearch' : 'topicThemeOther'),
+      topicSubtopic: applicationType === 'research-paper' ? clean(body.topicSubtopic) : null,
       shortDescription: clean(body.shortDescription),
       expectedImpact: clean(body.expectedImpact),
       paperTrack: clean(body.paperTrack),
