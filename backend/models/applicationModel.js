@@ -38,12 +38,12 @@ const ApplicationModel = {
         `INSERT INTO conference_applications
          (ref_id, application_type, full_name, email, mobile, whatsapp, city_state, institution_name,
           department, designation, participant_category, competition_category, participation_type, team_name,
-          team_members_count, team_member_names, submission_title, topic_theme, short_description,
+          team_members_count, team_member_names, submission_title, topic_theme, topic_subtopic, short_description,
           expected_impact, paper_track, presentation_type, abstract_text, keywords, corresponding_author, co_author_names,
           guide_name, preferred_presentation_mode, attend_in_person, file_upload_path,
           file_upload_original_name, id_upload_path, id_upload_original_name, declaration_confirmed, applicant_confirm_name, applicant_confirm_date, applicant_signature, status,
           created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
         [
           refId,
           data.applicationType,
@@ -63,6 +63,7 @@ const ApplicationModel = {
           data.teamMemberNames || null,
           data.submissionTitle,
           data.topicTheme || null,
+          data.topicSubtopic || null,
           data.shortDescription || null,
           data.expectedImpact || null,
           data.paperTrack || null,
