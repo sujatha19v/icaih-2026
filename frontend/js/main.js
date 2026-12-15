@@ -188,11 +188,11 @@ const MYTH_UPI_PAYMENT = {
 };
 
 const EVENT_INFO = {
-  date: '18 July 2026',
+  date: '29 & 30 January 2027',
   time: '9:30 AM – 5:30 PM',
-  venue: 'Anna Centenary Library, Kotturpuram, Chennai',
-  email: 'info@mrtech.co.in',
-  emailHref: 'mailto:info@mrtech.co.in?subject=ICAIH%202026%20Inquiry&body=Dear%20ICAIH%202026%20Team%2C%0D%0A%0D%0A'
+  venue: 'Vellore Institute of Technology (VIT), Chennai Campus, Vandalur – Kelambakkam Road, Chennai – 600 127, Tamil Nadu, India',
+  email: 'Info@icaih.in',
+  emailHref: 'mailto:Info@icaih.in?subject=ICAIH%202027%20Inquiry&body=Dear%20ICAIH%202027%20Team%2C%0D%0A%0D%0A'
 };
 
 const SUCCESS_POPUP_DELAY_MS = 3000;
@@ -2275,9 +2275,9 @@ function updateApplicationFileMailLinks() {
   const suggestedName = `${suggestedBase}.pdf`;
   const finalFileName = getTypedApplicationFileName(suggestedName);
   const formName = APPLICATION_LABELS[applicationType];
-  const subject = `ICAIH 2026 ${formName} - Supporting File - ${finalFileName}`;
+  const subject = `ICAIH 2027 ${formName} - Supporting File - ${finalFileName}`;
   const body = [
-    `Dear ICAIH 2026 Team,`,
+    `Dear ICAIH 2027 Team,`,
     ``,
     `I am sending my supporting file for the ${formName}.`,
     ``,
@@ -2292,12 +2292,12 @@ function updateApplicationFileMailLinks() {
   ].join('\n');
 
   document.querySelectorAll('[data-file-mail-link]').forEach(link => {
-    const mailToUrl = `mailto:divyav16.ai@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const mailToUrl = `mailto:Info@icaih.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     link.href = mailToUrl;
     link.removeAttribute('target');
     link.removeAttribute('rel');
     link.dataset.mailToUrl = mailToUrl;
-    link.setAttribute('aria-label', `Open mail app and send files to divyav16.ai@gmail.com for ${formName}`);
+    link.setAttribute('aria-label', `Open mail app and send files to Info@icaih.in for ${formName}`);
   });
 
   document.querySelectorAll('[data-file-name-format]').forEach(item => {
@@ -2502,7 +2502,7 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
 
     showMessage(
       'applicationMessage',
-      `${result.message || 'Form submitted successfully. Confirmation emails have been sent to the applicant and admin at info@mrtech.co.in.'} Registration ID: ${submittedRefId}`,
+      `${result.message || 'Form submitted successfully. Confirmation emails have been sent to the applicant and conference team.'} Registration ID: ${submittedRefId}`,
       'ok'
     );
 
@@ -2822,14 +2822,14 @@ const ICAIH_CONFERENCE_GALLERY = [{"src":"assets/gallery-curated-2026-v4/gallery
 
   const pages = [
     { title: 'ICAIH 2026', body: 'International Conference on Artificial Intelligence in Healthcare — Research Proceedings. 18 July 2026, Anna Centenary Library, Chennai.' },
-    { title: 'Foreword', body: 'A curated record of ICAIH 2026 — sessions, speakers, competitions and highlights, presented ahead of ICAIH 2027 at Chennai Trade Centre on 27–28 January 2027.' }
+    { title: 'Foreword', body: 'A curated record of ICAIH 2026 — sessions, speakers, competitions and highlights, presented ahead of ICAIH 2027 at Vellore Institute of Technology (VIT), Chennai Campus on 29 & 30 January 2027.' }
   ];
   galleryImages.slice(0, 20).forEach(img => {
     pages.push({ title: 'ICAIH 2026 Highlights', body: img.caption || img.alt || 'Moment from ICAIH 2026.', img: img.src });
   });
   pages.push({ title: 'Looking Ahead — ICAIH 2027', body: 'Research paper submission for ICAIH 2027 is free of cost, closing 12 October 2026. Top research papers receive cash awards of ₹3,00,000 / ₹2,00,000 / ₹1,00,000 plus a compulsory certificate for every participant.' });
   pages.push({ title: 'Acknowledgements', body: 'With thanks to all authors, reviewers, chief guests, speakers and delegates of ICAIH 2026. — Myth Reality Technologies Pvt. Ltd.' });
-  if (pages.length % 2 !== 0) pages.push({ title: 'ICAIH 2027', body: 'See you at Chennai Trade Centre — 27 & 28 January 2027.' });
+  if (pages.length % 2 !== 0) pages.push({ title: 'ICAIH 2027', body: 'See you at Vellore Institute of Technology (VIT), Chennai Campus — 29 & 30 January 2027.' });
 
   const FLIP_MS = 950;
   const AUTO_MS = 5000;
