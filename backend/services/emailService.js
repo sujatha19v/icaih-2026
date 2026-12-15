@@ -4,11 +4,11 @@ const path = require('path');
 
 const EVENT_INFO = {
   title: 'International Conference on Artificial Intelligence in Healthcare',
-  date: '18 July 2026',
+  date: '29 & 30 January 2027',
   time: '9:30 AM – 5:30 PM',
-  venue: 'Anna Centenary Library, Kotturpuram, Chennai',
-  email: 'info@mrtech.co.in',
-  competitionEmail: 'divyav16.ai@gmail.com'
+  venue: 'Vellore Institute of Technology (VIT), Chennai Campus, Vandalur – Kelambakkam Road, Chennai – 600 127, Tamil Nadu, India',
+  email: 'Info@icaih.in',
+  competitionEmail: 'Info@icaih.in'
 };
 
 function escapeHtml(value) {
@@ -416,13 +416,14 @@ function applicationRows(data) {
     [isAward ? 'Award Category' : isResearch ? 'Presentation Type' : 'Competition Category', isAward ? (data.awardCategory || data.competitionCategory || '-') : isResearch ? (data.presentationType || '-') : (data.competitionCategory || '-')],
     ['Title', data.submissionTitle],
     ['Topic / Theme Area', data.topicTheme || '-'],
+    ...(isResearch ? [['Research Paper Subtopic', data.topicSubtopic || '-']] : []),
     ['Keywords', data.keywords || '-'],
     ['Primary / Corresponding Author', data.correspondingAuthor || '-'],
     ['Co-author Name(s)', data.coAuthorNames || '-'],
     ['Guide / Mentor', data.guideName || '-'],
     ['Preferred Presentation Mode', data.preferredPresentationMode || '-'],
     ['Attend In Person', data.attendInPerson || '-'],
-    ['Supporting Documents', 'To be sent directly by email to divyav16.ai@gmail.com if required.'],
+    ['Supporting Documents', 'To be sent directly by email to Info@icaih.in if required.'],
     ['Applicant Confirmation Name', data.applicantConfirmName || '-'],
     ['Applicant Confirmation Date', data.applicantConfirmDate || '-'],
     ['Signature', data.applicantSignature || '-']
