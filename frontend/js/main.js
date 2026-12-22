@@ -3,6 +3,53 @@
    Crowdshaki / Razorpay Dynamic UPI Payment Flow
    ═══════════════════════════════════════════════════════════════ */
 
+/* ── ICAIH 2027 Countdown to 29 January 2027, 09:30 AM IST ── */
+function initHeroCountdown() {
+  const targetDate = new Date('2027-01-29T09:30:00+05:30').getTime();
+  const daysEl = document.getElementById('hero-days');
+  const hoursEl = document.getElementById('hero-hours');
+  const minutesEl = document.getElementById('hero-minutes');
+  const secondsEl = document.getElementById('hero-seconds');
+
+  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) {
+    console.log('Countdown elements not found');
+    return;
+  }
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      daysEl.textContent = 'ICAIH';
+      hoursEl.textContent = '2027';
+      minutesEl.textContent = 'IS';
+      secondsEl.textContent = 'LIVE';
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    daysEl.textContent = String(days).padStart(3, '0');
+    hoursEl.textContent = String(hours).padStart(2, '0');
+    minutesEl.textContent = String(minutes).padStart(2, '0');
+    secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+}
+
+// Initialize countdown when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeroCountdown);
+} else {
+  initHeroCountdown();
+}
+
 /* ── ICAIH 2026 countdown removed: the 2026 conference is completed. ── */
 
 
@@ -759,6 +806,7 @@ function openManualUpiPayment() {
   openUpiAppChooser({ upiUrl, amount: details.feeAmount, purpose: 'Registration', messageId: 'registrationMessage' });
 }
 function updateRegistrationPaymentUI({ keepPayment = false } = {}) {
+  if (!document.getElementById('registrationRole')) return;
   const role = document.getElementById('registrationRole')?.value || 'Delegate';
   const bulkBox = document.getElementById('bulkBookingBox');
   const studentCount = document.getElementById('studentCount');
@@ -1302,7 +1350,7 @@ function openSuccessModal(formData, refId, emailStatus) {
   if (noteEl) {
     noteEl.textContent =
       emailStatus ||
-      'Registration saved. Payment will be verified by the admin team.';
+      'Registration saved successfully.';
   }
 
   const eventInfoEl = modal.querySelector('.success-event-info');
@@ -1402,11 +1450,20 @@ function openCompetitionClosedModal() {
 
 function resetRegistrationFormState(form) {
   form.reset();
-  form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea').forEach(field => {
-    if (!field.readOnly) field.value = '';
+  form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select').forEach(field => {
+    if (!field.readOnly && field.type !== 'hidden') field.value = '';
+  });
+  form.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(field => {
+    field.checked = false;
+  });
+  form.querySelectorAll('.registration-other-field').forEach(field => {
+    field.hidden = true;
+    const control = field.querySelector('input, select, textarea');
+    if (control) control.value = '';
   });
   form.querySelectorAll('.field-error').forEach(field => field.classList.remove('field-error'));
-  resetPaymentProof();
+  showMessage('registrationMessage', '', '');
+  showRegistrationStep(0, { scroll: false });
   updateRegistrationPaymentUI();
 }
 
@@ -1423,83 +1480,177 @@ function resetApplicationFormState(form, applicationType = 'pre-conference-compe
   updateApplicationFileMailLinks();
 }
 
-/* ── Registration form submit ── */
-document.getElementById('registrationForm')?.addEventListener('submit', async e => {
-  e.preventDefault();
+/* ── ICAIH & MEDUSYNAPSE 2027 registration wizard ── */
+const REGISTRATION_WIZARD_VERSION = 'icaih-medusynapse-2027';
+const registrationForm = document.getElementById('registrationForm');
+const registrationSteps = registrationForm
+  ? Array.from(registrationForm.querySelectorAll('.registration-step'))
+  : [];
+let currentRegistrationStep = 0;
 
-  const form = e.currentTarget;
-  const details = getRegistrationPaymentDetails();
+function getRegistrationFieldValue(field) {
+  const choiceName = field.dataset.choiceGroup;
 
-  if (details.role === 'Bulk Booking') {
-    const { count, offerKey } = synchronizeBulkOfferWithStudentCount({ showError: true });
-    if (!offerKey || !count) {
-      showMessage(
-        'registrationMessage',
-        'Please enter a whole-number student count of at least 1. Pricing is applied automatically: 1–4 = ₹999 per student, 5–24 = 10%, 25–49 = 20%, and 50+ = 25%.',
-        'error'
-      );
-      document.getElementById('studentCount')?.focus();
-      return;
-    }
-  }
-
-  const studentIdConfirmed = document.getElementById('studentIdConfirmed');
-  if ((details.role === 'Student' || details.role === 'Bulk Booking') && !studentIdConfirmed?.checked) {
-    showMessage(
-      'registrationMessage',
-      'Please confirm that you will bring your original and currently valid student ID card for verification.',
-      'error'
+  if (choiceName) {
+    const checked = Array.from(
+      field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
     );
-    studentIdConfirmed?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    studentIdConfirmed?.focus();
-    return;
+    return checked.map(input => input.value).join(' | ');
   }
 
-  if (!validatePhoneFields(form, 'registrationMessage')) return;
-
-  const formData = new FormData(form);
-  const normalizedFields = getNormalizedRegistrationFields(formData);
-
-  const requiredRegistrationFields = [
-    { key: 'name', label: 'Full Name', selector: '[name="name"]' },
-    { key: 'email', label: 'Email Address', selector: '[name="email"]' },
-    { key: 'phone', label: 'Phone Number', selector: '[name="phone"]' },
-    { key: 'organization', label: 'Organization / Institution', selector: '[name="organization"]' }
-  ];
-
-  const missingRegistrationField = requiredRegistrationFields.find(
-    field => !normalizedFields[field.key]
+  const control = field.querySelector(
+    'input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea'
   );
+  return control ? String(control.value || '').trim() : '';
+}
 
-  if (missingRegistrationField) {
+function setRegistrationFieldError(field, hasError) {
+  field.classList.toggle('field-error', hasError);
+}
+
+function validateRegistrationField(field) {
+  const required = field.dataset.required === 'true';
+  const value = getRegistrationFieldValue(field);
+  const validator = field.dataset.validate;
+  let valid = true;
+
+  if (required && !value) valid = false;
+
+  if (value && validator === 'email') {
+    valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  if (value && validator === 'phone') {
+    let digits = value.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    valid = /^\d{10}$/.test(digits);
+  }
+
+  setRegistrationFieldError(field, !valid);
+  return valid;
+}
+
+function findInvalidRegistrationField(step) {
+  let invalidField = null;
+
+  step.querySelectorAll('.registration-field').forEach(field => {
+    if (!invalidField && !validateRegistrationField(field)) {
+      invalidField = field;
+    }
+  });
+
+  return invalidField;
+}
+
+function focusRegistrationField(field) {
+  const control = field.querySelector('input, select, textarea');
+  control?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  control?.focus();
+}
+
+function validateRegistrationStep(stepIndex) {
+  const step = registrationSteps[stepIndex];
+  if (!step) return true;
+
+  const invalidField = findInvalidRegistrationField(step);
+  if (!invalidField) {
+    showMessage('registrationMessage', '', '');
+    return true;
+  }
+
+  showMessage(
+    'registrationMessage',
+    `${invalidField.dataset.label || 'This field'} is required or invalid.`,
+    'error'
+  );
+  focusRegistrationField(invalidField);
+  return false;
+}
+
+function showRegistrationStep(stepIndex, { scroll = true } = {}) {
+  if (!registrationSteps.length) return;
+
+  currentRegistrationStep = Math.max(0, Math.min(stepIndex, registrationSteps.length - 1));
+
+  registrationSteps.forEach((step, index) => {
+    const active = index === currentRegistrationStep;
+    step.classList.toggle('is-active', active);
+    step.hidden = !active;
+  });
+
+  document.querySelectorAll('#registrationProgress .registration-progress-step').forEach(button => {
+    const stepNumber = Number(button.dataset.registrationStep || 0);
+    button.classList.toggle('is-active', stepNumber === currentRegistrationStep);
+    button.classList.toggle('done', stepNumber < currentRegistrationStep);
+    button.setAttribute('aria-current', stepNumber === currentRegistrationStep ? 'step' : 'false');
+  });
+
+  if (scroll) {
+    registrationForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function collectRegistrationAnswers(form) {
+  return Array.from(form.querySelectorAll('.registration-field'))
+    .map(field => {
+      if (field.classList.contains('registration-other-field') && field.hasAttribute('hidden')) {
+        return null;
+      }
+
+      return {
+        section: field.dataset.section || '',
+        label: field.dataset.label || '',
+        value: getRegistrationFieldValue(field) || '-'
+      };
+    })
+    .filter(Boolean);
+}
+
+function resolveRegistrationChoice(answers, label) {
+  const main = answers.find(item => item.label === label)?.value || '';
+  if (main !== 'Other') return main;
+  return answers.find(item => item.label === `${label} – Other`)?.value && answers.find(item => item.label === `${label} – Other`).value !== '-'
+    ? answers.find(item => item.label === `${label} – Other`).value
+    : 'Other';
+}
+
+function buildRegistrationPayload(form) {
+  const answers = collectRegistrationAnswers(form);
+  const normalizedFields = getNormalizedRegistrationFields(new FormData(form));
+
+  return {
+    registrationVersion: REGISTRATION_WIZARD_VERSION,
+    name: normalizedFields.name,
+    email: normalizedFields.email,
+    phone: normalizedFields.phone,
+    organization: normalizedFields.organization,
+    participantCategory: resolveRegistrationChoice(answers, 'Participant Category'),
+    conferences: answers.find(item => item.label === 'Which conference(s) are you registering for?')?.value || '',
+    conferenceRoles: answers.find(item => item.label === 'Your role at the conference')?.value || '',
+    attendanceMain: answers.find(item => item.label === 'Mode of attendance – Main conference')?.value || '',
+    formData: answers
+  };
+}
+
+async function submitRegistrationWizard(event) {
+  event.preventDefault();
+  if (!registrationForm) return;
+
+  const invalidStep = registrationSteps.findIndex(step => findInvalidRegistrationField(step));
+  if (invalidStep !== -1) {
+    showRegistrationStep(invalidStep);
+    const invalidField = findInvalidRegistrationField(registrationSteps[invalidStep]);
     showMessage(
       'registrationMessage',
-      `${missingRegistrationField.label} is required.`,
+      `${invalidField?.dataset.label || 'This field'} is required or invalid.`,
       'error'
     );
-
-    const missingInput = form.querySelector(missingRegistrationField.selector);
-    missingInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    missingInput?.focus();
+    focusRegistrationField(invalidField);
     return;
   }
 
-  applyNormalizedRegistrationFields(formData, normalizedFields);
-
-  if (!validateManualPaymentFields(details, true)) return;
-
-  formData.set('role', details.role);
-  formData.set('registrationRole', details.role);
-  formData.set('category', formData.get('category') || 'General');
-  formData.set('feeAmount', String(details.feeAmount));
-  formData.set('discountPercent', String(details.discountPercent));
-  formData.set('studentCount', String(details.studentCount || ''));
-  formData.set('bulkOffer', details.bulkOffer || '');
-  formData.set('paymentConfirmed', details.requiresPayment ? 'payment-page-opened' : 'not-required');
-  formData.set('paymentStatus', details.requiresPayment ? 'pending-verification' : 'not-required');
-  
-
-  const submitButton = form.querySelector('button[type="submit"]');
+  const payload = buildRegistrationPayload(registrationForm);
+  const submitButton = document.getElementById('registrationSubmitBtn');
   const originalSubmitText = submitButton ? submitButton.textContent : '';
 
   if (submitButton) {
@@ -1510,15 +1661,10 @@ document.getElementById('registrationForm')?.addEventListener('submit', async e 
   showMessage('registrationMessage', 'Submitting registration…', '');
 
   try {
-    // The registration endpoint expects JSON. Sending FormData here creates a
-    // multipart request that Express cannot parse without Multer, leaving
-    // req.body empty and causing the required-field error.
-    const registrationPayload = Object.fromEntries(formData.entries());
-
     const response = await fetch(`${API_BASE}/api/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(registrationPayload)
+      body: JSON.stringify(payload)
     });
 
     const result = await response.json().catch(() => ({}));
@@ -1527,40 +1673,87 @@ document.getElementById('registrationForm')?.addEventListener('submit', async e 
       throw new Error(result.message || 'Registration failed.');
     }
 
-    const modalData = Object.fromEntries(formData.entries());
-    modalData.feeAmount = String(details.feeAmount);
-
-    const refId =
-      result?.id ||
-      result?.ref_id ||
-      result?.registrationId ||
-      'ICAIH-' + Date.now().toString(36).toUpperCase();
+    const refId = result?.id || result?.ref_id || result?.registrationId || 'ICAIH-' + Date.now().toString(36).toUpperCase();
+    const modalData = {
+      name: payload.name,
+      email: payload.email,
+      phone: payload.phone,
+      organization: payload.organization,
+      role: payload.participantCategory || 'Delegate / Participant',
+      category: 'ICAIH 2027 & MEDUSYNAPSE 2027',
+      feeAmount: '0',
+      paymentStatus: 'not-required'
+    };
 
     showMessage('registrationMessage', 'Registration received. Opening confirmation in 3 seconds…', 'ok');
     await waitForSuccessPopup();
     openSuccessModal(modalData, refId, result.emailStatus);
+    showMessage('registrationMessage', result.message || 'Registration submitted successfully.', 'ok');
 
-    showMessage(
-      'registrationMessage',
-      result.message || 'Registration submitted successfully. Payment is pending verification.',
-      'ok'
-    );
-
-    resetRegistrationFormState(form);
-
+    resetRegistrationFormState(registrationForm);
   } catch (error) {
-    showMessage(
-      'registrationMessage',
-      error.message || 'Unable to submit. Please try again.',
-      'error'
-    );
+    showMessage('registrationMessage', error.message || 'Unable to submit. Please try again.', 'error');
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = originalSubmitText || 'Submit Registration';
     }
   }
-});
+}
+
+function initRegistrationWizard() {
+  if (!registrationForm || !registrationSteps.length) return;
+
+  showRegistrationStep(0, { scroll: false });
+
+  registrationForm.addEventListener('submit', submitRegistrationWizard);
+
+  registrationForm.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.tagName !== 'TEXTAREA' && event.target.type !== 'submit') {
+      event.preventDefault();
+    }
+  });
+
+  registrationForm.querySelectorAll('.registration-next').forEach(button => {
+    button.addEventListener('click', () => {
+      const step = button.closest('.registration-step');
+      const nextIndex = Number(button.dataset.nextStep ?? currentRegistrationStep + 1);
+      const stepIndex = registrationSteps.indexOf(step);
+      if (stepIndex !== -1 && validateRegistrationStep(stepIndex)) {
+        showRegistrationStep(nextIndex);
+      }
+    });
+  });
+
+  registrationForm.querySelectorAll('.registration-prev').forEach(button => {
+    button.addEventListener('click', () => {
+      showRegistrationStep(currentRegistrationStep - 1);
+    });
+  });
+
+  document.querySelectorAll('#registrationProgress .registration-progress-step').forEach(button => {
+    button.addEventListener('click', () => {
+      showRegistrationStep(Number(button.dataset.registrationStep || 0));
+    });
+  });
+
+  const syncOtherFields = () => {
+    registrationForm.querySelectorAll('.registration-other-field').forEach(field => {
+      const ownerName = field.dataset.otherFor;
+      const ownerValue = registrationForm.querySelector(`input[name="${CSS.escape(ownerName)}"]:checked`)?.value
+        || registrationForm.querySelector(`select[name="${CSS.escape(ownerName)}"]`)?.value
+        || '';
+      field.hidden = ownerValue !== 'Other';
+    });
+  };
+
+  registrationForm.querySelectorAll('input[type="radio"], select').forEach(control => {
+    control.addEventListener('change', syncOtherFields);
+  });
+  syncOtherFields();
+}
+
+initRegistrationWizard();
 
 /* ── Sponsor form submit ── */
 document.getElementById('sponsorForm')?.addEventListener('submit', async e => {
