@@ -21,12 +21,24 @@
     rel="stylesheet">
 
   <!-- Browser tab icon and Google search icon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" href="/favicon.ico?v=iatr1" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=iatr1">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=iatr1">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png?v=iatr1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=iatr1">
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#132a57" />
+
+  <!-- Schema.org Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "IATR-AI-NOUS - National Centre of Excellence for Artificial Intelligence in Healthcare & Robotic Surgery",
+    "url": "https://www.icaih.in/",
+    "logo": "https://www.icaih.in/assets/branding/logo-iatr-ai-nous.png"
+  }
+  </script>
 
   <!-- Open Graph / WhatsApp / Facebook / LinkedIn -->
   <meta property="og:type" content="website" />
@@ -151,6 +163,7 @@
   </div>
   <nav class="navbar" id="top">
     <a class="brand" href="#hero" aria-label="ICAIH 2027 home">
+      <img src="assets/branding/logo-iatr-ai-nous.png" alt="IATR-AI-NOUS - National Centre of Excellence for Artificial Intelligence in Healthcare & Robotic Surgery" class="brand-logo">
       <span><strong>ICAIH 2027</strong><small>& MEDUSYNAPSE 2027</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">Menu</button>
