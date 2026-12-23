@@ -34,7 +34,7 @@ function getAdminEmail() {
     || clean(process.env.REGISTRATION_ADMIN_EMAIL)
     || clean(process.env.SPONSOR_ADMIN_EMAIL)
     || clean(process.env.STALL_ADMIN_EMAIL)
-    || 'info@mrtech.co.in';
+    || 'Info@icaih.in';
 }
 
 function mailConfigured() {
@@ -77,8 +77,8 @@ function getMissingEmailFields() {
 
 function getBrevoSender() {
   return {
-    name: clean(process.env.MAIL_FROM_NAME) || 'ICAIH 2026',
-    email: clean(process.env.MAIL_FROM_EMAIL) || 'info@mrtech.co.in'
+    name: clean(process.env.MAIL_FROM_NAME) || 'ICAIH 2027',
+    email: clean(process.env.MAIL_FROM_EMAIL) || 'Info@icaih.in'
   };
 }
 
@@ -220,6 +220,10 @@ function formatINR(amount) {
   return '₹' + Number(amount || 0).toLocaleString('en-IN');
 }
 
+function getRegistrationEventTitle(data) {
+  return Array.isArray(data.formData) ? 'ICAIH 2027 & MEDUSYNAPSE 2027' : 'ICAIH 2027';
+}
+
 function registrationRows(data) {
   const rows = [
     ['Registration ID', data.refId],
@@ -230,13 +234,30 @@ function registrationRows(data) {
     ['Role', data.role],
   ];
 
-  rows.push(
-    ['Category', data.category],
-    ['Paid Amount', formatINR(data.feeAmount)],
-    ['Payment Status', data.paymentStatus || 'pending-verification'],
-    ['Bulk Offer', data.bulkOffer || '-'],
-    ['Student Count', data.studentCount || '-']
-  );
+  const formAnswers = Array.isArray(data.formData) ? data.formData : [];
+  const answer = (label) => formAnswers.find((item) => item.label === label)?.value || '-';
+
+  if (formAnswers.length) {
+    rows.push(
+      ['Conferences', answer('Which conference(s) are you registering for?')],
+      ['Conference Roles', answer('Your role at the conference')],
+      ['Attendance', answer('Mode of attendance – Main conference')],
+      ['Competitions', [
+        answer('MEDUSYNAPSE 2027 – Mother Tongue Competitions'),
+        answer('ICAIH 2027 – AI in Healthcare Competitions')
+      ].filter((value) => value && value !== '-').join(' | ') || '-'],
+      ['Research Theme', answer('A03 – Research paper theme')],
+      ['Payment Status', data.paymentStatus || 'not-required']
+    );
+  } else {
+    rows.push(
+      ['Category', data.category],
+      ['Paid Amount', formatINR(data.feeAmount)],
+      ['Payment Status', data.paymentStatus || 'pending-verification'],
+      ['Bulk Offer', data.bulkOffer || '-'],
+      ['Student Count', data.studentCount || '-']
+    );
+  }
 
   return `
     <table style="width:100%;border-collapse:collapse;margin-top:16px;">
@@ -259,24 +280,34 @@ function getEventBlock() {
 }
 
 function buildUserHtml(data) {
+  const eventTitle = getRegistrationEventTitle(data);
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;">
-      <h2>Welcome to ICAIH 2026!</h2>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">Registration Successful</h2>
       <p>Dear ${escapeHtml(data.name)},</p>
-      <p>You have registered successfully for <strong>${escapeHtml(EVENT_INFO.title)}</strong>.</p>
+      <p>Thank you for registering for <strong>ICAIH 2027 & MEDUSYNAPSE 2027</strong>.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${registrationRows(data)}
       ${getEventBlock()}
       <p style="margin-top:18px;">Please keep this Registration ID for conference entry and future communication.</p>
-      <p>Regards,<br><strong>ICAIH 2026 Team</strong></p>
+      <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
 }
 
 function buildAdminHtml(data) {
+  const eventTitle = getRegistrationEventTitle(data);
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;">
-      <h2>New ICAIH 2026 Registration Received</h2>
-      <p><strong>${escapeHtml(data.name)}</strong> has registered successfully for ICAIH 2026.</p>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">New ICAIH 2027 Registration – ${escapeHtml(data.name)}</h2>
+      <p><strong>${escapeHtml(data.name)}</strong> has registered successfully for ${escapeHtml(eventTitle)}.</p>
       <p>Registration ID: <strong>${escapeHtml(data.refId)}</strong></p>
       ${registrationRows(data)}
       ${getEventBlock()}
@@ -284,27 +315,28 @@ function buildAdminHtml(data) {
 }
 
 function createMailOptions(data) {
-  const from = clean(process.env.MAIL_FROM) || `ICAIH 2026 <${clean(process.env.SMTP_USER)}>`;
+  const sender = getBrevoSender();
   const adminEmail = getAdminEmail();
+  const eventTitle = getRegistrationEventTitle(data);
 
   return [
     {
       type: 'user',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: data.email,
-        replyTo: EVENT_INFO.email,
-        subject: `ICAIH 2026 Registration Successful - ${data.refId}`,
+        replyTo: 'Info@icaih.in',
+        subject: `ICAIH 2027 Registration Successful – ${data.refId}`,
         html: buildUserHtml(data)
       }
     },
     {
       type: 'admin',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: adminEmail,
         replyTo: data.email,
-        subject: `New ICAIH 2026 Registration - ${data.refId}`,
+        subject: `New ICAIH 2027 Registration – ${data.name} - ${data.refId}`,
         html: buildAdminHtml(data)
       }
     }
@@ -338,22 +370,30 @@ function sponsorRows(data) {
 
 function buildSponsorUserHtml(data) {
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;">
-      <h2>Thank you for your ICAIH 2026 ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'}</h2>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received</h2>
       <p>Dear ${escapeHtml(data.contactPerson)},</p>
-      <p>Your ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'} for <strong>${escapeHtml(EVENT_INFO.title)}</strong> has been received successfully.</p>
+      <p>Your ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'} for <strong>ICAIH 2027</strong> has been received successfully.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${sponsorRows(data)}
       ${getEventBlock()}
       <p style="margin-top:18px;">Our team will verify your payment and contact you for the next steps.</p>
-      <p>Regards,<br><strong>ICAIH 2026 Team</strong></p>
+      <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
 }
 
 function buildSponsorAdminHtml(data) {
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;">
-      <h2>New ICAIH 2026 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsor Inquiry'} Received</h2>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">New ICAIH 2027 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsor Inquiry'} – ${escapeHtml(data.companyName)}</h2>
       <p><strong>${escapeHtml(data.companyName)}</strong> has submitted a ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'}.</p>
       <p>Registration ID: <strong>${escapeHtml(data.refId)}</strong></p>
       ${sponsorRows(data)}
@@ -362,27 +402,27 @@ function buildSponsorAdminHtml(data) {
 }
 
 function createSponsorMailOptions(data) {
-  const from = clean(process.env.MAIL_FROM) || `ICAIH 2026 <${clean(process.env.SMTP_USER)}>`;
+  const sender = getBrevoSender();
   const adminEmail = getAdminEmail();
 
   return [
     {
       type: 'sponsor-user',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: data.email,
-        replyTo: EVENT_INFO.email,
-        subject: `ICAIH 2026 Sponsor Inquiry Received - ${data.refId}`,
+        replyTo: 'Info@icaih.in',
+        subject: `ICAIH 2027 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received – ${data.refId}`,
         html: buildSponsorUserHtml(data)
       }
     },
     {
       type: 'sponsor-admin',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: adminEmail,
         replyTo: data.email,
-        subject: `New ICAIH 2026 Sponsor Inquiry - ${data.refId}`,
+        subject: `New ICAIH 2027 Sponsor Inquiry – ${data.companyName} - ${data.refId}`,
         html: buildSponsorAdminHtml(data)
       }
     }
@@ -392,7 +432,7 @@ function createSponsorMailOptions(data) {
 
 function getApplicationLabel(applicationType) {
   if (applicationType === 'research-paper') return 'Research Paper Submission';
-  if (applicationType === 'award-nomination') return 'ICAIH 2026 International Awards Nomination';
+  if (applicationType === 'award-nomination') return 'ICAIH 2027 International Awards Nomination';
   return 'Pre-Conference Competitions Application';
 }
 
@@ -460,24 +500,37 @@ function applicationRows(data) {
 
 function buildApplicationUserHtml(data) {
   const label = getApplicationLabel(data.applicationType);
+  const isResearch = data.applicationType === 'research-paper';
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;">
-      <h2>${escapeHtml(label)} Received</h2>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">${escapeHtml(label)} Received</h2>
       <p>Dear ${escapeHtml(data.fullName)},</p>
-      <p>Your <strong>${escapeHtml(label)}</strong> for <strong>${escapeHtml(EVENT_INFO.title)}</strong> has been received successfully.</p>
+      <p>Your <strong>${escapeHtml(label)}</strong> for <strong>ICAIH 2027</strong> has been received successfully.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${applicationRows(data)}
+      ${isResearch ? `
+      <div style="background:#fff9e6;padding:16px;border-left:4px solid #ffcf40;margin-top:18px;">
+        <p style="margin:0;"><strong>Important:</strong> Please email your full research paper to <a href="mailto:Info@icaih.in">Info@icaih.in</a> with the file name format: <strong>YourName_Research_Topic.pdf</strong></p>
+      </div>` : ''}
       ${getEventBlock()}
       <p style="margin-top:18px;">Our team will review your submission and contact you for the next steps.</p>
-      <p>Regards,<br><strong>ICAIH 2026 Team</strong></p>
+      <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
 }
 
 function buildApplicationAdminHtml(data) {
   const label = getApplicationLabel(data.applicationType);
   return `
-    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;">
-      <h2>New ICAIH 2026 ${escapeHtml(label)} Received</h2>
+    <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
+      </div>
+      <h2 style="color:#0a2a5a;">New ICAIH 2027 ${escapeHtml(label)} – ${escapeHtml(data.fullName)}</h2>
       <p><strong>${escapeHtml(data.fullName)}</strong> has submitted an application.</p>
       <p>Registration ID: <strong>${escapeHtml(data.refId)}</strong></p>
       ${applicationRows(data)}
@@ -510,7 +563,7 @@ function getApplicationAttachments(data) {
 }
 
 function createApplicationMailOptions(data) {
-  const from = clean(process.env.MAIL_FROM) || `ICAIH 2026 <${clean(process.env.SMTP_USER)}>`;
+  const sender = getBrevoSender();
   const adminEmail = getAdminEmail();
   const label = getApplicationLabel(data.applicationType);
   const attachments = getApplicationAttachments(data);
@@ -519,20 +572,20 @@ function createApplicationMailOptions(data) {
     {
       type: 'application-user',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: data.email,
-        replyTo: EVENT_INFO.email,
-        subject: `ICAIH 2026 ${label} Received - ${data.refId}`,
+        replyTo: 'Info@icaih.in',
+        subject: `ICAIH 2027 ${label} Received – ${data.refId}`,
         html: buildApplicationUserHtml(data)
       }
     },
     {
       type: 'application-admin',
       message: {
-        from,
+        from: `${sender.name} <${sender.email}>`,
         to: adminEmail,
         replyTo: data.email,
-        subject: `New ICAIH 2026 ${label} - ${data.refId}`,
+        subject: `New ICAIH 2027 ${label} – ${data.fullName} - ${data.refId}`,
         html: buildApplicationAdminHtml(data),
         attachments
       }
@@ -771,12 +824,13 @@ async function sendSmtpTestEmail(toEmail) {
     throw new Error(`Missing backend .env values: ${missing.join(', ')}`);
   }
 
+  const sender = getBrevoSender();
   const testData = {
-    refId: 'ICAIH-2026TEST',
+    refId: 'ICAIH-2027TEST',
     name: 'SMTP Test',
     email: clean(toEmail) || clean(process.env.ADMIN_EMAIL),
     phone: '-',
-    organization: 'ICAIH 2026',
+    organization: 'ICAIH 2027',
     role: 'SMTP Test',
     category: 'SMTP Test',
     feeAmount: 0,
@@ -788,9 +842,9 @@ async function sendSmtpTestEmail(toEmail) {
     {
       type: 'test',
       message: {
-        from: clean(process.env.MAIL_FROM) || `ICAIH 2026 <${clean(process.env.SMTP_USER)}>`,
+        from: `${sender.name} <${sender.email}>`,
         to: testData.email,
-        subject: 'ICAIH 2026 Email Test',
+        subject: 'ICAIH 2027 Email Test',
         html: buildUserHtml(testData)
       }
     }
