@@ -93,6 +93,8 @@ const RegistrationService = {
     const email = sanitize(body.email).toLowerCase();
     const phone = sanitize(body.phone);
     const organization = sanitize(body.organization);
+    const isWizardRegistration =
+      body.registrationVersion === 'icaih-medusynapse-2027' || Array.isArray(body.formData);
     let role = sanitize(
       body.role ||
       body.registrationRole ||
@@ -115,7 +117,9 @@ const RegistrationService = {
       'student bulk': 'Bulk Booking'
     };
     role = roleMap[normalizedRole] || role;
-    const category = sanitize(body.category) || 'General';
+    const category = isWizardRegistration
+      ? 'ICAIH 2027 & MEDUSYNAPSE 2027'
+      : (sanitize(body.category) || 'General');
 
     const requiredFields = [
       ['Full Name', name],
@@ -137,20 +141,29 @@ const RegistrationService = {
       throw { status: 400, message: 'Please enter a valid 10 digit phone number.' };
     }
 
-    if (role === 'TSI Member') {
-      ROLE_FEES['TSI Member'] = 500;
-    }
+    let payment;
+    let requiresPayment;
 
-    if (role !== 'Bulk Booking' && !Object.prototype.hasOwnProperty.call(ROLE_FEES, role)) {
-      throw { status: 400, message: 'Please select a valid registration fee category.' };
-    }
+    if (isWizardRegistration) {
+      role = 'Delegate';
+      payment = { feeAmount: 0, discountPercent: 0, bulkOffer: '', studentCount: null };
+      requiresPayment = false;
+    } else {
+      if (role === 'TSI Member') {
+        ROLE_FEES['TSI Member'] = 500;
+      }
 
-    const payment = calculatePayment({
-      role,
-      bulkOffer: sanitize(body.bulkOffer),
-      studentCount: body.studentCount
-    });
-    const requiresPayment = Number(payment.feeAmount || 0) > 0;
+      if (role !== 'Bulk Booking' && !Object.prototype.hasOwnProperty.call(ROLE_FEES, role)) {
+        throw { status: 400, message: 'Please select a valid registration fee category.' };
+      }
+
+      payment = calculatePayment({
+        role,
+        bulkOffer: sanitize(body.bulkOffer),
+        studentCount: body.studentCount
+      });
+      requiresPayment = Number(payment.feeAmount || 0) > 0;
+    }
     const existing = await SubmissionLookupModel.findRegistrationByEmail(email);
     if (existing) {
       throw {
@@ -176,11 +189,16 @@ const RegistrationService = {
       studentCount: payment.studentCount,
       paymentConfirmed: false,
       paymentStatus,
-      paymentMethod: ''
+      paymentMethod: '',
+      formData: isWizardRegistration ? body.formData : null
     };
 
     const { refId } = await RegistrationModel.create(registrationData);
-    const emailResult = await sendRegistrationEmails({ ...registrationData, refId });
+    
+    // Send email in background - don't fail the request if email fails
+    sendRegistrationEmails({ ...registrationData, refId }).catch(err => {
+      console.error('Registration email failed (data saved):', err);
+    });
 
     return {
       message: requiresPayment
@@ -189,7 +207,7 @@ const RegistrationService = {
       id: refId,
       feeAmount: payment.feeAmount,
       paymentStatus,
-      emailStatus: emailResult.message
+      emailStatus: 'Email being sent to Info@icaih.in'
     };
   },
 
