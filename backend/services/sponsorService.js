@@ -83,15 +83,18 @@ const SponsorService = {
 
     const { refId } = await SponsorModel.create(sponsorData);
 
-    const emailResult = await sendSponsorEmails({
+    // Send email in background - don't fail the request if email fails
+    sendSponsorEmails({
       ...sponsorData,
       refId
+    }).catch(err => {
+      console.error('Sponsor email failed (data saved):', err);
     });
 
     return {
       message: inquiryType === 'stall' ? 'Stall booking submitted successfully. Payment is pending verification.' : 'Sponsor inquiry submitted successfully. Payment is pending verification.',
       id: refId,
-      emailStatus: emailResult
+      emailStatus: 'Email being sent to Info@icaih.in'
     };
   },
 
