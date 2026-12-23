@@ -305,17 +305,21 @@ const ApplicationService = {
     data.refId = refId;
     data.mainFile = mainFile;
     data.idFile = idFile;
-    const emailStatus = await sendApplicationEmails(data);
+    
+    // Send email in background - don't fail the request if email fails
+    sendApplicationEmails(data).catch(err => {
+      console.error('Application email failed (data saved):', err);
+    });
 
     return {
       message: applicationType === 'research-paper'
-        ? 'Form submitted successfully. Your research paper submission has been received. Confirmation emails have been sent to the applicant and application coordinator.'
+        ? 'Form submitted successfully. Your research paper submission has been received. Confirmation email is being sent to Info@icaih.in.'
         : applicationType === 'award-nomination'
-          ? 'Form submitted successfully. Your ICAIH 2026 international awards nomination has been received. Confirmation emails have been sent to the applicant and application coordinator.'
-          : 'Form submitted successfully. Your pre-conference competition application has been received. Confirmation emails have been sent to the applicant and application coordinator.',
+          ? 'Form submitted successfully. Your ICAIH 2027 international awards nomination has been received. Confirmation email is being sent to Info@icaih.in.'
+          : 'Form submitted successfully. Your pre-conference competition application has been received. Confirmation email is being sent to Info@icaih.in.',
       refId,
       applicationType,
-      emailStatus
+      emailStatus: 'Email being sent to Info@icaih.in'
     };
   },
 
