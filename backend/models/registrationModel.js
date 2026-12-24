@@ -39,9 +39,14 @@ const RegistrationModel = {
     discountPercent,
     bulkOffer,
     studentCount,
+    workshopCount,
+    registrationFee,
+    workshopFee,
     paymentConfirmed,
     paymentStatus,
-    paymentMethod
+    paymentMethod,
+    utrNumber,
+    formData
   }) {
     const conn = await pool.getConnection();
 
@@ -51,8 +56,8 @@ const RegistrationModel = {
 
       await conn.query(
         `INSERT INTO registrations
-         (ref_id, name, email, phone, organization, role, category, fee_amount, discount_percent, bulk_offer, student_count, payment_confirmed, payment_status, payment_method, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
+         (ref_id, name, email, phone, organization, role, category, fee_amount, discount_percent, bulk_offer, student_count, workshop_count, registration_fee, workshop_fee, payment_confirmed, payment_status, payment_method, utr_number, form_data, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
         [
           refId,
           name,
@@ -65,9 +70,16 @@ const RegistrationModel = {
           discountPercent,
           bulkOffer || null,
           studentCount || null,
+          workshopCount || null,
+          registrationFee || 0,
+          workshopFee || 0,
           paymentConfirmed ? 1 : 0,
           paymentStatus || 'pending-verification',
-          paymentMethod || null
+          paymentMethod || null,
+          utrNumber || null,
+          formData
+            ? (typeof formData === 'string' ? formData : JSON.stringify(formData))
+            : null
         ]
       );
 
