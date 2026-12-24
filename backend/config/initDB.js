@@ -21,6 +21,7 @@ async function initDB() {
         payment_confirmed   TINYINT(1) DEFAULT 0,
         payment_status      VARCHAR(30) DEFAULT 'pending-verification',
         payment_method      VARCHAR(80),
+        form_data           LONGTEXT,
         created_at          DATETIME DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -196,9 +197,14 @@ async function initDB() {
       ['discount_percent', 'INT DEFAULT 0'],
       ['bulk_offer', 'VARCHAR(120)'],
       ['student_count', 'INT'],
+      ['workshop_count', 'INT'],
+      ['registration_fee', 'DECIMAL(10,2) DEFAULT 0'],
+      ['workshop_fee', 'DECIMAL(10,2) DEFAULT 0'],
       ['payment_confirmed', 'TINYINT(1) DEFAULT 0'],
       ['payment_status', "VARCHAR(30) DEFAULT 'pending-verification'"],
       ['payment_method', 'VARCHAR(80)'],
+      ['utr_number', 'VARCHAR(20)'],
+      ['form_data', 'LONGTEXT'],
     ];
 
     for (const [column, definition] of registrationColumns) {
