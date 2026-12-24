@@ -15,9 +15,14 @@ CREATE TABLE IF NOT EXISTS registrations (
   discount_percent INT DEFAULT 0,
   bulk_offer VARCHAR(120),
   student_count INT,
+  workshop_count INT,
+  registration_fee DECIMAL(10,2) DEFAULT 0,
+  workshop_fee DECIMAL(10,2) DEFAULT 0,
   payment_confirmed TINYINT(1) DEFAULT 0,
   payment_status VARCHAR(30) DEFAULT 'pending-verification',
   payment_method VARCHAR(80),
+  utr_number VARCHAR(20),
+  form_data LONGTEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -46,6 +51,7 @@ CREATE TABLE IF NOT EXISTS conference_applications (
   team_member_names TEXT,
   submission_title VARCHAR(250) NOT NULL,
   topic_theme TEXT,
+  topic_subtopic TEXT,
   short_description TEXT,
   expected_impact TEXT,
   paper_track VARCHAR(150),
