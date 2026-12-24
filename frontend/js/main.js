@@ -1337,6 +1337,10 @@ function openSuccessModal(formData, refId, emailStatus) {
       ['Payment Status', formData.paymentStatus || '—']
     );
 
+    if (formData.utrNumber) {
+      rows.push(['UTR Number', formData.utrNumber]);
+    }
+
     detailsEl.innerHTML = rows.map(([label, value]) => `
       <div class="detail-row">
         <span>${label}:</span>
@@ -1488,10 +1492,37 @@ const registrationSteps = registrationForm
   : [];
 let currentRegistrationStep = 0;
 
+// Fee configuration
+const FEES = {
+  student: 1000,
+  faculty: 2000,
+  workshop: 500
+};
+
+// Student categories
+const STUDENT_CATEGORIES = new Set([
+  'School Student',
+  'UG Medical Student (MBBS / BDS / AYUSH)',
+  'Intern / CRRI',
+  'PG Medical Student',
+  'Nursing / Allied Health Student',
+  'Engineering / Technology Student'
+]);
+
 function getRegistrationFieldValue(field) {
   const choiceName = field.dataset.choiceGroup;
 
   if (choiceName) {
+    // Check if it's a checkbox group (multiple checkboxes) or radio group
+    const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
+    if (firstInput && firstInput.type === 'checkbox') {
+      const checked = Array.from(
+        field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
+      );
+      // Return non-empty string if any checkbox is checked
+      return checked.length > 0 ? 'checked' : '';
+    }
+    
     const checked = Array.from(
       field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
     );
@@ -1504,29 +1535,90 @@ function getRegistrationFieldValue(field) {
   return control ? String(control.value || '').trim() : '';
 }
 
-function setRegistrationFieldError(field, hasError) {
+function isRegistrationCheckboxChecked(field) {
+  const choiceName = field.dataset.choiceGroup;
+  if (!choiceName) return false;
+  
+  const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
+  if (firstInput && firstInput.type === 'checkbox') {
+    return field.querySelector(`input[name="${CSS.escape(choiceName)}"]:checked`) !== null;
+  }
+  return false;
+}
+
+function setRegistrationFieldError(field, hasError, message = '') {
   field.classList.toggle('field-error', hasError);
+  
+  // Add or update error message element
+  let errorEl = field.querySelector('.field-error-message');
+  if (!errorEl) {
+    errorEl = document.createElement('small');
+    errorEl.className = 'field-error-message';
+    field.appendChild(errorEl);
+  }
+  errorEl.textContent = message;
+  
+  if (!hasError) {
+    errorEl.textContent = '';
+  }
 }
 
 function validateRegistrationField(field) {
   const required = field.dataset.required === 'true';
   const value = getRegistrationFieldValue(field);
   const validator = field.dataset.validate;
+  const choiceName = field.dataset.choiceGroup;
   let valid = true;
+  let errorMessage = '';
+  let isCheckboxGroup = false;
 
-  if (required && !value) valid = false;
+  // Check if field is hidden (should not validate hidden fields)
+  if (field.hidden) {
+    setRegistrationFieldError(field, false);
+    return true;
+  }
+
+  // Handle required checkbox groups (like Declaration)
+  if (choiceName) {
+    const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
+    if (firstInput && firstInput.type === 'checkbox') {
+      isCheckboxGroup = true;
+      const checked = field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`);
+      if (checked.length === 0) {
+        valid = false;
+        errorMessage = 'This field is required';
+      }
+    }
+  }
+
+  // Only check value if not a checkbox group
+  if (!isCheckboxGroup && required && !value) {
+    valid = false;
+    errorMessage = 'This field is required';
+  }
 
   if (value && validator === 'email') {
     valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    if (!valid) errorMessage = 'Enter a valid email';
   }
 
   if (value && validator === 'phone') {
     let digits = value.replace(/\D/g, '');
     if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
     valid = /^\d{10}$/.test(digits);
+    if (!valid) errorMessage = 'Enter a valid 10-digit phone number';
   }
 
-  setRegistrationFieldError(field, !valid);
+  // Check for placeholder in select/dropdown
+  if (required && value && !isCheckboxGroup) {
+    const control = field.querySelector('select');
+    if (control && (value === '' || value === 'Select' || value === 'Choose' || control.selectedOptions[0]?.disabled)) {
+      valid = false;
+      errorMessage = 'Please select an option';
+    }
+  }
+
+  setRegistrationFieldError(field, !valid, errorMessage);
   return valid;
 }
 
@@ -1534,6 +1626,9 @@ function findInvalidRegistrationField(step) {
   let invalidField = null;
 
   step.querySelectorAll('.registration-field').forEach(field => {
+    // Skip hidden fields
+    if (field.hidden) return;
+    
     if (!invalidField && !validateRegistrationField(field)) {
       invalidField = field;
     }
@@ -1558,13 +1653,50 @@ function validateRegistrationStep(stepIndex) {
     return true;
   }
 
-  showMessage(
-    'registrationMessage',
-    `${invalidField.dataset.label || 'This field'} is required or invalid.`,
-    'error'
-  );
+  // Show specific error message for the invalid field
+  const errorEl = invalidField.querySelector('.field-error-message');
+  const errorMessage = errorEl?.textContent || `${invalidField.dataset.label || 'This field'} is required or invalid.`;
+  
+  showMessage('registrationMessage', errorMessage, 'error');
   focusRegistrationField(invalidField);
   return false;
+}
+
+function calculateRegistrationFee() {
+  if (!registrationForm) return { registrationFee: 0, workshopFee: 0, totalFee: 0, workshopCount: 0 };
+  
+  // Get participant category
+  const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
+  const category = getRegistrationFieldValue(categoryField);
+  
+  // Determine base fee
+  let registrationFee = STUDENT_CATEGORIES.has(category) ? FEES.student : FEES.faculty;
+  
+  // Get workshop count
+  const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
+  const workshopCount = workshopField 
+    ? workshopField.querySelectorAll('input[name="workshops"]:checked').length 
+    : 0;
+  const workshopFee = workshopCount * FEES.workshop;
+  
+  const totalFee = registrationFee + workshopFee;
+  
+  return { registrationFee, workshopFee, totalFee, workshopCount };
+}
+
+function updateFeeSummary(suffix = '') {
+  const fees = calculateRegistrationFee();
+  const regFeeEl = document.getElementById(`registrationFee${suffix}`);
+  const workshopCountEl = document.getElementById(`workshopCount${suffix}`);
+  const workshopFeeEl = document.getElementById(`workshopFee${suffix}`);
+  const totalFeeEl = document.getElementById(`totalFee${suffix}`);
+  const feeAmountEl = document.getElementById('feeAmount');
+  
+  if (regFeeEl) regFeeEl.textContent = `₹${fees.registrationFee}`;
+  if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
+  if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
+  if (totalFeeEl) totalFeeEl.textContent = `₹${fees.totalFee}`;
+  if (feeAmountEl) feeAmountEl.value = fees.totalFee;
 }
 
 function showRegistrationStep(stepIndex, { scroll = true } = {}) {
@@ -1597,10 +1729,38 @@ function collectRegistrationAnswers(form) {
         return null;
       }
 
+      const choiceName = field.dataset.choiceGroup;
+      let value = '';
+
+      if (choiceName) {
+        const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
+        if (firstInput && firstInput.type === 'checkbox') {
+          // For checkbox groups, return the actual checkbox value if checked
+          const checked = field.querySelector(`input[name="${CSS.escape(choiceName)}"]:checked`);
+          // For workshop field, join all selected values
+          if (choiceName === 'workshops') {
+            const allChecked = Array.from(
+              field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
+            );
+            value = allChecked.map(input => input.value).join(' | ') || '-';
+          } else {
+            value = checked ? checked.value : '-';
+          }
+        } else {
+          // For radio groups, join multiple values
+          const checked = Array.from(
+            field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
+          );
+          value = checked.map(input => input.value).join(' | ') || '-';
+        }
+      } else {
+        value = getRegistrationFieldValue(field) || '-';
+      }
+
       return {
         section: field.dataset.section || '',
         label: field.dataset.label || '',
-        value: getRegistrationFieldValue(field) || '-'
+        value
       };
     })
     .filter(Boolean);
@@ -1617,6 +1777,15 @@ function resolveRegistrationChoice(answers, label) {
 function buildRegistrationPayload(form) {
   const answers = collectRegistrationAnswers(form);
   const normalizedFields = getNormalizedRegistrationFields(new FormData(form));
+  const fees = calculateRegistrationFee();
+
+  // Check if user is trying to register for workshops only (no conference selected)
+  const conferences = answers.find(item => item.label === 'Which conference(s) are you registering for?')?.value || '';
+  const workshops = answers.find(item => item.label === 'Workshops')?.value || '';
+  
+  if (!conferences && workshops) {
+    throw new Error('Conference registration is mandatory to attend workshops.');
+  }
 
   return {
     registrationVersion: REGISTRATION_WIZARD_VERSION,
@@ -1625,9 +1794,13 @@ function buildRegistrationPayload(form) {
     phone: normalizedFields.phone,
     organization: normalizedFields.organization,
     participantCategory: resolveRegistrationChoice(answers, 'Participant Category'),
-    conferences: answers.find(item => item.label === 'Which conference(s) are you registering for?')?.value || '',
+    conferences: conferences,
     conferenceRoles: answers.find(item => item.label === 'Your role at the conference')?.value || '',
-    attendanceMain: answers.find(item => item.label === 'Mode of attendance – Main conference')?.value || '',
+    workshops: workshops,
+    feeAmount: fees.totalFee,
+    workshopCount: fees.workshopCount,
+    registrationFee: fees.registrationFee,
+    workshopFee: fees.workshopFee,
     formData: answers
   };
 }
@@ -1636,20 +1809,48 @@ async function submitRegistrationWizard(event) {
   event.preventDefault();
   if (!registrationForm) return;
 
-  const invalidStep = registrationSteps.findIndex(step => findInvalidRegistrationField(step));
+  // Validate all steps before submitting
+  let invalidStep = -1;
+  for (let i = 0; i < registrationSteps.length; i++) {
+    if (findInvalidRegistrationField(registrationSteps[i])) {
+      invalidStep = i;
+      break;
+    }
+  }
+  
   if (invalidStep !== -1) {
     showRegistrationStep(invalidStep);
     const invalidField = findInvalidRegistrationField(registrationSteps[invalidStep]);
-    showMessage(
-      'registrationMessage',
-      `${invalidField?.dataset.label || 'This field'} is required or invalid.`,
-      'error'
-    );
-    focusRegistrationField(invalidField);
+    if (invalidField) {
+      const errorEl = invalidField.querySelector('.field-error-message');
+      const errorMessage = errorEl?.textContent || `${invalidField.dataset.label || 'This field'} is required or invalid.`;
+      showMessage('registrationMessage', errorMessage, 'error');
+      focusRegistrationField(invalidField);
+    }
     return;
   }
 
+  const fees = calculateRegistrationFee();
+  
+  // If fee is 0, submit directly
+  if (fees.totalFee === 0) {
+    await doSubmitRegistration();
+    return;
+  }
+
+  // Otherwise, open payment popup
+  openPaymentPopup(fees);
+}
+
+async function doSubmitRegistration() {
   const payload = buildRegistrationPayload(registrationForm);
+  
+  // Add UTR if payment popup was used
+  const utrInput = document.getElementById('utrNumber');
+  if (utrInput && utrInput.value) {
+    payload.utrNumber = utrInput.value;
+  }
+
   const submitButton = document.getElementById('registrationSubmitBtn');
   const originalSubmitText = submitButton ? submitButton.textContent : '';
 
@@ -1681,8 +1882,9 @@ async function submitRegistrationWizard(event) {
       organization: payload.organization,
       role: payload.participantCategory || 'Delegate / Participant',
       category: 'ICAIH 2027 & MEDUSYNAPSE 2027',
-      feeAmount: '0',
-      paymentStatus: 'not-required'
+      feeAmount: String(result.feeAmount || payload.feeAmount || 0),
+      paymentStatus: result.paymentStatus || 'pending',
+      utrNumber: payload.utrNumber || ''
     };
 
     showMessage('registrationMessage', 'Registration received. Opening confirmation in 3 seconds…', 'ok');
@@ -1701,12 +1903,150 @@ async function submitRegistrationWizard(event) {
   }
 }
 
+function openPaymentPopup(fees) {
+  const modal = document.getElementById('paymentModal');
+  if (!modal) return;
+
+  // Update fee breakdown
+  document.getElementById('paymentRegFee').textContent = `₹${fees.registrationFee}`;
+  document.getElementById('paymentWorkshopCount').textContent = fees.workshopCount;
+  document.getElementById('paymentWorkshopFee').textContent = `₹${fees.workshopFee}`;
+  document.getElementById('paymentTotalFee').textContent = `₹${fees.totalFee}`;
+  document.getElementById('paymentExactAmount').textContent = `₹${fees.totalFee}`;
+
+  // Update UPI link for mobile
+  const upiLink = `upi://pay?pa=PPQR01.AWMWHL@iob&pn=ICAIH%202027&am=${fees.totalFee}&cu=INR&tn=ICAIH%202027%20Registration`;
+  const payButton = document.getElementById('payWithUpiApp');
+  if (payButton) {
+    payButton.href = upiLink;
+  }
+
+  // Clear UTR input and error
+  const utrInput = document.getElementById('paymentUtr');
+  const utrError = document.getElementById('paymentUtrError');
+  if (utrInput) {
+    utrInput.value = '';
+    utrInput.classList.remove('error');
+  }
+  if (utrError) {
+    utrError.textContent = '';
+  }
+
+  // Show modal
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function closePaymentPopup() {
+  const modal = document.getElementById('paymentModal');
+  if (!modal) return;
+
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+
+  // Untick declaration checkbox
+  const declarationCheckbox = registrationForm.querySelector('input[name="declaration"]');
+  if (declarationCheckbox) {
+    declarationCheckbox.checked = false;
+  }
+}
+
+function validateUtr(utr) {
+  // UTR must be exactly 12 digits
+  return /^\d{12}$/.test(utr);
+}
+
+function initPaymentPopup() {
+  const modal = document.getElementById('paymentModal');
+  if (!modal) return;
+
+  // Close button
+  const closeBtn = document.getElementById('closePaymentModal');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePaymentPopup);
+  }
+
+  // Cancel button
+  const cancelBtn = document.getElementById('cancelPayment');
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', closePaymentPopup);
+  }
+
+  // Copy UPI ID button
+  const copyBtn = document.getElementById('copyUpiId');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const upiId = 'PPQR01.AWMWHL@iob';
+      navigator.clipboard.writeText(upiId).then(() => {
+        const copyText = document.getElementById('copyUpiIdText');
+        if (copyText) {
+          copyText.textContent = 'Copied ✓';
+          setTimeout(() => {
+            copyText.textContent = 'Copy';
+          }, 2000);
+        }
+      });
+    });
+  }
+
+  // Submit after payment button
+  const submitBtn = document.getElementById('submitAfterPayment');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const utrInput = document.getElementById('paymentUtr');
+      const utrError = document.getElementById('paymentUtrError');
+      const utr = utrInput ? utrInput.value.trim() : '';
+
+      if (!validateUtr(utr)) {
+        if (utrInput) utrInput.classList.add('error');
+        if (utrError) utrError.textContent = 'Please enter a valid 12-digit UTR number';
+        return;
+      }
+
+      // Clear error and save UTR
+      if (utrInput) utrInput.classList.remove('error');
+      if (utrError) utrError.textContent = '';
+      
+      const utrHidden = document.getElementById('utrNumber');
+      if (utrHidden) utrHidden.value = utr;
+
+      // Close modal and submit
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      doSubmitRegistration();
+    });
+  }
+
+  // UTR input validation on input
+  const utrInput = document.getElementById('paymentUtr');
+  if (utrInput) {
+    utrInput.addEventListener('input', () => {
+      // Allow only digits
+      utrInput.value = utrInput.value.replace(/\D/g, '');
+      
+      // Clear error if valid
+      if (validateUtr(utrInput.value)) {
+        utrInput.classList.remove('error');
+        const utrError = document.getElementById('paymentUtrError');
+        if (utrError) utrError.textContent = '';
+      }
+    });
+  }
+}
+
 function initRegistrationWizard() {
   if (!registrationForm || !registrationSteps.length) return;
 
   showRegistrationStep(0, { scroll: false });
 
-  registrationForm.addEventListener('submit', submitRegistrationWizard);
+  // Handle submit button click manually (changed from type="submit" to type="button")
+  const submitButton = document.getElementById('registrationSubmitBtn');
+  if (submitButton) {
+    submitButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      submitRegistrationWizard(e);
+    });
+  }
 
   registrationForm.addEventListener('keydown', event => {
     if (event.key === 'Enter' && event.target.tagName !== 'TEXTAREA' && event.target.type !== 'submit') {
@@ -1733,7 +2073,26 @@ function initRegistrationWizard() {
 
   document.querySelectorAll('#registrationProgress .registration-progress-step').forEach(button => {
     button.addEventListener('click', () => {
-      showRegistrationStep(Number(button.dataset.registrationStep || 0));
+      const targetStep = Number(button.dataset.registrationStep || 0);
+      
+      // Allow going back freely
+      if (targetStep < currentRegistrationStep) {
+        showRegistrationStep(targetStep);
+        return;
+      }
+      
+      // Going forward: validate all steps up to the target
+      let canProceed = true;
+      for (let i = currentRegistrationStep; i < targetStep; i++) {
+        if (!validateRegistrationStep(i)) {
+          canProceed = false;
+          break;
+        }
+      }
+      
+      if (canProceed) {
+        showRegistrationStep(targetStep);
+      }
     });
   });
 
@@ -1751,6 +2110,47 @@ function initRegistrationWizard() {
     control.addEventListener('change', syncOtherFields);
   });
   syncOtherFields();
+
+  // Update fee summary when participant category or workshops change
+  const updateFees = () => {
+    updateFeeSummary();
+    updateFeeSummary('Declaration');
+  };
+
+  const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
+  if (categoryField) {
+    categoryField.querySelectorAll('input[name="participantCategory"]').forEach(input => {
+      input.addEventListener('change', updateFees);
+    });
+  }
+
+  const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
+  if (workshopField) {
+    workshopField.querySelectorAll('input[name="workshops"]').forEach(input => {
+      input.addEventListener('change', updateFees);
+    });
+  }
+
+  // Initialize fee summary on page load
+  updateFees();
+
+  // Clear field errors on input/change
+  const clearFieldError = (field) => {
+    if (field.classList.contains('field-error')) {
+      validateRegistrationField(field);
+    }
+  };
+
+  registrationForm.querySelectorAll('.registration-field').forEach(field => {
+    const inputs = field.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('input', () => clearFieldError(field));
+      input.addEventListener('change', () => clearFieldError(field));
+    });
+  });
+
+  // Initialize payment popup
+  initPaymentPopup();
 }
 
 initRegistrationWizard();
