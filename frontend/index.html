@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20260813-icaih2027" />
+  <link rel="stylesheet" href="css/style.css?v=20261224-upi2" />
 </head>
 
 <body>
@@ -1210,16 +1210,6 @@
               <small class="field-help">Enter a 10-digit mobile number (digits only).</small>
             </div>
 
-            <div class="registration-field" data-section="1. Personal Details" data-label="Alternate Phone Number" data-validate="phone">
-              <label for="regAlternatePhone"><span>Alternate Phone Number</span></label>
-              <input id="regAlternatePhone" name="alternatePhone" type="tel" inputmode="numeric" autocomplete="tel" data-phone-only placeholder="Optional 10 digit number">
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Postal Address">
-              <label for="regPostalAddress"><span>Postal Address</span></label>
-              <textarea id="regPostalAddress" name="postalAddress" placeholder="House no., street, area, PIN code"></textarea>
-            </div>
-
             <div class="registration-field" data-section="1. Personal Details" data-label="City / District" data-required="true">
               <label for="regCity"><span>City / District <b class="required-star">*</b></span></label>
               <input id="regCity" name="cityDistrict" type="text" autocomplete="address-level2" placeholder="City or district">
@@ -1241,6 +1231,20 @@
 
           <fieldset class="registration-step" data-registration-step="1" hidden>
             <legend><span class="registration-step-number">2</span> Professional / Academic Details</legend>
+
+            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Your role at the conference" data-choice-group="conferenceRoles" data-required="true">
+              <span class="choice-title">Your role at the conference <b class="required-star">*</b></span>
+              <div class="checkbox-grid two">
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Delegate / Participant"><span>Delegate / Participant</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Paper Presenter"><span>Paper Presenter</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Poster Presenter"><span>Poster Presenter</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Workshop Attendee"><span>Workshop Attendee</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Speaker / Faculty"><span>Speaker / Faculty</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Exhibitor"><span>Exhibitor</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Sponsor"><span>Sponsor</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Volunteer"><span>Volunteer</span></label>
+              </div>
+            </div>
 
             <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Participant Category" data-choice-group="participantCategory" data-required="true">
               <span class="choice-title">Participant Category <b class="required-star">*</b></span>
@@ -1284,10 +1288,6 @@
               <label for="regYear"><span>Year of Study (students only)</span></label>
               <input id="regYear" name="yearOfStudy" type="text" placeholder="e.g. 2nd year">
             </div>
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Medical / Nursing Council Registration Number (if applicable)">
-              <label for="regCouncil"><span>Medical / Nursing Council Registration Number (if applicable)</span></label>
-              <input id="regCouncil" name="councilRegistrationNumber" type="text" placeholder="Registration number">
-            </div>
 
             <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Type of Organisation" data-choice-group="organisationType">
               <span class="choice-title">Type of Organisation</span>
@@ -1320,30 +1320,36 @@
               <div class="checkbox-grid one">
                 <label class="checkbox-line"><input type="checkbox" name="conferences" value="ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare"><span>ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="conferences" value="MEDUSYNAPSE 2027 – Medical Education in Mother Tongue"><span>MEDUSYNAPSE 2027 – Medical Education in Mother Tongue</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="conferences" value="Both (ICAIH 2027 & MEDUSYNAPSE 2027)"><span>Both (ICAIH 2027 & MEDUSYNAPSE 2027)</span></label>
               </div>
             </div>
 
-            <div class="registration-field" data-section="3. Conference Registration" data-label="Your role at the conference" data-choice-group="conferenceRoles" data-required="true">
-              <span class="choice-title">Your role at the conference <b class="required-star">*</b></span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Delegate / Participant"><span>Delegate / Participant</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Paper Presenter"><span>Paper Presenter</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Poster Presenter"><span>Poster Presenter</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Workshop Attendee"><span>Workshop Attendee</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Speaker / Faculty"><span>Speaker / Faculty</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Exhibitor"><span>Exhibitor</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Sponsor"><span>Sponsor</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Volunteer"><span>Volunteer</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Main conference" data-choice-group="attendanceMain" data-required="true">
-              <span class="choice-title">Mode of attendance – Main conference <b class="required-star">*</b></span>
+            <div class="registration-field" data-section="3. Conference Registration" data-label="Workshops" data-choice-group="workshops">
+              <span class="choice-title">Workshops (₹500 each)</span>
               <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="radio" name="attendanceMain" value="In person (VIT Campus, Chennai)"><span>In person (VIT Campus, Chennai)</span></label>
-                <label class="checkbox-line"><input type="radio" name="attendanceMain" value="Virtual / Online"><span>Virtual / Online</span></label>
-                <label class="checkbox-line"><input type="radio" name="attendanceMain" value="Cannot say now"><span>Cannot say now</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="workshops" value="AI in Diagnostics Workshop"><span>AI in Diagnostics Workshop</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Medical AI for Beginners Workshop"><span>Medical AI for Beginners Workshop</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Robotic Surgery Simulation Workshop"><span>Robotic Surgery Simulation Workshop</span></label>
+                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Healthcare Data Science Workshop"><span>Healthcare Data Science Workshop</span></label>
               </div>
+              <small class="field-help">Registration is mandatory for workshops. Workshop fee is added on top of conference registration fee.</small>
+            </div>
+
+            <div class="registration-fee-summary" id="registrationFeeSummary" data-section="3. Conference Registration">
+              <h4>Fee Summary</h4>
+              <div class="fee-row">
+                <span>Registration fee:</span>
+                <span id="registrationFee">₹0</span>
+              </div>
+              <div class="fee-row">
+                <span>Workshops (<span id="workshopCount">0</span> × ₹500):</span>
+                <span id="workshopFee">₹0</span>
+              </div>
+              <div class="fee-row fee-total">
+                <span>Total payable:</span>
+                <span id="totalFee">₹0</span>
+              </div>
+              <small class="field-help">For students: ₹1000 | For faculty & research scholars: ₹2000 | Each workshop: ₹500</small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -1547,10 +1553,6 @@
               <label for="regA03Title"><span>A03 – Title of your research paper</span></label>
               <input id="regA03Title" name="a03PaperTitle" type="text" placeholder="Research paper title">
             </div>
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Abstract (max 300 words)">
-              <label for="regA03Abstract"><span>A03 – Abstract (max 300 words)</span></label>
-              <textarea id="regA03Abstract" name="a03Abstract" placeholder="Paste or type your abstract"></textarea>
-            </div>
             <div class="registration-field" data-section="5. Topic Selection" data-label="Ideathon / Hackathon / Innovation – brief idea description (A01, A02 Ideathon, A04, A05)">
               <label for="regIdeaDescription"><span>Ideathon / Hackathon / Innovation – brief idea description (A01, A02 Ideathon, A04, A05)</span></label>
               <textarea id="regIdeaDescription" name="ideaDescription" placeholder="Brief idea description"></textarea>
@@ -1619,15 +1621,32 @@
               <textarea id="regComments" name="comments" placeholder="Any comments, suggestions or queries"></textarea>
             </div>
 
+            <div class="registration-fee-summary" id="registrationFeeSummaryDeclaration" data-section="7. Declaration &amp; Feedback">
+              <h4>Fee Summary</h4>
+              <div class="fee-row">
+                <span>Registration fee:</span>
+                <span id="registrationFeeDeclaration">₹0</span>
+              </div>
+              <div class="fee-row">
+                <span>Workshops (<span id="workshopCountDeclaration">0</span> × ₹500):</span>
+                <span id="workshopFeeDeclaration">₹0</span>
+              </div>
+              <div class="fee-row fee-total">
+                <span>Total payable:</span>
+                <span id="totalFeeDeclaration">₹0</span>
+              </div>
+            </div>
+
             <div class="registration-step-nav">
               <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary" id="registrationSubmitBtn" type="submit">Submit Registration</button>
+              <button class="btn primary" id="registrationSubmitBtn" type="button">Submit Registration</button>
             </div>
           </fieldset>
 
           <input type="hidden" name="feeAmount" id="feeAmount" value="0">
           <input type="hidden" name="discountPercent" id="discountPercent" value="0">
-          <input type="hidden" name="paymentStatus" id="paymentStatus" value="not-required">
+          <input type="hidden" name="paymentStatus" id="paymentStatus" value="pending">
+          <input type="hidden" name="utrNumber" id="utrNumber" value="">
           <p class="form-message" id="registrationMessage"></p>
         </form>
       </div>
@@ -2215,6 +2234,93 @@
     </div>
   </div>
 
+  <!-- UPI Payment Popup for Registration -->
+  <div class="modal" id="paymentModal" aria-hidden="true" role="dialog" aria-labelledby="paymentModalTitle">
+    <div class="payment-modal-card">
+      <button class="modal-close" type="button" aria-label="Close payment popup" id="closePaymentModal">&times;</button>
+      
+      <div class="payment-modal-header">
+        <span class="payment-step-label">STEP 2 OF 2 · PAYMENT</span>
+        <h2 id="paymentModalTitle">Complete Your Payment</h2>
+      </div>
+
+      <div class="payment-modal-body">
+        <!-- Left Column: Fee Summary & UTR -->
+        <div class="payment-modal-left">
+          <div class="payment-fee-breakdown">
+            <div class="payment-fee-row">
+              <span>Registration fee:</span>
+              <span id="paymentRegFee">₹0</span>
+            </div>
+            <div class="payment-fee-row">
+              <span>Workshops (<span id="paymentWorkshopCount">0</span> × ₹500):</span>
+              <span id="paymentWorkshopFee">₹0</span>
+            </div>
+            <div class="payment-fee-divider"></div>
+            <div class="payment-fee-row payment-fee-total">
+              <span>Total payable</span>
+              <span id="paymentTotalFee">₹0</span>
+            </div>
+            <div class="payment-secure-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Secure UPI payment</span>
+            </div>
+          </div>
+
+          <div class="payment-utr-field">
+            <label for="paymentUtr">UPI Transaction ID / UTR number <b class="required-star">*</b></label>
+            <input type="text" id="paymentUtr" placeholder="Enter 12-digit UTR number" maxlength="12" inputmode="numeric">
+            <small class="field-help">Enter the 12-digit transaction ID from your payment app</small>
+            <small class="field-error-message" id="paymentUtrError"></small>
+          </div>
+        </div>
+
+        <!-- Right Column: QR Card -->
+        <div class="payment-modal-right">
+          <div class="payment-qr-card">
+            <div class="payment-qr-label">SCAN & PAY</div>
+            <img src="assets/payment/icaih-upi-qr-clean.png" alt="UPI QR Code" class="payment-qr-image">
+            <p class="payment-qr-amount">Pay exactly <strong id="paymentExactAmount">₹0</strong></p>
+            
+            <div class="payment-upi-id-pill">
+              <span id="paymentUpiIdDisplay">PPQR01.AWMWHL@iob</span>
+              <button type="button" class="payment-copy-btn" id="copyUpiId">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copyUpiIdText">Copy</span>
+              </button>
+            </div>
+
+            <div class="payment-app-icons">
+              <img src="assets/payment-apps/google-pay.svg" alt="Google Pay" class="payment-app-icon">
+              <img src="assets/payment-apps/phonepe.svg" alt="PhonePe" class="payment-app-icon">
+              <img src="assets/payment-apps/paytm.svg" alt="Paytm" class="payment-app-icon">
+              <img src="assets/payment-apps/bhim.svg" alt="BHIM" class="payment-app-icon">
+            </div>
+
+            <p class="payment-bank-text">Indian Overseas Bank · BHIM UPI</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile-only UPI app button -->
+      <div class="payment-mobile-only" id="paymentMobileSection">
+        <a href="#" class="btn primary" id="payWithUpiApp" target="_blank">Pay with UPI app</a>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="payment-modal-footer">
+        <button type="button" class="btn secondary" id="cancelPayment">Cancel</button>
+        <button type="button" class="btn primary" id="submitAfterPayment">I have paid – Submit Registration</button>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     (function () {
@@ -2241,7 +2347,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20260724-gallery-v5"></script>
+  <script src="js/main.js?v=20261224-upi2"></script>
 </body>
 
 </html>
