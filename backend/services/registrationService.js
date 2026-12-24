@@ -11,6 +11,37 @@ function sanitize(val) {
 }
 
 
+// New fee configuration for ICAIH 2027
+const FEES = {
+  student: 1000,
+  faculty: 2000,
+  workshop: 500
+};
+
+const STUDENT_CATEGORIES = new Set([
+  'School Student',
+  'UG Medical Student (MBBS / BDS / AYUSH)',
+  'Intern / CRRI',
+  'PG Medical Student',
+  'Nursing / Allied Health Student',
+  'Engineering / Technology Student'
+]);
+
+function calculateNewRegistrationFee({ participantCategory, workshopCount = 0 }) {
+  const isStudent = STUDENT_CATEGORIES.has(participantCategory);
+  const registrationFee = isStudent ? FEES.student : FEES.faculty;
+  const workshopFee = Number(workshopCount || 0) * FEES.workshop;
+  const totalFee = registrationFee + workshopFee;
+  
+  return {
+    registrationFee,
+    workshopFee,
+    totalFee,
+    workshopCount: Number(workshopCount || 0)
+  };
+}
+
+// Legacy fee configuration (kept for backward compatibility with old form)
 const ROLE_FEES = {
   'Student': 999,
   'Delegate': 1999,
@@ -141,13 +172,29 @@ const RegistrationService = {
       throw { status: 400, message: 'Please enter a valid 10 digit phone number.' };
     }
 
+    // Validate UTR if provided
+    const utrNumber = sanitize(body.utrNumber || '');
+    if (utrNumber && !/^\d{12}$/.test(utrNumber)) {
+      throw { status: 400, message: 'Please enter a valid 12-digit UTR number.' };
+    }
+
     let payment;
     let requiresPayment;
 
     if (isWizardRegistration) {
-      role = 'Delegate';
-      payment = { feeAmount: 0, discountPercent: 0, bulkOffer: '', studentCount: null };
-      requiresPayment = false;
+      // Check for workshops-only registration
+      const conferences = body.conferences || '';
+      const workshops = body.workshops || '';
+      const workshopCount = body.workshopCount || 0;
+      
+      if (!conferences && workshops) {
+        throw { status: 400, message: 'Conference registration is mandatory to attend workshops.' };
+      }
+
+      // Calculate fee using new rules
+      const participantCategory = body.participantCategory || 'General Public';
+      payment = calculateNewRegistrationFee({ participantCategory, workshopCount });
+      requiresPayment = Number(payment.totalFee || 0) > 0;
     } else {
       if (role === 'TSI Member') {
         ROLE_FEES['TSI Member'] = 500;
@@ -174,7 +221,7 @@ const RegistrationService = {
 
 
 
-    const paymentStatus = requiresPayment ? 'pending-verification' : 'not-required';
+    const paymentStatus = requiresPayment ? 'pending' : 'not-required';
 
     const registrationData = {
       name,
@@ -184,12 +231,16 @@ const RegistrationService = {
       role,
       category,
       feeAmount: payment.feeAmount,
-      discountPercent: payment.discountPercent,
-      bulkOffer: payment.bulkOffer,
-      studentCount: payment.studentCount,
+      discountPercent: payment.discountPercent || 0,
+      bulkOffer: payment.bulkOffer || '',
+      studentCount: payment.studentCount || null,
+      workshopCount: payment.workshopCount || null,
+      registrationFee: payment.registrationFee || 0,
+      workshopFee: payment.workshopFee || 0,
       paymentConfirmed: false,
       paymentStatus,
       paymentMethod: '',
+      utrNumber: utrNumber || null,
       formData: isWizardRegistration ? body.formData : null
     };
 
@@ -202,7 +253,7 @@ const RegistrationService = {
 
     return {
       message: requiresPayment
-        ? 'Registration submitted successfully. Payment is pending verification.'
+        ? `Registration submitted successfully. Amount payable: ${formatINR(payment.totalFee)}. Payment is pending.`
         : 'Registration submitted successfully.',
       id: refId,
       feeAmount: payment.feeAmount,
