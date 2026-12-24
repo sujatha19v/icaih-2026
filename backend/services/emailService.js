@@ -2,6 +2,10 @@ const nodemailer = require('nodemailer');
 const fs = require('fs');
 const path = require('path');
 
+function formatINR(amount) {
+  return '₹' + Number(amount || 0).toLocaleString('en-IN');
+}
+
 const EVENT_INFO = {
   title: 'International Conference on Artificial Intelligence in Healthcare',
   date: '29 & 30 January 2027',
@@ -216,10 +220,6 @@ function createTransporter(config) {
   });
 }
 
-function formatINR(amount) {
-  return '₹' + Number(amount || 0).toLocaleString('en-IN');
-}
-
 function getRegistrationEventTitle(data) {
   return Array.isArray(data.formData) ? 'ICAIH 2027 & MEDUSYNAPSE 2027' : 'ICAIH 2027';
 }
@@ -241,12 +241,11 @@ function registrationRows(data) {
     rows.push(
       ['Conferences', answer('Which conference(s) are you registering for?')],
       ['Conference Roles', answer('Your role at the conference')],
-      ['Attendance', answer('Mode of attendance – Main conference')],
-      ['Competitions', [
-        answer('MEDUSYNAPSE 2027 – Mother Tongue Competitions'),
-        answer('ICAIH 2027 – AI in Healthcare Competitions')
-      ].filter((value) => value && value !== '-').join(' | ') || '-'],
-      ['Research Theme', answer('A03 – Research paper theme')],
+      ['Workshops', answer('Workshops')],
+      ['Registration Fee', formatINR(data.registrationFee || 0)],
+      ['Workshop Fee', formatINR(data.workshopFee || 0)],
+      ['Total Payable', formatINR(data.feeAmount || 0)],
+      ['UTR Number', data.utrNumber || '-'],
       ['Payment Status', data.paymentStatus || 'not-required']
     );
   } else {
@@ -292,6 +291,16 @@ function buildUserHtml(data) {
       <p>Thank you for registering for <strong>ICAIH 2027 & MEDUSYNAPSE 2027</strong>.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${registrationRows(data)}
+      ${data.feeAmount > 0 ? `
+      <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
+        <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
+        <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹500):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
+        <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
+        ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
+      </div>` : ''}
+      ${data.feeAmount > 0 ? `<p style="margin-top:16px;color:#4a5568;">Your payment will be verified and confirmed by the ICAIH team.</p>` : ''}
       ${getEventBlock()}
       <p style="margin-top:18px;">Please keep this Registration ID for conference entry and future communication.</p>
       <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
@@ -310,6 +319,15 @@ function buildAdminHtml(data) {
       <p><strong>${escapeHtml(data.name)}</strong> has registered successfully for ${escapeHtml(eventTitle)}.</p>
       <p>Registration ID: <strong>${escapeHtml(data.refId)}</strong></p>
       ${registrationRows(data)}
+      ${data.feeAmount > 0 ? `
+      <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
+        <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
+        <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹500):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
+        <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
+        ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
+      </div>` : ''}
       ${getEventBlock()}
     </div>`;
 }
