@@ -1265,6 +1265,13 @@ blockquote {
   resize: vertical;
 }
 
+.form-card input.field-error,
+.form-card select.field-error,
+.form-card textarea.field-error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+
 .form-message {
   min-height: 18px;
   font-size: .82rem;
