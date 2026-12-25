@@ -84,10 +84,10 @@ function validateApplicationRequiredDetails(body, applicationType) {
     ['mobile', 'Mobile number'],
     ['institutionName', 'Institution / organization name'],
     ['department', 'Department'],
-    ['designation', 'Designation / position / year of study'],
-    ['applicantConfirmationName', 'Applicant confirmation name'],
-    ['applicantConfirmationDate', 'Applicant confirmation date'],
-    ['signatureName', 'Signature / typed name']
+    ...(applicationType !== 'research-paper' ? [['designation', 'Designation / position / year of study']] : []),
+    ...(applicationType !== 'research-paper' ? [['applicantConfirmationName', 'Applicant confirmation name']] : []),
+    ...(applicationType !== 'research-paper' ? [['applicantConfirmationDate', 'Applicant confirmation date']] : []),
+    ...(applicationType !== 'research-paper' ? [['signatureName', 'Signature / typed name']] : [])
   ];
 
   const typeFields = {
@@ -107,15 +107,8 @@ function validateApplicationRequiredDetails(body, applicationType) {
       ['whatsapp', 'WhatsApp number'],
       ['cityState', 'City / state'],
       ['participantCategory', 'Applicant category'],
-      ['presentationType', 'Presentation type'],
       ['topicTheme', 'Conference theme / topic area'],
-      ['topicSubtopic', 'Research paper subtopic'],
       ['shortDescription', 'Abstract / short summary'],
-      ['keywords', 'Keywords'],
-      ['correspondingAuthor', 'Primary author name'],
-      ['coAuthorNames', 'Co-author name(s)'],
-      ['guideName', 'Guide / mentor name'],
-      ['preferredPresentationMode', 'Preferred presentation mode'],
       ['attendInPerson', 'Conference attendance option'],
       ['researchDeclarationPresent', 'Research presentation declaration'],
       ['researchDeclarationRules', 'Research rules declaration'],
