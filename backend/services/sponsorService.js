@@ -29,18 +29,31 @@ const SPONSOR_FEES = {
   'Standard Pavilion': 29999
 };
 
+const EXHIBITOR_STALL_TIERS = new Set(['Premium Exhibitor', 'Standard Exhibitor', 'Standard Pavilion']);
+
 const SponsorService = {
   async submitInquiry(body) {
     const companyName = sanitize(body.companyName);
     const contactPerson = sanitize(body.contactPerson);
     const email = sanitize(body.email).toLowerCase();
-    const phone = sanitize(body.phone);
     const sponsorTier = sanitize(body.sponsorTier);
     const message = sanitize(body.message);
-    const inquiryType = sanitize(body.inquiryType) === 'stall' ? 'stall' : 'sponsor';
+    const designation = sanitize(body.designation);
+    const productsServices = sanitize(body.productsServices || body.products_services);
+    const website = sanitize(body.website);
+    const rawInquiryType = sanitize(body.inquiryType);
+    const inquiryType = ['stall', 'exhibitor'].includes(rawInquiryType) ? rawInquiryType : 'sponsor';
+    const isExhibitor = inquiryType === 'exhibitor';
 
-    if (!companyName || !contactPerson || !email || !phone || !sponsorTier) {
-      throw { status: 400, message: 'Company name, contact person, email, phone, and sponsorship or stall tier are required.' };
+    let phone = String(body.phone || '').replace(/\D/g, '');
+    if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
+    if (phone.length === 11 && phone.startsWith('0')) phone = phone.slice(1);
+
+    const missingField = !companyName || !contactPerson || !email || !phone || !sponsorTier || (isExhibitor && !productsServices);
+    if (missingField) {
+      throw { status: 400, message: isExhibitor
+        ? 'Company name, contact person, email, mobile number, stall package, and products / services to exhibit are required.'
+        : 'Company name, contact person, email, phone, and sponsorship or stall tier are required.' };
     }
 
     if (!isEmail(email)) {
@@ -48,7 +61,11 @@ const SponsorService = {
     }
 
     if (!/^\d{10}$/.test(phone)) {
-      throw { status: 400, message: 'Please enter a valid 10 digit phone number.' };
+      throw { status: 400, message: 'Please enter a valid 10 digit mobile number.' };
+    }
+
+    if (isExhibitor && !EXHIBITOR_STALL_TIERS.has(sponsorTier)) {
+      throw { status: 400, message: 'Please select a valid stall package.' };
     }
 
     const existing = await SubmissionLookupModel.findSponsorByEmailAndType(email, inquiryType);
@@ -78,7 +95,10 @@ const SponsorService = {
       paymentStatus,
       paymentMethod: '',
       message,
-      inquiryType
+      inquiryType,
+      designation,
+      productsServices,
+      website
     };
 
     const { refId } = await SponsorModel.create(sponsorData);
@@ -92,7 +112,7 @@ const SponsorService = {
     });
 
     return {
-      message: inquiryType === 'stall' ? 'Stall booking submitted successfully. Payment is pending verification.' : 'Sponsor inquiry submitted successfully. Payment is pending verification.',
+      message: isExhibitor ? 'Exhibitor request submitted successfully. Payment is pending verification.' : inquiryType === 'stall' ? 'Stall booking submitted successfully. Payment is pending verification.' : 'Sponsor inquiry submitted successfully. Payment is pending verification.',
       id: refId,
       emailStatus: 'Email being sent to Info@icaih.in'
     };
