@@ -13,23 +13,38 @@ function sanitize(val) {
 
 // New fee configuration for ICAIH 2027
 const FEES = {
-  student: 1000,
+  ug: 1000,
+  pg: 1500,
+  nursing: 500,
   faculty: 2000,
-  workshop: 500
+  workshop: 750
 };
 
-const STUDENT_CATEGORIES = new Set([
+const UG_STUDENT_CATEGORIES = new Set([
   'School Student',
   'UG Medical Student (MBBS / BDS / AYUSH)',
   'Intern / CRRI',
-  'PG Medical Student',
-  'Nursing / Allied Health Student',
   'Engineering / Technology Student'
 ]);
 
+const PG_STUDENT_CATEGORIES = new Set([
+  'PG Medical Student'
+]);
+
+const NURSING_PARAMEDICAL_CATEGORIES = new Set([
+  'Nursing / Allied Health Student',
+  'Nurse / Allied Health Professional'
+]);
+
+function getCategoryRegistrationFee(participantCategory) {
+  if (UG_STUDENT_CATEGORIES.has(participantCategory)) return FEES.ug;
+  if (PG_STUDENT_CATEGORIES.has(participantCategory)) return FEES.pg;
+  if (NURSING_PARAMEDICAL_CATEGORIES.has(participantCategory)) return FEES.nursing;
+  return FEES.faculty;
+}
+
 function calculateNewRegistrationFee({ participantCategory, workshopCount = 0 }) {
-  const isStudent = STUDENT_CATEGORIES.has(participantCategory);
-  const registrationFee = isStudent ? FEES.student : FEES.faculty;
+  const registrationFee = getCategoryRegistrationFee(participantCategory);
   const workshopFee = Number(workshopCount || 0) * FEES.workshop;
   const totalFee = registrationFee + workshopFee;
   
