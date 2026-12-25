@@ -495,7 +495,7 @@ function renderStallPackages() {
 
   grid.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   grid.querySelectorAll('[data-stall-tier]').forEach(btn =>
-    btn.addEventListener('click', () => openSponsorModal('stall', btn.dataset.stallTier))
+    btn.addEventListener('click', () => openExhibitorModal(btn.dataset.stallTier))
   );
 }
 
@@ -503,7 +503,7 @@ renderSponsorPackages();
 renderStallPackages();
 populateSponsorTierOptions();
 
-document.getElementById('openStallModal')?.addEventListener('click', () => openSponsorModal('stall'));
+document.getElementById('openStallModal')?.addEventListener('click', () => openExhibitorModal());
 
 function formatINR(amount) {
   return '₹' + Number(amount || 0).toLocaleString('en-IN');
@@ -1132,6 +1132,181 @@ document.getElementById('closeSponsorModal')?.addEventListener('click', closeSpo
 
 document.getElementById('sponsorModal')?.addEventListener('click', e => {
   if (e.target.id === 'sponsorModal') closeSponsorModal();
+});
+
+/* ── Exhibitor modal (reuses the sponsor modal design + submit flow) ── */
+function populateExhibitorPackageOptions(selectedTier = '') {
+  const select = document.getElementById('exhibitorStallPackage');
+  if (!select) return;
+
+  select.innerHTML = '<option value="" aria-label="Choose a stall package"></option>' + STALL_PACKAGES
+    .map(pkg => `<option value="${pkg.title}">${pkg.title} – ${formatSponsorFee(pkg.amount)}</option>`)
+    .join('');
+
+  if (selectedTier && STALL_PACKAGES.some(pkg => pkg.title === selectedTier)) {
+    select.value = selectedTier;
+  }
+}
+
+function updateExhibitorFeeUI() {
+  const tier = document.getElementById('exhibitorStallPackage')?.value || '';
+  const pkg = STALL_PACKAGES.find(p => p.title === tier);
+  const feeText = document.getElementById('exhibitorSelectedFeeText');
+  const feeNote = document.getElementById('exhibitorSelectedFeeNote');
+
+  if (feeText) feeText.textContent = pkg ? formatSponsorFee(pkg.amount) : 'Select Stall Package';
+  if (feeNote) {
+    feeNote.textContent = pkg
+      ? `${pkg.title} stall package — the fee will be confirmed by the ICAIH 2027 team.`
+      : 'Select a stall package to view the fee.';
+  }
+}
+
+function openExhibitorModal(selectedTier = '') {
+  const modal = document.getElementById('exhibitorModal');
+  if (!modal) return;
+
+  populateExhibitorPackageOptions(selectedTier);
+  updateExhibitorFeeUI();
+  showMessage('exhibitorMessage', '', '');
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeExhibitorModal() {
+  const modal = document.getElementById('exhibitorModal');
+  if (!modal) return;
+
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function normalizeIndianMobile(value) {
+  const digits = String(value || '').replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return digits;
+}
+
+document.querySelectorAll('.footer-exhibitor-open').forEach(btn => {
+  btn.addEventListener('click', () => openExhibitorModal());
+});
+
+document.getElementById('closeExhibitorModal')?.addEventListener('click', closeExhibitorModal);
+
+document.getElementById('exhibitorModal')?.addEventListener('click', e => {
+  if (e.target.id === 'exhibitorModal') closeExhibitorModal();
+});
+
+document.getElementById('exhibitorStallPackage')?.addEventListener('change', updateExhibitorFeeUI);
+
+document.getElementById('exhibitorForm')?.addEventListener('input', e => {
+  if (e.target.classList?.contains('field-error')) e.target.classList.remove('field-error');
+});
+
+document.getElementById('exhibitorForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+
+  const requiredFields = [
+    ['companyName', 'Company / organization name'],
+    ['contactPerson', 'Contact person name'],
+    ['email', 'Email'],
+    ['phone', 'Mobile number'],
+    ['sponsorTier', 'Stall package'],
+    ['productsServices', 'Products / services to exhibit']
+  ];
+
+  for (const [name, label] of requiredFields) {
+    const field = form.querySelector(`[name="${name}"]`);
+    if (!field || !String(field.value || '').trim()) {
+      field?.classList.add('field-error');
+      field?.focus({ preventScroll: false });
+      showMessage('exhibitorMessage', `${label} is required.`, 'error');
+      return;
+    }
+  }
+
+  const email = String(form.email.value || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    form.email.classList.add('field-error');
+    form.email.focus({ preventScroll: false });
+    showMessage('exhibitorMessage', 'Please enter a valid email address.', 'error');
+    return;
+  }
+
+  const mobile = normalizeIndianMobile(form.phone.value);
+  if (!/^\d{10}$/.test(mobile)) {
+    form.phone.classList.add('field-error');
+    form.phone.focus({ preventScroll: false });
+    showMessage('exhibitorMessage', 'Please enter a valid 10 digit mobile number (+91 prefix allowed).', 'error');
+    return;
+  }
+
+  const formData = new FormData(form);
+  formData.set('phone', mobile);
+  const selectedPkg = STALL_PACKAGES.find(pkg => pkg.title === formData.get('sponsorTier'));
+  formData.set('feeAmount', String(selectedPkg ? selectedPkg.amount : 0));
+  formData.set('paymentStatus', 'pending-verification');
+
+  const submitButton = document.getElementById('exhibitorSubmitBtn');
+  const originalSubmitText = submitButton ? submitButton.textContent : '';
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+  }
+
+  showMessage('exhibitorMessage', 'Submitting exhibitor request…', '');
+
+  try {
+    const response = await fetch(`${API_BASE}/api/sponsor-inquiry`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(formData.entries()))
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(result.message || 'Exhibitor request failed.');
+    }
+
+    const submittedData = Object.fromEntries(formData.entries());
+    const submittedRefId = result.refId || result.id || `ICAIH-${Date.now().toString(36).toUpperCase()}`;
+
+    showMessage('exhibitorMessage', result.message || 'Exhibitor request submitted successfully.', 'ok');
+
+    form.reset();
+    updateExhibitorFeeUI();
+    closeExhibitorModal();
+    await waitForSuccessPopup();
+
+    openSubmissionSuccessModal({
+      tag: 'Exhibitor Request Submitted',
+      title: 'Exhibitor Request Received!',
+      body: 'Thank you for your interest in exhibiting at <strong>ICAIH 2027</strong>. Your exhibitor request has been received successfully.',
+      details: [
+        { label: 'Company Name', value: submittedData.companyName },
+        { label: 'Contact Person', value: submittedData.contactPerson },
+        { label: 'Email', value: submittedData.email },
+        { label: 'Stall Package', value: submittedData.sponsorTier },
+        { label: 'Registration ID', value: submittedRefId },
+        { label: 'Status', value: 'Received Successfully' }
+      ],
+      note: 'Your exhibitor request has been saved. The ICAIH 2027 team will contact you regarding stall allocation and setup instructions.'
+    });
+  } catch (error) {
+    showMessage('exhibitorMessage', error.message || 'Unable to submit. Please try again.', 'error');
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = originalSubmitText || 'Submit Exhibitor Request';
+    }
+  }
 });
 
 
@@ -2301,6 +2476,7 @@ document.getElementById('sponsorForm')?.addEventListener('submit', async e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeSponsorModal();
+    closeExhibitorModal();
     closeSuccessModal();
     closeSubmissionSuccessModal();
   }
@@ -3468,7 +3644,7 @@ document.querySelectorAll('[data-guideline-action]').forEach(button => {
     } else if (action === 'sponsor') {
       openSponsorFromGuidelines('', 'sponsor');
     } else if (action === 'stall') {
-      openSponsorFromGuidelines('Standard Pavilion', 'stall');
+      openExhibitorModal('Standard Pavilion');
     }
   });
 });
