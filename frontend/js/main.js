@@ -1444,7 +1444,7 @@ function openCompetitionClosedModal() {
     title: 'Submissions are closed.',
     body: `
       <p>Submissions are closed.</p>
-      <p>The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination for ICAIH 2027 was 12 October 2026.</p>
+      <p>The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination for ICAIH 2027 was 2 January 2027.</p>
       <p>Thank you for your interest and support.</p>
     `,
     details: [],
@@ -1478,6 +1478,7 @@ function resetApplicationFormState(form, applicationType = 'pre-conference-compe
   });
   form.querySelectorAll('input[type="file"]').forEach(field => { field.value = ''; });
   form.querySelectorAll('.field-error').forEach(field => field.classList.remove('field-error'));
+  clearPaperFiles();
   showMessage('applicationMessage', '', '');
   setApplicationType(applicationType);
     syncPreConferenceSubmissionTitle();
@@ -1839,7 +1840,22 @@ async function submitRegistrationWizard(event) {
   }
 
   // Otherwise, open payment popup
-  openPaymentPopup(fees);
+  openPaymentPopup({
+    context: 'registration',
+    lines: [
+      ['Registration fee:', `₹${fees.registrationFee}`],
+      [`Workshops (${fees.workshopCount} × ₹500):`, `₹${fees.workshopFee}`]
+    ],
+    total: fees.totalFee,
+    submitLabel: 'I have paid – Submit Registration',
+    upiNote: 'ICAIH%202027%20Registration',
+    onSubmit: () => {
+      const utrHidden = document.getElementById('utrNumber');
+      const paymentUtr = document.getElementById('paymentUtr');
+      if (utrHidden) utrHidden.value = paymentUtr ? paymentUtr.value.trim() : '';
+      doSubmitRegistration();
+    }
+  });
 }
 
 async function doSubmitRegistration() {
@@ -1903,23 +1919,55 @@ async function doSubmitRegistration() {
   }
 }
 
-function openPaymentPopup(fees) {
+let paymentContext = 'registration';
+let paymentAfterSubmit = null;
+
+function openPaymentPopup(options = {}) {
   const modal = document.getElementById('paymentModal');
   if (!modal) return;
 
-  // Update fee breakdown
-  document.getElementById('paymentRegFee').textContent = `₹${fees.registrationFee}`;
-  document.getElementById('paymentWorkshopCount').textContent = fees.workshopCount;
-  document.getElementById('paymentWorkshopFee').textContent = `₹${fees.workshopFee}`;
-  document.getElementById('paymentTotalFee').textContent = `₹${fees.totalFee}`;
-  document.getElementById('paymentExactAmount').textContent = `₹${fees.totalFee}`;
+  const {
+    lines = [],
+    total = 0,
+    context = 'registration',
+    submitLabel = 'I have paid – Submit Registration',
+    upiNote = 'ICAIH%202027%20Registration',
+    onSubmit = null
+  } = options;
+
+  paymentContext = context;
+  paymentAfterSubmit = onSubmit;
+
+  // Update fee breakdown rows
+  const rowsContainer = document.getElementById('paymentFeeRows');
+  if (rowsContainer) {
+    rowsContainer.innerHTML = '';
+    lines.forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'payment-fee-row';
+      const labelEl = document.createElement('span');
+      labelEl.textContent = label;
+      const valueEl = document.createElement('span');
+      valueEl.textContent = value;
+      row.appendChild(labelEl);
+      row.appendChild(valueEl);
+      rowsContainer.appendChild(row);
+    });
+  }
+
+  document.getElementById('paymentTotalFee').textContent = `₹${total}`;
+  document.getElementById('paymentExactAmount').textContent = `₹${total}`;
 
   // Update UPI link for mobile
-  const upiLink = `upi://pay?pa=PPQR01.AWMWHL@iob&pn=ICAIH%202027&am=${fees.totalFee}&cu=INR&tn=ICAIH%202027%20Registration`;
+  const upiLink = `upi://pay?pa=PPQR01.AWMWHL@iob&pn=ICAIH%202027&am=${total}&cu=INR&tn=${upiNote}`;
   const payButton = document.getElementById('payWithUpiApp');
   if (payButton) {
     payButton.href = upiLink;
   }
+
+  // Update submit button label
+  const submitBtn = document.getElementById('submitAfterPayment');
+  if (submitBtn) submitBtn.textContent = submitLabel;
 
   // Clear UTR input and error
   const utrInput = document.getElementById('paymentUtr');
@@ -1943,11 +1991,14 @@ function closePaymentPopup() {
 
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
+  paymentAfterSubmit = null;
 
-  // Untick declaration checkbox
-  const declarationCheckbox = registrationForm.querySelector('input[name="declaration"]');
-  if (declarationCheckbox) {
-    declarationCheckbox.checked = false;
+  // Untick declaration checkbox (registration flow only)
+  if (paymentContext === 'registration') {
+    const declarationCheckbox = registrationForm.querySelector('input[name="declaration"]');
+    if (declarationCheckbox) {
+      declarationCheckbox.checked = false;
+    }
   }
 }
 
@@ -2006,14 +2057,15 @@ function initPaymentPopup() {
       // Clear error and save UTR
       if (utrInput) utrInput.classList.remove('error');
       if (utrError) utrError.textContent = '';
-      
-      const utrHidden = document.getElementById('utrNumber');
-      if (utrHidden) utrHidden.value = utr;
 
-      // Close modal and submit
+      // Close modal and run the pending submit
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
-      doSubmitRegistration();
+      const callback = paymentAfterSubmit;
+      paymentAfterSubmit = null;
+      if (typeof callback === 'function') {
+        callback();
+      }
     });
   }
 
@@ -2270,10 +2322,23 @@ const APPLICATION_CATEGORY_OPTIONS = {
 };
 
 const APPLICATION_LABELS = {
-  'pre-conference-competition': 'Pre-Conference Competitions Application Form (Submission Deadline: 12 October 2026)',
-  'research-paper': 'Research Paper Submission Form — Free Submission (Deadline: 12 October 2026)',
+  'pre-conference-competition': 'Pre-Conference Competitions Application Form (Submission Deadline: 2 January 2027)',
+  'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 2 January 2027)',
   'award-nomination': 'ICAIH 2027 International Awards Nomination Form'
 };
+
+// Research paper submission fees (single config — keep in sync with backend PAPER_FEES)
+const PAPER_FEES = { individual: 2000, team: 2500 };
+
+// Fields that are optional only on the Research Paper form
+const RESEARCH_PAPER_OPTIONAL_FIELDS = new Set([
+  'designation',
+  'shortDescription',
+  'keywords',
+  'applicantConfirmationName',
+  'applicantConfirmationDate',
+  'signatureName'
+]);
 
 const APPLICATION_FIELD_CLASS = {
   'pre-conference-competition': 'pre-competition-fields',
@@ -2397,6 +2462,146 @@ function showApplicationFormPage(type) {
   }, 80);
 }
 
+function getPaperSubmissionType() {
+  return document.querySelector('.research-paper-fields input[name="paperSubmissionType"]:checked:not(:disabled)')?.value || '';
+}
+
+function getPaperTeamMembers() {
+  const value = document.querySelector('.research-paper-fields textarea[name="paperTeamMemberNames"]:not(:disabled)')?.value || '';
+  return value.split(/[\n,;]+/).map(name => name.trim()).filter(Boolean);
+}
+
+function updatePaperTeamBlock() {
+  const block = document.getElementById('paperTeamBlock');
+  if (!block) return;
+  const isTeam = getPaperSubmissionType() === 'Team';
+  block.hidden = !isTeam;
+  if (!isTeam) {
+    const textarea = block.querySelector('textarea');
+    if (textarea) {
+      textarea.value = '';
+      textarea.required = false;
+      textarea.classList.remove('field-error');
+    }
+  }
+}
+
+function calculatePaperFee() {
+  const type = getPaperSubmissionType();
+  const isTeam = type === 'Team';
+  const members = getPaperTeamMembers();
+  return {
+    type,
+    isTeam,
+    memberCount: members.length,
+    members,
+    amount: isTeam ? PAPER_FEES.team : PAPER_FEES.individual
+  };
+}
+
+/* Research paper multi-file upload — accumulated selection so files can be added
+   in several picks without losing the previous ones (kept in sync with the
+   input via DataTransfer so FormData picks them all up). */
+const PAPER_FILE_MAX_COUNT = 5;
+const PAPER_FILE_MAX_EACH = 5 * 1024 * 1024;
+const PAPER_FILE_MAX_TOTAL = 10 * 1024 * 1024;
+const PAPER_FILE_EXT = /\.(pdf|doc|docx|ppt|pptx)$/i;
+const paperSelectedFiles = [];
+
+function getPaperFileInput() {
+  return document.querySelector('.research-paper-fields input[name="paperFile"]');
+}
+
+function syncPaperFileInput() {
+  const input = getPaperFileInput();
+  if (!input) return;
+  const dt = new DataTransfer();
+  paperSelectedFiles.forEach(file => dt.items.add(file));
+  input.files = dt.files;
+}
+
+function formatPaperFileSize(bytes) {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+function showPaperFileError(message) {
+  const el = document.getElementById('paperFileError');
+  if (el) el.textContent = message || '';
+}
+
+function renderPaperFileList() {
+  const list = document.getElementById('paperFileList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  paperSelectedFiles.forEach((file, index) => {
+    const item = document.createElement('li');
+    item.className = 'paper-file-item';
+
+    const name = document.createElement('span');
+    name.className = 'paper-file-name';
+    name.textContent = `${file.name} (${formatPaperFileSize(file.size)})`;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'paper-file-remove';
+    removeBtn.textContent = '×';
+    removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
+    removeBtn.addEventListener('click', () => {
+      paperSelectedFiles.splice(index, 1);
+      syncPaperFileInput();
+      renderPaperFileList();
+      showPaperFileError('');
+    });
+
+    item.appendChild(name);
+    item.appendChild(removeBtn);
+    list.appendChild(item);
+  });
+}
+
+function addPaperFiles(newFiles) {
+  showPaperFileError('');
+  const rejected = [];
+
+  Array.from(newFiles || []).forEach(file => {
+    if (!PAPER_FILE_EXT.test(file.name)) {
+      rejected.push(`${file.name}: only PDF, DOC, DOCX, PPT and PPTX files are allowed.`);
+      return;
+    }
+    if (file.size > PAPER_FILE_MAX_EACH) {
+      rejected.push(`${file.name} is larger than 5 MB.`);
+      return;
+    }
+    if (paperSelectedFiles.some(existing => existing.name === file.name && existing.size === file.size)) {
+      rejected.push(`${file.name} is already added.`);
+      return;
+    }
+    if (paperSelectedFiles.length >= PAPER_FILE_MAX_COUNT) {
+      rejected.push(`${file.name}: you can upload a maximum of 5 files.`);
+      return;
+    }
+    if (paperSelectedFiles.reduce((sum, f) => sum + f.size, 0) + file.size > PAPER_FILE_MAX_TOTAL) {
+      rejected.push(`${file.name}: the total size of all files must be 10 MB or less.`);
+      return;
+    }
+    paperSelectedFiles.push(file);
+  });
+
+  if (rejected.length) showPaperFileError(rejected.join(' '));
+
+  syncPaperFileInput();
+  renderPaperFileList();
+}
+
+function clearPaperFiles() {
+  paperSelectedFiles.length = 0;
+  syncPaperFileInput();
+  renderPaperFileList();
+  showPaperFileError('');
+}
+
 function openApplicationModal() {
   const modal = document.getElementById('applicationModal');
   if (!modal) return;
@@ -2473,6 +2678,7 @@ function setApplicationType(type) {
 
   setInactiveApplicationFields();
   setConditionalOtherFields();
+  updatePaperTeamBlock();
   renderResearchPaperSubtopics();
   applyApplicationRequiredFields();
   updateApplicationFileMailLinks();
@@ -2481,20 +2687,45 @@ function setApplicationType(type) {
 }
 
 function validateApplicationFiles(form) {
-  const maxBytes = 15 * 1024 * 1024;
   const applicationType = getSafeApplicationType(document.getElementById('applicationType')?.value);
-  const allowedExt = applicationType === 'research-paper'
-    ? /\.(pdf|doc|docx)$/i
+  const isResearch = applicationType === 'research-paper';
+  const maxBytes = isResearch ? PAPER_FILE_MAX_EACH : 15 * 1024 * 1024;
+  const maxLabel = isResearch ? '5 MB' : '15 MB';
+  const allowedExt = isResearch
+    ? PAPER_FILE_EXT
     : /\.(pdf|doc|docx|ppt|pptx|png|jpg|jpeg)$/i;
-  const errorText = applicationType === 'research-paper'
-    ? 'Invalid file type. Accepted formats for research paper: PDF, DOC, DOCX.'
+  const errorText = isResearch
+    ? 'Invalid file type. Accepted formats for research paper: PDF, DOC, DOCX, PPT, PPTX.'
     : 'Invalid file type. Accepted formats: PDF, DOC, DOCX, PPT, PPTX, PNG, JPG.';
   const fileInputs = Array.from(form.querySelectorAll('input[type="file"]:not(:disabled)'));
-  const files = fileInputs.flatMap(input => Array.from(input.files || []));
+  const files = isResearch
+    ? paperSelectedFiles.slice()
+    : fileInputs.flatMap(input => Array.from(input.files || []));
+
+  if (isResearch) {
+    if (!files.length) {
+      showPaperFileError('Please upload at least one research paper file.');
+      showMessage('applicationMessage', 'Please upload your research paper (PDF, DOC, DOCX, PPT or PPTX — at least one file is required).', 'error');
+      return false;
+    }
+
+    if (files.length > PAPER_FILE_MAX_COUNT) {
+      showPaperFileError('You can upload a maximum of 5 files.');
+      showMessage('applicationMessage', 'You can upload a maximum of 5 files for the research paper.', 'error');
+      return false;
+    }
+
+    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+    if (totalSize > PAPER_FILE_MAX_TOTAL) {
+      showPaperFileError('The total size of all files must be 10 MB or less.');
+      showMessage('applicationMessage', 'The total size of all uploaded files must be 10 MB or less.', 'error');
+      return false;
+    }
+  }
 
   for (const file of files) {
     if (file.size > maxBytes) {
-      showMessage('applicationMessage', `${file.name} is larger than 15 MB.`, 'error');
+      showMessage('applicationMessage', `${file.name} is larger than ${maxLabel}.`, 'error');
       return false;
     }
 
@@ -2610,11 +2841,18 @@ function applyApplicationRequiredFields() {
   removeAutoRequiredStars(form);
   setConditionalOtherFields();
 
+  const applicationType = getSafeApplicationType(document.getElementById('applicationType')?.value);
+
   const fields = Array.from(form.querySelectorAll('input, select, textarea'))
     .filter(field => field.name !== 'participationType' && field.name !== 'individualMemberName' && field.name !== 'teamMembersCount' && field.name !== 'teamMemberNames');
 
   fields.forEach(field => {
     if (field.type === 'hidden' || field.disabled) return;
+
+    if (applicationType === 'research-paper' && RESEARCH_PAPER_OPTIONAL_FIELDS.has(field.name)) {
+      field.required = false;
+      return;
+    }
 
     const visible = isVisibleApplicationElement(field);
     if (!visible) {
@@ -2961,6 +3199,17 @@ document.querySelectorAll('.research-paper-fields input[name="topicTheme"]').for
   input.addEventListener('change', renderResearchPaperSubtopics);
 });
 
+document.querySelectorAll('input[name="paperSubmissionType"]').forEach(input => {
+  input.addEventListener('change', () => {
+    updatePaperTeamBlock();
+    applyApplicationRequiredFields();
+  });
+});
+
+getPaperFileInput()?.addEventListener('change', e => {
+  addPaperFiles(e.target.files);
+});
+
 document.querySelectorAll('#applicationForm input, #applicationForm select, #applicationForm textarea').forEach(field => {
   field.addEventListener('input', () => {
     field.classList.remove('field-error');
@@ -2982,7 +3231,8 @@ setApplicationType('pre-conference-competition');
 syncPreConferenceSubmissionTitle();
 updateApplicationFileMailLinks();
 
-const APPLICATION_SUBMISSION_DEADLINE = new Date('2026-10-12T23:59:59+05:30');
+// Single deadline config for competition / research paper / award submissions (end of day, Asia/Kolkata)
+const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-02T23:59:59+05:30');
 
 document.getElementById('applicationForm')?.addEventListener('submit', async e => {
   e.preventDefault();
@@ -2998,6 +3248,53 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
   if (!validatePhoneFields(form, 'applicationMessage')) return;
   if (!validateApplicationFiles(form)) return;
 
+  const applicationType = getSafeApplicationType(document.getElementById('applicationType')?.value);
+
+  if (applicationType === 'research-paper') {
+    const paper = calculatePaperFee();
+
+    if (!paper.type) {
+      showMessage('applicationMessage', 'Please select a submission type: Individual or Team (3–4 members).', 'error');
+      return;
+    }
+
+    if (paper.isTeam && (paper.memberCount < 3 || paper.memberCount > 4)) {
+      showMessage('applicationMessage', 'Team submissions must include 3 to 4 member names (including the applicant).', 'error');
+      const teamInput = form.querySelector('textarea[name="paperTeamMemberNames"]');
+      if (teamInput) {
+        teamInput.classList.add('field-error');
+        teamInput.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    openPaymentPopup({
+      context: 'paper',
+      lines: [
+        [
+          paper.isTeam
+            ? `Research paper submission – Team (${paper.memberCount} members):`
+            : 'Research paper submission – Individual:',
+          `₹${paper.amount}`
+        ]
+      ],
+      total: paper.amount,
+      submitLabel: 'I have paid – Submit Paper',
+      upiNote: 'ICAIH%202027%20Research%20Paper%20Submission',
+      onSubmit: () => {
+        const utrHidden = document.getElementById('applicationUtrNumber');
+        const paymentUtr = document.getElementById('paymentUtr');
+        if (utrHidden) utrHidden.value = paymentUtr ? paymentUtr.value.trim() : '';
+        submitApplicationForm(form);
+      }
+    });
+    return;
+  }
+
+  submitApplicationForm(form);
+});
+
+async function submitApplicationForm(form) {
   const submitButton = document.getElementById('applicationSubmitBtn');
   const originalSubmitText = submitButton ? submitButton.textContent : '';
 
@@ -3077,10 +3374,10 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
       'research-paper': {
         tag: 'Research Paper Submitted',
         title: 'Research Paper Submission Received!',
-        body: 'Thank you for submitting your research paper to <strong>ICAIH 2027</strong> — free of cost. Your form and uploaded files have been received successfully.',
-        categoryLabel: 'Presentation Type',
-        categoryValue: submittedData.presentationType || submittedData.topicTheme || submittedData.submissionTitle,
-        note: 'Your research paper submission has been saved. The review committee will evaluate it and communicate the next steps by email. Top-ranked papers receive cash awards up to ₹3,00,000 plus a compulsory certificate.'
+        body: 'Thank you for submitting your research paper to <strong>ICAIH 2027</strong>. Your form, uploaded paper, and payment details have been received successfully.',
+        categoryLabel: 'Submission Type',
+        categoryValue: submittedData.paperSubmissionType || submittedData.topicTheme || submittedData.submissionTitle,
+        note: 'Your research paper submission has been saved and your payment is pending verification by the ICAIH team. The review committee will evaluate it and communicate the next steps by email. Top-ranked papers receive cash awards up to ₹3,00,000 plus a compulsory certificate.'
       },
       'award-nomination': {
         tag: 'Award Nomination Submitted',
@@ -3092,6 +3389,23 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
       }
     };
     const successConfig = successConfigByType[submittedType];
+
+    const successDetails = [
+      { label: 'Applicant Name', value: submittedData.fullName || submittedData.nomineeName },
+      { label: 'Email', value: submittedData.email },
+      { label: 'Form Type', value: submittedLabel },
+      { label: successConfig.categoryLabel, value: successConfig.categoryValue },
+      { label: 'Registration ID', value: submittedRefId },
+      { label: 'Submission Status', value: 'Received Successfully' }
+    ];
+
+    if (submittedType === 'research-paper') {
+      successDetails.push(
+        { label: 'Amount Payable', value: result.feeAmount ? formatINR(result.feeAmount) : '' },
+        { label: 'UPI UTR Number', value: submittedData.utrNumber },
+        { label: 'Payment Status', value: 'Pending verification' }
+      );
+    }
 
     showMessage(
       'applicationMessage',
@@ -3107,14 +3421,7 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
       tag: successConfig.tag,
       title: successConfig.title,
       body: successConfig.body,
-      details: [
-        { label: 'Applicant Name', value: submittedData.fullName || submittedData.nomineeName },
-        { label: 'Email', value: submittedData.email },
-        { label: 'Form Type', value: submittedLabel },
-        { label: successConfig.categoryLabel, value: successConfig.categoryValue },
-        { label: 'Registration ID', value: submittedRefId },
-        { label: 'Submission Status', value: 'Received Successfully' }
-      ],
+      details: successDetails,
       note: successConfig.note
     });
   } catch (error) {
@@ -3125,7 +3432,7 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
       submitButton.textContent = originalSubmitText || 'Submit Application';
     }
   }
-});
+}
 
 /* Add Apply Now modal to ESC close behavior */
 document.addEventListener('keydown', e => {
@@ -3420,7 +3727,7 @@ const ICAIH_CONFERENCE_GALLERY = [{"src":"assets/gallery-curated-2026-v4/gallery
   galleryImages.slice(0, 20).forEach(img => {
     pages.push({ title: 'ICAIH 2026 Highlights', body: img.caption || img.alt || 'Moment from ICAIH 2026.', img: img.src });
   });
-  pages.push({ title: 'Looking Ahead — ICAIH 2027', body: 'Research paper submission for ICAIH 2027 is free of cost, closing 12 October 2026. Top research papers receive cash awards of ₹3,00,000 / ₹2,00,000 / ₹1,00,000 plus a compulsory certificate for every participant.' });
+  pages.push({ title: 'Looking Ahead — ICAIH 2027', body: 'Research paper submission for ICAIH 2027: Individual ₹2000 | Team (3–4 members) ₹2500, closing 2 January 2027. Top research papers receive cash awards of ₹3,00,000 / ₹2,00,000 / ₹1,00,000 plus a compulsory certificate for every participant.' });
   pages.push({ title: 'Acknowledgements', body: 'With thanks to all authors, reviewers, chief guests, speakers and delegates of ICAIH 2026. — Myth Reality Technologies Pvt. Ltd.' });
   if (pages.length % 2 !== 0) pages.push({ title: 'ICAIH 2027', body: 'See you at Vellore Institute of Technology (VIT), Chennai Campus — 29 & 30 January 2027.' });
 
