@@ -129,6 +129,10 @@ async function initDB() {
         applicant_confirm_name     VARCHAR(150),
         applicant_confirm_date     VARCHAR(40),
         applicant_signature        VARCHAR(150),
+        submission_type            VARCHAR(40),
+        fee_amount                 DECIMAL(10,2) DEFAULT 0,
+        utr_number                 VARCHAR(20),
+        payment_status             VARCHAR(30) DEFAULT 'pending-verification',
         created_at                  DATETIME DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -181,7 +185,11 @@ async function initDB() {
       ['reviewer_comments', 'TEXT'],
       ['applicant_confirm_name', 'VARCHAR(150)'],
       ['applicant_confirm_date', 'VARCHAR(40)'],
-      ['applicant_signature', 'VARCHAR(150)']
+      ['applicant_signature', 'VARCHAR(150)'],
+      ['submission_type', 'VARCHAR(40)'],
+      ['fee_amount', 'DECIMAL(10,2) DEFAULT 0'],
+      ['utr_number', 'VARCHAR(20)'],
+      ['payment_status', "VARCHAR(30) DEFAULT 'pending-verification'"]
     ];
 
     for (const [column, definition] of applicationColumns) {
