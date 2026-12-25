@@ -41,9 +41,10 @@ const ApplicationModel = {
           team_members_count, team_member_names, submission_title, topic_theme, topic_subtopic, short_description,
           expected_impact, paper_track, presentation_type, abstract_text, keywords, corresponding_author, co_author_names,
           guide_name, preferred_presentation_mode, attend_in_person, file_upload_path,
-          file_upload_original_name, id_upload_path, id_upload_original_name, declaration_confirmed, applicant_confirm_name, applicant_confirm_date, applicant_signature, status,
+          file_upload_original_name, id_upload_path, id_upload_original_name, declaration_confirmed, applicant_confirm_name, applicant_confirm_date, applicant_signature,
+          submission_type, fee_amount, utr_number, payment_status, status,
           created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
         [
           refId,
           data.applicationType,
@@ -82,7 +83,11 @@ const ApplicationModel = {
           data.declarationConfirmed ? 1 : 0,
           data.applicantConfirmName || null,
           data.applicantConfirmDate || null,
-          data.applicantSignature || null
+          data.applicantSignature || null,
+          data.submissionType || null,
+          data.feeAmount ? Number(data.feeAmount) : 0,
+          data.utrNumber || null,
+          data.paymentStatus || null
         ]
       );
 
