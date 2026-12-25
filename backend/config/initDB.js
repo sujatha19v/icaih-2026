@@ -62,6 +62,9 @@ async function initDB() {
         payment_status  VARCHAR(30) DEFAULT 'pending-verification',
         payment_method   VARCHAR(80),
         message         TEXT,
+        designation     VARCHAR(150),
+        products_services TEXT,
+        website         VARCHAR(255),
         created_at      DATETIME     DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -229,6 +232,9 @@ async function initDB() {
       ['fee_amount', 'DECIMAL(10,2) DEFAULT 0'],
       ['payment_status', "VARCHAR(30) DEFAULT 'pending-verification'"],
       ['payment_method', 'VARCHAR(80)'],
+      ['designation', 'VARCHAR(150)'],
+      ['products_services', 'TEXT'],
+      ['website', 'VARCHAR(255)'],
     ];
 
     for (const [column, definition] of sponsorColumns) {
