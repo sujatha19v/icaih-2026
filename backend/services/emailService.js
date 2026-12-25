@@ -103,11 +103,22 @@ async function sendWithBrevoApi(mailOptions) {
 
       if (Array.isArray(item.message.attachments) && item.message.attachments.length > 0) {
         payload.attachment = item.message.attachments
-          .filter((attachment) => attachment?.path && fs.existsSync(attachment.path))
-          .map((attachment) => ({
-            name: attachment.filename || path.basename(attachment.path),
-            content: fs.readFileSync(attachment.path).toString('base64')
-          }));
+          .map((attachment) => {
+            if (attachment?.content) {
+              return {
+                name: attachment.filename || 'attachment',
+                content: Buffer.from(attachment.content).toString('base64')
+              };
+            }
+            if (attachment?.path && fs.existsSync(attachment.path)) {
+              return {
+                name: attachment.filename || path.basename(attachment.path),
+                content: fs.readFileSync(attachment.path).toString('base64')
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
       }
 
       const response = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -480,7 +491,14 @@ function applicationRows(data) {
     ...(!isResearch ? [['Guide / Mentor', data.guideName || '-']] : []),
     ...(!isResearch ? [['Preferred Presentation Mode', data.preferredPresentationMode || '-']] : []),
     ['Attend In Person', data.attendInPerson || '-'],
-    ['Supporting Documents', 'To be sent directly by email to Info@icaih.in if required.'],
+    ...(isResearch ? [
+      ['Submission Type', data.submissionType || '-'],
+      ...(data.teamMemberNames ? [['Team Members', data.teamMemberNames]] : []),
+      ['Submission Fee', data.feeAmount ? formatINR(data.feeAmount) : '-'],
+      ['UPI UTR Number', data.utrNumber || '-'],
+      ['Payment Status', data.paymentStatus || '-'],
+      ['Uploaded Research Paper', (data.paperFiles && data.paperFiles.length ? data.paperFiles.map(f => f.originalName).join('\n') : data.fileUploadOriginalName) || '-']
+    ] : [['Supporting Documents', 'To be sent directly by email to Info@icaih.in if required.']]),
     ...(data.applicantConfirmName ? [['Applicant Confirmation Name', data.applicantConfirmName]] : []),
     ...(data.applicantConfirmDate ? [['Applicant Confirmation Date', data.applicantConfirmDate]] : []),
     ...(data.applicantSignature ? [['Signature', data.applicantSignature]] : [])
@@ -531,7 +549,7 @@ function buildApplicationUserHtml(data) {
       ${applicationRows(data)}
       ${isResearch ? `
       <div style="background:#fff9e6;padding:16px;border-left:4px solid #ffcf40;margin-top:18px;">
-        <p style="margin:0;"><strong>Important:</strong> Please email your full research paper to <a href="mailto:Info@icaih.in">Info@icaih.in</a> with the file name format: <strong>YourName_Research_Topic.pdf</strong></p>
+        <p style="margin:0;"><strong>Payment received:</strong> ${formatINR(data.feeAmount || 0)} (UTR: ${escapeHtml(data.utrNumber || '-')}). Your payment will be verified by the ICAIH team.</p>
       </div>` : ''}
       ${getEventBlock()}
       <p style="margin-top:18px;">Our team will review your submission and contact you for the next steps.</p>
@@ -562,19 +580,24 @@ function getApplicationAttachments(data) {
   const attachments = [];
   const backendRoot = path.join(__dirname, '..');
 
-  if (data.mainFile?.path) {
-    attachments.push({
-      filename: data.mainFile.originalName || path.basename(data.mainFile.path),
-      path: path.join(backendRoot, data.mainFile.path.replace(/^\/+/, ''))
-    });
-  }
+  const pushFile = (file) => {
+    if (!file) return;
+    if (file.buffer) {
+      attachments.push({
+        filename: file.originalName || 'attachment',
+        content: file.buffer
+      });
+    } else if (file.path) {
+      attachments.push({
+        filename: file.originalName || path.basename(file.path),
+        path: path.join(backendRoot, file.path.replace(/^\/+/, ''))
+      });
+    }
+  };
 
-  if (data.idFile?.path) {
-    attachments.push({
-      filename: data.idFile.originalName || path.basename(data.idFile.path),
-      path: path.join(backendRoot, data.idFile.path.replace(/^\/+/, ''))
-    });
-  }
+  pushFile(data.mainFile);
+  pushFile(data.idFile);
+  (data.paperFiles || []).forEach(pushFile);
 
   return attachments;
 }
