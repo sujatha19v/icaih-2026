@@ -1,22 +1,14 @@
 const express = require('express');
 const multer = require('multer');
 const path = require('path');
-const fs = require('fs');
 const controller = require('../controllers/applicationController');
 const { allowedFileTypes, allowedFileExtensions } = require('../services/applicationService');
 
 const router = express.Router();
-const uploadDir = path.join(__dirname, '..', 'uploads', 'applications');
 
-fs.mkdirSync(uploadDir, { recursive: true });
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    const safeOriginalName = file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, '-');
-    cb(null, `${Date.now()}-${Math.round(Math.random() * 1e9)}-${safeOriginalName}`);
-  }
-});
+// Files are kept in memory only (Railway storage is temporary) —
+// the uploaded paper is attached to the admin email instead of being saved on disk.
+const storage = multer.memoryStorage();
 
 const upload = multer({
   storage,
@@ -30,7 +22,8 @@ const upload = multer({
 
 const applicationUpload = upload.fields([
   { name: 'submissionFile', maxCount: 1 },
-  { name: 'idProofFile', maxCount: 1 }
+  { name: 'idProofFile', maxCount: 1 },
+  { name: 'paperFile', maxCount: 5 }
 ]);
 
 router.post('/', (req, res, next) => {
