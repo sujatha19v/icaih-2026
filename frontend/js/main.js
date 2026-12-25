@@ -419,9 +419,9 @@ const ALL_SPONSOR_PACKAGES = [
   { category: 'Associate & Brand Visibility Benefits', title: 'Healthcare Partner', amount: 0, accent: '#0b8f8c', icon: SPONSOR_ICONS.healthcare, benefits: ['Official Healthcare Partner Recognition','Healthcare Sector Brand Visibility','Clinical Innovation Showcase Opportunity','Exhibition Visibility for Healthcare Services','Networking with Healthcare Leaders','Website and Brochure Branding'] },
   { category: 'Associate & Brand Visibility Benefits', title: 'Silver Sponsor', amount: 0, accent: '#b88700', icon: SPONSOR_ICONS.silver, benefits: ['Official Silver Sponsor Recognition','Logo Visibility in Selected Materials','Website and Brochure Branding','Event Recognition During the Conference','Delegate Entry for Sponsor Representatives'] },
   { category: 'Associate & Brand Visibility Benefits', title: 'Associate Sponsor', amount: 0, accent: '#234b9b', icon: SPONSOR_ICONS.associate, benefits: ['Official Associate Sponsor Recognition','Website Visibility in Sponsor Section','Branding in Selected Event Materials','Promotional Mention During Conference Communication','Affordable Brand Exposure to Healthcare and AI Audience'] },
-  { title: 'Premium Exhibitor', amount: 0, accent: '#8a6a00', icon: SPONSOR_ICONS.premium, benefits: ['Exhibition Booth (3m × 3m)','Spacious stall for product and service showcase','Display banners, brochures, standees, and live demos','Direct interaction with healthcare professionals and delegates','Brand visibility on ICAIH 2026 website','Company profile included in the official exhibitor directory','Two complimentary delegate passes'] },
-  { title: 'Standard Exhibitor', amount: 0, accent: '#12315f', icon: SPONSOR_ICONS.associate, benefits: ['Exhibition Booth (2m × 2m)','Dedicated stall space for showcasing products and services','Opportunity to engage directly with participants','Company information included in the exhibitor booklet','One free delegate pass for company representative','Brand exposure among healthcare professionals, students, and researchers'] },
-  { title: 'Standard Pavilion', amount: 0, accent: '#087447', icon: SPONSOR_ICONS.innovation, benefits: ['Startup showcase space','Dedicated table space in the Startup Pavilion','Present innovative healthcare and AI solutions','Startup profile included in the official conference directory','Meet potential investors and funding partners','Interact with AI experts, researchers, and industry leaders','Opportunity to demonstrate ideas and gain valuable feedback','Build collaborations for future growth'] }
+  { title: 'Premium Exhibitor', amount: 39999, accent: '#8a6a00', icon: SPONSOR_ICONS.premium, benefits: ['Exhibition Booth (3m × 3m)','Spacious stall for product and service showcase','Display banners, brochures, standees, and live demos','Direct interaction with healthcare professionals and delegates','Brand visibility on ICAIH 2026 website','Company profile included in the official exhibitor directory','Two complimentary delegate passes'] },
+  { title: 'Standard Exhibitor', amount: 34999, accent: '#12315f', icon: SPONSOR_ICONS.associate, benefits: ['Exhibition Booth (2m × 2m)','Dedicated stall space for showcasing products and services','Opportunity to engage directly with participants','Company information included in the exhibitor booklet','One free delegate pass for company representative','Brand exposure among healthcare professionals, students, and researchers'] },
+  { title: 'Standard Pavilion', amount: 29999, accent: '#087447', icon: SPONSOR_ICONS.innovation, benefits: ['Startup showcase space','Dedicated table space in the Startup Pavilion','Present innovative healthcare and AI solutions','Startup profile included in the official conference directory','Meet potential investors and funding partners','Interact with AI experts, researchers, and industry leaders','Opportunity to demonstrate ideas and gain valuable feedback','Build collaborations for future growth'] }
 ];
 
 const STALL_TIER_NAMES = ['Premium Exhibitor', 'Standard Exhibitor', 'Standard Pavilion'];
@@ -1148,18 +1148,99 @@ function populateExhibitorPackageOptions(selectedTier = '') {
   }
 }
 
-function updateExhibitorFeeUI() {
+function getExhibitorPaymentDetails() {
   const tier = document.getElementById('exhibitorStallPackage')?.value || '';
   const pkg = STALL_PACKAGES.find(p => p.title === tier);
+  const feeAmount = pkg ? Number(pkg.amount || 0) : 0;
+
+  return {
+    sponsorTier: tier,
+    feeAmount,
+    requiresPayment: feeAmount > 0
+  };
+}
+
+function buildExhibitorDynamicQrImageUrl(details) {
+  const upiUrl = buildMythUpiUrl(details, 'Exhibitor');
+  const qrParams = new URLSearchParams({
+    size: '260x260',
+    margin: '10',
+    data: upiUrl
+  });
+  return `https://api.qrserver.com/v1/create-qr-code/?${qrParams.toString()}`;
+}
+
+function setExhibitorPaymentStatus(status, message) {
+  const paymentStatus = document.getElementById('exhibitorPaymentStatus');
+  const paymentStatusText = document.getElementById('exhibitorPaymentStatusText');
+
+  if (paymentStatus) paymentStatus.value = status;
+
+  if (paymentStatusText) {
+    paymentStatusText.textContent = message || '';
+    paymentStatusText.classList.toggle('manual-pending', status === 'pending-verification');
+  }
+}
+
+function updateExhibitorFeeUI() {
+  const details = getExhibitorPaymentDetails();
+  const pkg = STALL_PACKAGES.find(p => p.title === details.sponsorTier);
+
+  const feeAmount = document.getElementById('exhibitorFeeAmount');
   const feeText = document.getElementById('exhibitorSelectedFeeText');
   const feeNote = document.getElementById('exhibitorSelectedFeeNote');
+  const paymentQrText = document.getElementById('exhibitorPaymentQrText');
+  const paymentQrImage = document.getElementById('exhibitorPaymentQrImage');
+  const openPaymentBtn = document.getElementById('openExhibitorPaymentBtn');
+
+  if (feeAmount) feeAmount.value = details.feeAmount;
 
   if (feeText) feeText.textContent = pkg ? formatSponsorFee(pkg.amount) : 'Select Stall Package';
   if (feeNote) {
     feeNote.textContent = pkg
-      ? `${pkg.title} stall package — the fee will be confirmed by the ICAIH 2027 team.`
+      ? `${pkg.title} stall booking fee — pay the exact amount and submit the form with your UTR number.`
       : 'Select a stall package to view the fee.';
   }
+
+  if (openPaymentBtn) openPaymentBtn.disabled = !details.requiresPayment;
+
+  if (paymentQrText) {
+    paymentQrText.textContent = details.requiresPayment
+      ? `Scan and pay exactly ${formatINR(details.feeAmount)} for ${details.sponsorTier}.`
+      : 'Select a stall package to view fee details.';
+  }
+
+  if (paymentQrImage && details.requiresPayment) {
+    paymentQrImage.src = buildExhibitorDynamicQrImageUrl(details);
+    paymentQrImage.alt = `ICAIH 2027 secure payment QR code for ${formatINR(details.feeAmount)}`;
+    paymentQrImage.title = `Scan to pay ${formatINR(details.feeAmount)} for ${details.sponsorTier}`;
+  }
+
+  setExhibitorPaymentStatus(
+    'pending-verification',
+    details.requiresPayment
+      ? 'Complete the payment, enter your UTR number, then submit the form.'
+      : 'Select a package and complete payment on the secure payment page.'
+  );
+}
+
+function openExhibitorPaymentPage() {
+  const details = getExhibitorPaymentDetails();
+
+  if (!details.sponsorTier || !details.requiresPayment) {
+    showMessage('exhibitorMessage', 'Please select a stall package before opening the payment page.', 'error');
+    document.getElementById('exhibitorStallPackage')?.focus();
+    return;
+  }
+
+  showMessage(
+    'exhibitorMessage',
+    `Opening the secure UPI payment flow for ${formatINR(details.feeAmount)}. Complete the payment, then return and submit the form.`,
+    ''
+  );
+
+  const upiUrl = buildMythUpiUrl(details, 'Exhibitor');
+  openUpiAppChooser({ upiUrl, amount: details.feeAmount, purpose: 'Exhibitor', messageId: 'exhibitorMessage' });
 }
 
 function openExhibitorModal(selectedTier = '') {
@@ -1202,6 +1283,9 @@ document.getElementById('exhibitorModal')?.addEventListener('click', e => {
 });
 
 document.getElementById('exhibitorStallPackage')?.addEventListener('change', updateExhibitorFeeUI);
+document.getElementById('exhibitorStallPackage')?.addEventListener('input', updateExhibitorFeeUI);
+
+document.getElementById('openExhibitorPaymentBtn')?.addEventListener('click', openExhibitorPaymentPage);
 
 document.getElementById('exhibitorForm')?.addEventListener('input', e => {
   if (e.target.classList?.contains('field-error')) e.target.classList.remove('field-error');
@@ -1246,7 +1330,16 @@ document.getElementById('exhibitorForm')?.addEventListener('submit', async e => 
     return;
   }
 
+  const utrNumber = String(form.utrNumber?.value || '').replace(/\D/g, '');
+  if (!/^\d{12}$/.test(utrNumber)) {
+    form.utrNumber?.classList.add('field-error');
+    form.utrNumber?.focus({ preventScroll: false });
+    showMessage('exhibitorMessage', 'Please enter the 12 digit UPI Transaction ID / UTR number.', 'error');
+    return;
+  }
+
   const formData = new FormData(form);
+  formData.set('utrNumber', utrNumber);
   formData.set('phone', mobile);
   const selectedPkg = STALL_PACKAGES.find(pkg => pkg.title === formData.get('sponsorTier'));
   formData.set('feeAmount', String(selectedPkg ? selectedPkg.amount : 0));
@@ -1294,10 +1387,13 @@ document.getElementById('exhibitorForm')?.addEventListener('submit', async e => 
         { label: 'Contact Person', value: submittedData.contactPerson },
         { label: 'Email', value: submittedData.email },
         { label: 'Stall Package', value: submittedData.sponsorTier },
+        { label: 'Stall Fee', value: formatINR(submittedData.feeAmount) },
+        { label: 'UPI Transaction ID', value: submittedData.utrNumber },
+        { label: 'Payment Status', value: 'Pending Verification' },
         { label: 'Registration ID', value: submittedRefId },
         { label: 'Status', value: 'Received Successfully' }
       ],
-      note: 'Your exhibitor request has been saved. The ICAIH 2027 team will contact you regarding stall allocation and setup instructions.'
+      note: 'Your exhibitor request has been saved. Your payment will be verified by the ICAIH team, who will contact you regarding stall allocation and setup instructions.'
     });
   } catch (error) {
     showMessage('exhibitorMessage', error.message || 'Unable to submit. Please try again.', 'error');
@@ -1670,20 +1766,36 @@ let currentRegistrationStep = 0;
 
 // Fee configuration
 const FEES = {
-  student: 1000,
+  ug: 1000,
+  pg: 1500,
+  nursing: 500,
   faculty: 2000,
-  workshop: 500
+  workshop: 750
 };
 
-// Student categories
-const STUDENT_CATEGORIES = new Set([
+// Participant category → fee group mapping
+const UG_STUDENT_CATEGORIES = new Set([
   'School Student',
   'UG Medical Student (MBBS / BDS / AYUSH)',
   'Intern / CRRI',
-  'PG Medical Student',
-  'Nursing / Allied Health Student',
   'Engineering / Technology Student'
 ]);
+
+const PG_STUDENT_CATEGORIES = new Set([
+  'PG Medical Student'
+]);
+
+const NURSING_PARAMEDICAL_CATEGORIES = new Set([
+  'Nursing / Allied Health Student',
+  'Nurse / Allied Health Professional'
+]);
+
+function getCategoryFeeInfo(category) {
+  if (UG_STUDENT_CATEGORIES.has(category)) return { label: 'UG student (any stream)', fee: FEES.ug };
+  if (PG_STUDENT_CATEGORIES.has(category)) return { label: 'PG student (any stream)', fee: FEES.pg };
+  if (NURSING_PARAMEDICAL_CATEGORIES.has(category)) return { label: 'Nursing / Paramedical', fee: FEES.nursing };
+  return { label: 'Faculty & Research Scholars', fee: FEES.faculty };
+}
 
 function getRegistrationFieldValue(field) {
   const choiceName = field.dataset.choiceGroup;
@@ -1759,10 +1871,12 @@ function validateRegistrationField(field) {
     const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
     if (firstInput && firstInput.type === 'checkbox') {
       isCheckboxGroup = true;
-      const checked = field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`);
-      if (checked.length === 0) {
-        valid = false;
-        errorMessage = 'This field is required';
+      if (required) {
+        const checked = field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`);
+        if (checked.length === 0) {
+          valid = false;
+          errorMessage = 'This field is required';
+        }
       }
     }
   }
@@ -1845,8 +1959,9 @@ function calculateRegistrationFee() {
   const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
   const category = getRegistrationFieldValue(categoryField);
   
-  // Determine base fee
-  let registrationFee = STUDENT_CATEGORIES.has(category) ? FEES.student : FEES.faculty;
+  // Determine base fee from participant category fee group
+  const categoryFeeInfo = getCategoryFeeInfo(category);
+  const registrationFee = categoryFeeInfo.fee;
   
   // Get workshop count
   const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
@@ -1856,18 +1971,20 @@ function calculateRegistrationFee() {
   const workshopFee = workshopCount * FEES.workshop;
   
   const totalFee = registrationFee + workshopFee;
-  
-  return { registrationFee, workshopFee, totalFee, workshopCount };
+
+  return { registrationFee, workshopFee, totalFee, workshopCount, categoryLabel: categoryFeeInfo.label };
 }
 
 function updateFeeSummary(suffix = '') {
   const fees = calculateRegistrationFee();
+  const regFeeLabelEl = document.getElementById(`registrationFeeLabel${suffix}`);
   const regFeeEl = document.getElementById(`registrationFee${suffix}`);
   const workshopCountEl = document.getElementById(`workshopCount${suffix}`);
   const workshopFeeEl = document.getElementById(`workshopFee${suffix}`);
   const totalFeeEl = document.getElementById(`totalFee${suffix}`);
   const feeAmountEl = document.getElementById('feeAmount');
   
+  if (regFeeLabelEl) regFeeLabelEl.textContent = `Registration fee (${fees.categoryLabel}):`;
   if (regFeeEl) regFeeEl.textContent = `₹${fees.registrationFee}`;
   if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
   if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
@@ -2019,7 +2136,7 @@ async function submitRegistrationWizard(event) {
     context: 'registration',
     lines: [
       ['Registration fee:', `₹${fees.registrationFee}`],
-      [`Workshops (${fees.workshopCount} × ₹500):`, `₹${fees.workshopFee}`]
+      [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`]
     ],
     total: fees.totalFee,
     submitLabel: 'I have paid – Submit Registration',
@@ -2920,6 +3037,13 @@ function isVisibleApplicationElement(element) {
   return Boolean(element.offsetParent || element.getClientRects().length);
 }
 
+function getResearchPaperThemeValue() {
+  const field = document.querySelector(
+    '.research-paper-fields select[name="topicTheme"]:not(:disabled), .research-paper-fields input[name="topicTheme"]:checked:not(:disabled)'
+  );
+  return field ? field.value : '';
+}
+
 function renderResearchPaperSubtopics() {
   const container = document.getElementById('researchPaperSubtopicOptions');
   const hint = document.getElementById('researchPaperSubtopicHint');
@@ -2927,8 +3051,7 @@ function renderResearchPaperSubtopics() {
 
   container.innerHTML = '';
 
-  const themeRadio = document.querySelector('.research-paper-fields input[name="topicTheme"]:checked:not(:disabled)');
-  const theme = themeRadio ? themeRadio.value : '';
+  const theme = getResearchPaperThemeValue();
   const subtopics = RESEARCH_PAPER_THEMES[theme];
 
   const wireSubtopicField = field => {
@@ -3224,7 +3347,7 @@ function syncPreConferenceSubmissionTitle() {
 
   if (applicationType === 'research-paper') {
     const presentationType = document.querySelector('input[name="presentationType"]:checked:not(:disabled)')?.value || '';
-    const topic = document.querySelector('.research-paper-fields input[name="topicTheme"]:checked:not(:disabled)')?.value || '';
+    const topic = getResearchPaperThemeValue();
     hiddenTitle.value = presentationType || topic || 'Research Paper Submission';
     return;
   }
@@ -3250,7 +3373,7 @@ function buildSafeFileName(value, fallback = 'Topic') {
 function getActiveApplicationTopic() {
   const applicationType = getSafeApplicationType(document.getElementById('applicationType')?.value);
   if (applicationType === 'research-paper') {
-    return document.querySelector('.research-paper-fields input[name="topicTheme"]:checked:not(:disabled)')?.value
+    return getResearchPaperThemeValue()
       || document.querySelector('input[name="presentationType"]:checked:not(:disabled)')?.value
       || 'Research_Topic';
   }
@@ -3367,11 +3490,11 @@ document.querySelectorAll('a[href^="mailto:"], [data-file-mail-link]').forEach(l
   });
 });
 
-document.querySelectorAll('input[name="competitionCategory"], input[name="presentationType"], input[name="awardCategory"], input[name="topicTheme"]').forEach(input => {
+document.querySelectorAll('input[name="competitionCategory"], input[name="presentationType"], input[name="awardCategory"], input[name="topicTheme"], select[name="topicTheme"]').forEach(input => {
   input.addEventListener('change', syncPreConferenceSubmissionTitle);
 });
 
-document.querySelectorAll('.research-paper-fields input[name="topicTheme"]').forEach(input => {
+document.querySelectorAll('.research-paper-fields input[name="topicTheme"], .research-paper-fields select[name="topicTheme"]').forEach(input => {
   input.addEventListener('change', renderResearchPaperSubtopics);
 });
 
