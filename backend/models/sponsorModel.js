@@ -1,12 +1,12 @@
 const pool = require('../config/db');
 
 function buildSequentialRef(inquiryType, number) {
-  const prefix = inquiryType === 'stall' ? 'STL' : 'SPO';
+  const prefix = inquiryType === 'stall' ? 'STL' : inquiryType === 'exhibitor' ? 'EXH' : 'SPO';
   return `${prefix}-${String(number).padStart(3, '0')}`;
 }
 
 async function getNextSponsorNumber(conn, inquiryType) {
-  const sequenceKey = inquiryType === 'stall' ? 'stall' : 'sponsor';
+  const sequenceKey = ['stall', 'exhibitor'].includes(inquiryType) ? inquiryType : 'sponsor';
 
   await conn.query(
     `INSERT IGNORE INTO sponsor_inquiry_sequence (sequence_key, last_number)
@@ -45,9 +45,12 @@ const SponsorModel = {
     paymentStatus,
     paymentMethod,
     message,
-    inquiryType = 'sponsor'
+    inquiryType = 'sponsor',
+    designation,
+    productsServices,
+    website
   }) {
-    const normalizedInquiryType = inquiryType === 'stall' ? 'stall' : 'sponsor';
+    const normalizedInquiryType = ['stall', 'exhibitor'].includes(inquiryType) ? inquiryType : 'sponsor';
     const conn = await pool.getConnection();
 
     try {
@@ -58,8 +61,8 @@ const SponsorModel = {
 
       await conn.query(
         `INSERT INTO sponsor_inquiries
-         (ref_id, inquiry_type, company_name, contact_person, email, phone, sponsor_tier, fee_amount, payment_status, payment_method, message)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (ref_id, inquiry_type, company_name, contact_person, email, phone, sponsor_tier, fee_amount, payment_status, payment_method, message, designation, products_services, website)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           refId,
           normalizedInquiryType,
@@ -71,7 +74,10 @@ const SponsorModel = {
           feeAmount || 0,
           paymentStatus || 'pending-verification',
           paymentMethod || null,
-          message || null
+          message || null,
+          designation || null,
+          productsServices || null,
+          website || null
         ]
       );
 
