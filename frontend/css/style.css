@@ -9439,3 +9439,49 @@ body.gallery-lightbox-open{overflow:hidden}
 nav.navbar {
   background: rgba(8, 26, 68, 0.96) !important;
 }
+
+/* Research paper multi-file upload list */
+.paper-file-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paper-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #f6f9ff;
+  border: 1px solid #dbe5f5;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #132a57;
+}
+
+.paper-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paper-file-remove {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.paper-file-remove:hover {
+  background: #fee2e2;
+}
