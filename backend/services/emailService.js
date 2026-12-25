@@ -469,22 +469,21 @@ function applicationRows(data) {
     ['City / State', data.cityState || '-'],
     ['Institution / Organization', data.institutionName],
     ['Department', data.department || '-'],
-    ['Designation / Year of Study', data.designation || '-'],
+    ...(!isResearch ? [['Designation / Year of Study', data.designation || '-']] : []),
     ['Category', data.participantCategory || '-'],
-    [isAward ? 'Award Category' : isResearch ? 'Presentation Type' : 'Competition Category', isAward ? (data.awardCategory || data.competitionCategory || '-') : isResearch ? (data.presentationType || '-') : (data.competitionCategory || '-')],
+    [isAward ? 'Award Category' : isResearch ? 'Research Paper Theme' : 'Competition Category', isAward ? (data.awardCategory || data.competitionCategory || '-') : isResearch ? (data.topicTheme || '-') : (data.competitionCategory || '-')],
     ['Title', data.submissionTitle],
     ['Topic / Theme Area', data.topicTheme || '-'],
-    ...(isResearch ? [['Research Paper Subtopic', data.topicSubtopic || '-']] : []),
-    ['Keywords', data.keywords || '-'],
-    ['Primary / Corresponding Author', data.correspondingAuthor || '-'],
-    ['Co-author Name(s)', data.coAuthorNames || '-'],
-    ['Guide / Mentor', data.guideName || '-'],
-    ['Preferred Presentation Mode', data.preferredPresentationMode || '-'],
+    ...(!isResearch ? [['Keywords', data.keywords || '-']] : []),
+    ...(!isResearch ? [['Primary / Corresponding Author', data.correspondingAuthor || '-']] : []),
+    ...(!isResearch ? [['Co-author Name(s)', data.coAuthorNames || '-']] : []),
+    ...(!isResearch ? [['Guide / Mentor', data.guideName || '-']] : []),
+    ...(!isResearch ? [['Preferred Presentation Mode', data.preferredPresentationMode || '-']] : []),
     ['Attend In Person', data.attendInPerson || '-'],
     ['Supporting Documents', 'To be sent directly by email to Info@icaih.in if required.'],
-    ['Applicant Confirmation Name', data.applicantConfirmName || '-'],
-    ['Applicant Confirmation Date', data.applicantConfirmDate || '-'],
-    ['Signature', data.applicantSignature || '-']
+    ...(data.applicantConfirmName ? [['Applicant Confirmation Name', data.applicantConfirmName]] : []),
+    ...(data.applicantConfirmDate ? [['Applicant Confirmation Date', data.applicantConfirmDate]] : []),
+    ...(data.applicantSignature ? [['Signature', data.applicantSignature]] : [])
   ];
 
   if (!isResearch && !isAward) {
