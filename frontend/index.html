@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261225-footer" />
+  <link rel="stylesheet" href="css/style.css?v=20261225-exhibitor" />
 </head>
 
 <body>
@@ -1713,7 +1713,7 @@
         <a href="#register">Register as Attendee</a>
         <a href="#sponsors">View Sponsorship</a>
         <button class="footer-sponsor-open footer-inline-button" type="button">Become a Sponsor</button>
-        <a href="#stalls">Become an Exhibitor</a>
+        <button class="footer-exhibitor-open footer-inline-button" type="button">Become an Exhibitor</button>
         <a href="#contact">Contact Conference Team</a>
         <a href="mailto:Info@icaih.in?subject=ICAIH%202027%20Inquiry&amp;body=Dear%20ICAIH%202027%20Team%2C%0D%0A%0D%0A">Info@icaih.in</a>
       </div>
@@ -1784,6 +1784,36 @@
 
         <button class="btn primary" id="sponsorSubmitBtn" type="submit">Submit Sponsor Inquiry</button>
         <p class="form-message" id="sponsorMessage"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="exhibitorModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeExhibitorModal" type="button" aria-label="Close exhibitor form">×</button>
+      <p class="section-kicker">Exhibitor Inquiry</p>
+      <h2>Become an Exhibitor</h2>
+      <form id="exhibitorForm" class="form-card embedded">
+        <label><span>Company / Organization name <b class="required-star">*</b></span><input name="companyName" required placeholder="Company / organization name"></label>
+        <label><span>Contact person name <b class="required-star">*</b></span><input name="contactPerson" required placeholder="Name"></label>
+        <label><span>Designation</span><input name="designation" placeholder="Designation"></label>
+        <label><span>Email <b class="required-star">*</b></span><input name="email" type="email" required placeholder="email@company.com"></label>
+        <label><span>Mobile number <b class="required-star">*</b></span><input name="phone" type="tel" inputmode="tel" required placeholder="10 digit mobile number (+91 allowed)"></label>
+        <label><span>Stall package <b class="required-star">*</b></span><select name="sponsorTier" id="exhibitorStallPackage" required>
+            <option value="" aria-label="Choose a stall package"></option>
+          </select></label>
+        <label><span>Products / services to exhibit <b class="required-star">*</b></span><textarea name="productsServices" required placeholder="Describe the products or services you want to exhibit"></textarea></label>
+        <label><span>Website</span><input name="website" type="url" placeholder="https://yourcompany.com"></label>
+        <label><span>Message / special requirements</span><textarea name="message" placeholder="Specific requirements"></textarea></label>
+
+        <div class="fee-summary-box">
+          <div><span>Selected Stall Fee</span><strong id="exhibitorSelectedFeeText">Select Stall Package</strong></div>
+          <small id="exhibitorSelectedFeeNote">Select a stall package to view the fee.</small>
+        </div>
+
+        <input type="hidden" name="inquiryType" value="exhibitor">
+        <button class="btn primary" id="exhibitorSubmitBtn" type="submit">Submit Exhibitor Request</button>
+        <p class="form-message" id="exhibitorMessage"></p>
       </form>
     </div>
   </div>
@@ -2315,7 +2345,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261225-footer"></script>
+  <script src="js/main.js?v=20261225-exhibitor"></script>
 </body>
 
 </html>
