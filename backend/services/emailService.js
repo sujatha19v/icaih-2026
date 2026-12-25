@@ -306,7 +306,7 @@ function buildUserHtml(data) {
       <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
         <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
-        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹500):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
@@ -334,7 +334,7 @@ function buildAdminHtml(data) {
       <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
         <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
-        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹500):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
@@ -393,7 +393,8 @@ function sponsorRows(data) {
     ['Phone', data.phone],
     [isStall ? (isExhibitor ? 'Stall Package' : 'Stall / Exhibitor Tier') : 'Sponsorship Tier', data.sponsorTier],
     ['Paid Amount', formatINR(data.feeAmount)],
-    ['Payment Status', data.paymentStatus || 'pending-verification'],
+    ...(data.utrNumber ? [['UPI Transaction ID / UTR', data.utrNumber]] : []),
+    ['Payment Status', String(data.paymentStatus || 'pending-verification').replace(/-/g, ' ')],
     ...(isExhibitor ? [['Products / Services to Exhibit', data.productsServices || '-'], ['Website', data.website || '-']] : []),
     ['Message', data.message || '-']
   ];
