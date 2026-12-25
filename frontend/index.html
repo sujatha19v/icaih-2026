@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261224-upi2" />
+  <link rel="stylesheet" href="css/style.css?v=20261225-paper2" />
 </head>
 
 <body>
@@ -171,15 +171,12 @@
       <a href="#about">About ICAIH 2027</a>
       <a href="#research-awards">Research Paper &amp; Awards</a>
       <a href="#focus">Focus Areas</a>
-      <a href="#teaser">Teaser</a>
       <a href="#speakers">Chief Guests &amp; Speakers</a>
       <a href="#gallery">Gallery</a>
       <a href="#agenda">Agenda</a>
-      <a href="#proceedings">Research Book</a>
       <a href="#sponsors">Sponsorship</a>
       <button class="nav-link-button" id="openCompetitionModalNav" type="button">Competition</button>
       <a href="#guidelines">Guidelines</a>
-      <a href="#register">Registration Form</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
@@ -1863,7 +1860,7 @@
                   <label><span>Department</span><input name="department" placeholder="Department"></label>
                   <label class="full-row"><span>Designation / Position / Year of Study</span><input name="designation" placeholder="Designation / Position / Year of Study"></label>
                 </div>
-                <div class="choice-block pre-competition-fields">
+                <div class="choice-block pre-competition-fields" class="research-paper-fields">
                   <span class="choice-title">Participant Category:</span>
                   <div class="checkbox-grid two">
                     <label><input type="radio" name="participantCategory" value="School Student"> School Student</label>
@@ -1896,7 +1893,6 @@
               </div>
 
               <div class="application-section pre-competition-fields">
-                <h4>3. Competition Category</h4>
                 <div class="choice-block">
                   <span class="choice-title">Select the competition:</span>
                   <div class="checkbox-grid one">
@@ -1908,8 +1904,8 @@
                 </div>
               </div>
 
-              <div class="application-section award-nomination-fields">
-                <h4>3. Award Category</h4>
+              <div class="application-section pre-competition-fields">
+                <h4>3. Competition Category</h4>
                 <div class="choice-block">
                   <span class="choice-title">Please select the award category you are applying for:</span>
                   <div class="checkbox-grid one">
@@ -1932,17 +1928,55 @@
                 </div>
               </div>
 
+              <div class="application-section award-nomination-fields">
+                <h4>3. Award Category</h4>
+                <div class="choice-block submission-topic-block">
+                  <span class="choice-title">Topic / Theme Area:</span>
+                  <div class="checkbox-grid two">
+                    <label><input type="radio" name="topicTheme" value="AI in Healthcare"> AI in Healthcare</label>
+                    <label><input type="radio" name="topicTheme" value="Medical Imaging"> Medical Imaging</label>
+                    <label><input type="radio" name="topicTheme" value="Digital Health"> Digital Health</label>
+                    <label><input type="radio" name="topicTheme" value="Healthcare Analytics"> Healthcare Analytics</label>
+                    <label><input type="radio" name="topicTheme" value="Healthcare Innovation"> Healthcare Innovation</label>
+                    <label><input type="radio" name="topicTheme" value="Rural Healthcare"> Rural Healthcare</label>
+                    <label><input type="radio" name="topicTheme" value="Telemedicine"> Telemedicine</label>
+                    <label><input type="radio" name="topicTheme" value="Healthcare 2035"> Healthcare 2035</label>
+                    <label class="inline-other"><input type="radio" name="topicTheme" value="Other"> Other: <input name="topicThemeOther" placeholder="Specify"></label>
+                  </div>
+                </div>
+              </div>
+
               <div class="application-section research-paper-fields">
-                <h4>3. Presentation Category</h4>
+                <h4>3. Paper / Presentation Details</h4>
                 <div class="choice-block">
-                  <span class="choice-title">Select Presentation Type:</span>
+                  <span class="choice-title">Research Paper Theme:</span>
+                  <div class="checkbox-grid two">
+                    <label><input type="radio" name="topicTheme" value="AI in Clinical Care"> AI in Clinical Care</label>
+                    <label><input type="radio" name="topicTheme" value="AI in Pharmaceutical Sciences"> AI in Pharmaceutical Sciences</label>
+                    <label><input type="radio" name="topicTheme" value="AI for Public Health &amp; Population Health"> AI for Public Health &amp; Population Health</label>
+                    <label><input type="radio" name="topicTheme" value="Emerging Frontiers"> Emerging Frontiers</label>
+                    <label><input type="radio" name="topicTheme" value="AI in Hospitals &amp; Health Systems"> AI in Hospitals &amp; Health Systems</label>
+                    <label><input type="radio" name="topicTheme" value="AI for Nursing &amp; Allied Health Professionals"> AI for Nursing &amp; Allied Health Professionals</label>
+                    <label><input type="radio" name="topicTheme" value="AI in Diagnostics"> AI in Diagnostics</label>
+                    <label><input type="radio" name="topicTheme" value="Generative AI in Healthcare"> Generative AI in Healthcare</label>
+                    <label><input type="radio" name="topicTheme" value="AI for Patients &amp; Consumers"> AI for Patients &amp; Consumers</label>
+                    <label><input type="radio" name="topicTheme" value="Responsible &amp; Trustworthy AI"> Responsible &amp; Trustworthy AI</label>
+                    <label class="inline-other"><input type="radio" name="topicTheme" value="Other"> Other: <input name="topicThemeOtherResearch" placeholder="Specify"></label>
+                  </div>
+                </div>
+                <label><span>Abstract / Short Summary</span><textarea name="shortDescription" placeholder="Please provide a brief summary of your paper or presentation."></textarea></label>
+                <label><span>Keywords</span><input name="keywords" placeholder="Keywords"></label>
+              </div>
+
+              <div class="application-section pre-competition-fields">
+                <h4>3. Competition Category</h4>
+                <div class="choice-block">
+                  <span class="choice-title">Select the competition:</span>
                   <div class="checkbox-grid one">
-                    <label><input type="radio" name="presentationType" value="Research Paper Presentation"> Research Paper Presentation</label>
-                    <label><input type="radio" name="presentationType" value="Student Paper Presentation"> Student Paper Presentation</label>
-                    <label><input type="radio" name="presentationType" value="Case Study Presentation"> Case Study Presentation</label>
-                    <label><input type="radio" name="presentationType" value="Innovation / Project Presentation"> Innovation / Project Presentation</label>
-                    <label><input type="radio" name="presentationType" value="Startup Solution Presentation"> Startup Solution Presentation</label>
-                    <label><input type="radio" name="presentationType" value="Review Paper Presentation"> Review Paper Presentation</label>
+                    <label><input type="radio" name="competitionCategory" value="AI in Healthcare Innovation Challenge"> AI in Healthcare Innovation Challenge</label>
+                    <label><input type="radio" name="competitionCategory" value="Poster Presentation Competition"> Poster Presentation Competition</label>
+                    <label><input type="radio" name="competitionCategory" value="Healthcare Case Study Challenge"> Healthcare Case Study Challenge</label>
+                    <label><input type="radio" name="competitionCategory" value="Ideathon – Healthcare 2035"> Ideathon – Healthcare 2035</label>
                   </div>
                 </div>
               </div>
@@ -1965,35 +1999,8 @@
                 </div>
               </div>
 
-              <div class="application-section research-paper-fields">
-                <h4>4. Paper / Presentation Details</h4>
-                <div class="choice-block">
-                  <span class="choice-title">Research Paper Theme:</span>
-                  <div class="checkbox-grid two">
-                    <label><input type="radio" name="topicTheme" value="AI in Clinical Care"> AI in Clinical Care</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Pharmaceutical Sciences"> AI in Pharmaceutical Sciences</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Public Health &amp; Population Health"> AI for Public Health &amp; Population Health</label>
-                    <label><input type="radio" name="topicTheme" value="Emerging Frontiers"> Emerging Frontiers</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Hospitals &amp; Health Systems"> AI in Hospitals &amp; Health Systems</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Nursing &amp; Allied Health Professionals"> AI for Nursing &amp; Allied Health Professionals</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Diagnostics"> AI in Diagnostics</label>
-                    <label><input type="radio" name="topicTheme" value="Generative AI in Healthcare"> Generative AI in Healthcare</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Patients &amp; Consumers"> AI for Patients &amp; Consumers</label>
-                    <label><input type="radio" name="topicTheme" value="Responsible &amp; Trustworthy AI"> Responsible &amp; Trustworthy AI</label>
-                    <label class="inline-other"><input type="radio" name="topicTheme" value="Other"> Other: <input name="topicThemeOtherResearch" placeholder="Specify"></label>
-                  </div>
-                </div>
-                <div class="choice-block" id="researchPaperSubtopicBlock">
-                  <span class="choice-title">Research Paper Subtopic:</span>
-                  <div class="checkbox-grid two" id="researchPaperSubtopicOptions"></div>
-                  <p class="subtopic-hint" id="researchPaperSubtopicHint">Please select a Research Paper Theme above to view the relevant subtopics.</p>
-                </div>
-                <label><span>Abstract / Short Summary</span><textarea name="shortDescription" placeholder="Please provide a brief summary of your paper or presentation."></textarea></label>
-                <label><span>Keywords</span><input name="keywords" placeholder="Keywords"></label>
-              </div>
-
               <div class="application-section pre-competition-fields">
-                <h4>6. Short Description</h4>
+                <h4>5. Short Description</h4>
                 <label><span>Briefly explain your idea, paper, poster, case study, or project.</span><textarea name="shortDescription" placeholder="Briefly explain your idea, paper, poster, case study, or project."></textarea></label>
                 <label><span>Expected Impact</span><textarea name="expectedImpact" placeholder="How will your submission improve healthcare?"></textarea></label>
               </div>
@@ -2007,22 +2014,13 @@
                 <label><span>Previous Awards and Recognitions</span><textarea name="previousAwards" placeholder="Mention previous awards, recognitions, fellowships, or honours."></textarea></label>
               </div>
 
-              <div class="application-section research-paper-fields">
-                <h4>6. Author Details</h4>
-                <div class="form-grid two compact-form-grid">
-                  <label><span>Primary Author Name</span><input name="correspondingAuthor" placeholder="Primary Author Name"></label>
-                  <label><span>Co-author Name(s), if any</span><input name="coAuthorNames" placeholder="Co-author Name(s), if any"></label>
-                  <label class="full-row"><span>Guide / Mentor Name, if applicable</span><input name="guideName" placeholder="Guide / Mentor Name, if applicable"></label>
-                </div>
-              </div>
-
               <div class="application-section award-nomination-fields">
                 <h4>5. Award Justification</h4>
                 <label><span>Why do you believe you deserve this award?</span><textarea name="expectedImpact" placeholder="Describe achievements, impact, innovation, leadership, research contributions, or other relevant accomplishments."></textarea></label>
               </div>
 
               <div class="application-section pre-competition-fields file-instruction-section">
-                <h4>7. Supporting Document Instructions</h4>
+                <h4>6. Supporting Document Instructions</h4>
                 <p class="file-instruction-text">After submitting the form, send your proposal, abstract, poster, PPT, case study, or supporting document directly to the coordinator email below.</p>
                 <div class="file-name-instruction-card">
                   <strong>Email file naming instruction</strong>
@@ -2039,15 +2037,8 @@
               </div>
 
               <div class="application-section research-paper-fields file-instruction-section">
-                <h4>7. Supporting Document Instructions</h4>
+                <h4>4. Supporting Document Instructions</h4>
                 <p class="file-instruction-text">After submitting the form, send your research paper or presentation file directly to the coordinator email below.</p>
-                <div class="file-name-instruction-card">
-                  <strong>Email file naming instruction</strong>
-                  <p>Rename your attachment using this format before sending the email:</p>
-                  <code><span data-file-name-format>YourName_Topic</span>.<span>pdf / docx</span></code>
-                  <small>Example: <span data-file-name-example>YourName_Topic.pdf</span></small>
-                </div>
-                <label class="file-name-input-label"><span>Type the file name you will send by email</span><input name="emailFileNameResearch" data-file-name-input placeholder="Example: YourName_AI_Diagnosis_Paper.pdf"></label>
                 <div class="file-mail-card">
                   <span class="file-mail-label">Direct email option</span>
                   <a class="file-mail-link" data-file-mail-link href="mailto:Info@icaih.in">Info@icaih.in</a>
@@ -2085,16 +2076,7 @@
               </div>
 
               <div class="application-section research-paper-fields">
-                <h4>8. Participation Details</h4>
-                <div class="choice-block">
-                  <span class="choice-title">Preferred Presentation Mode:</span>
-                  <div class="checkbox-grid two">
-                    <label><input type="radio" name="preferredPresentationMode" value="Oral Presentation"> Oral Presentation</label>
-                    <label><input type="radio" name="preferredPresentationMode" value="Poster Presentation"> Poster Presentation</label>
-                    <label><input type="radio" name="preferredPresentationMode" value="Online Presentation"> Online Presentation</label>
-                    <label><input type="radio" name="preferredPresentationMode" value="No Preference"> No Preference</label>
-                  </div>
-                </div>
+                <h4>5. Participation Details</h4>
                 <div class="choice-block inline-choice-row">
                   <span class="choice-title">Will you attend the conference in person?</span>
                   <label><input type="radio" name="attendInPerson" value="Yes"> Yes</label>
@@ -2102,8 +2084,8 @@
                 </div>
               </div>
 
-              <div class="application-section declaration-section pre-competition-fields">
-                <h4>8. Declaration</h4>
+              <div class="application-section pre-competition-fields">
+                <h4>7. Declaration</h4>
                 <label class="checkbox-line"><input name="declarationConfirmed" type="checkbox" value="true" required> <span>I confirm that the submitted work is original.</span></label>
                 <label class="checkbox-line"><input name="competitionDeclarationRules" type="checkbox" value="true"> <span>I agree to follow the competition rules and guidelines.</span></label>
                 <label class="checkbox-line"><input name="competitionDeclarationPresent" type="checkbox" value="true"> <span>I agree to present the selected submission during ICAIH 2027.</span></label>
@@ -2111,7 +2093,7 @@
               </div>
 
               <div class="application-section declaration-section research-paper-fields">
-                <h4>9. Declaration</h4>
+                <h4>6. Declaration</h4>
                 <label class="checkbox-line"><input name="declarationConfirmed" type="checkbox" value="true" required> <span>I confirm that the submitted work is original.</span></label>
                 <label class="checkbox-line"><input name="researchDeclarationPresent" type="checkbox" value="true"> <span>I agree to present the selected paper during ICAIH 2027.</span></label>
                 <label class="checkbox-line"><input name="researchDeclarationRules" type="checkbox" value="true"> <span>I agree to follow the conference rules and presentation guidelines.</span></label>
@@ -2125,7 +2107,7 @@
               </div>
 
               <div class="application-section pre-competition-fields">
-                <h4>9. Applicant Confirmation</h4>
+                <h4>8. Applicant Confirmation</h4>
                 <div class="form-grid two compact-form-grid">
                   <label><span>Applicant / Team Leader Name</span><input name="applicantConfirmationName" placeholder="Applicant / Team Leader Name"></label>
                   <label><span>Date</span><input name="applicantConfirmationDate" type="date"></label>
@@ -2134,7 +2116,13 @@
               </div>
 
               <div class="application-section research-paper-fields">
-                <h4>10. Applicant Confirmation</h4>
+                <h4>7. Applicant Confirmation</h4>
+                <div class="form-grid two compact-form-grid">
+                  <label><span>Applicant Name</span><input name="applicantConfirmationName" placeholder="Applicant Name"></label>
+                  <label><span>Date</span><input name="applicantConfirmationDate" type="date"></label>
+                  <label class="full-row"><span>Signature</span><input name="signatureName" placeholder="Signature / Typed Name"></label>
+                </div>
+              </div>
                 <div class="form-grid two compact-form-grid">
                   <label><span>Applicant Name</span><input name="applicantConfirmationName" placeholder="Applicant Name"></label>
                   <label><span>Date</span><input name="applicantConfirmationDate" type="date"></label>
@@ -2143,7 +2131,7 @@
               </div>
 
               <div class="application-section award-nomination-fields">
-                <h4>8. Applicant Confirmation</h4>
+                <h4>7. Applicant Confirmation</h4>
                 <div class="form-grid two compact-form-grid">
                   <label><span>Applicant Name</span><input name="applicantConfirmationName" placeholder="Applicant Name"></label>
                   <label><span>Date</span><input name="applicantConfirmationDate" type="date"></label>
@@ -2347,7 +2335,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261224-upi2"></script>
+  <script src="js/main.js?v=20261225-paper2"></script>
 </body>
 
 </html>
