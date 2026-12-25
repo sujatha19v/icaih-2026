@@ -41,6 +41,7 @@ const SponsorService = {
     const designation = sanitize(body.designation);
     const productsServices = sanitize(body.productsServices || body.products_services);
     const website = sanitize(body.website);
+    const utrNumber = String(body.utrNumber || body.utr_number || '').replace(/\D/g, '');
     const rawInquiryType = sanitize(body.inquiryType);
     const inquiryType = ['stall', 'exhibitor'].includes(rawInquiryType) ? rawInquiryType : 'sponsor';
     const isExhibitor = inquiryType === 'exhibitor';
@@ -66,6 +67,10 @@ const SponsorService = {
 
     if (isExhibitor && !EXHIBITOR_STALL_TIERS.has(sponsorTier)) {
       throw { status: 400, message: 'Please select a valid stall package.' };
+    }
+
+    if (isExhibitor && !/^\d{12}$/.test(utrNumber)) {
+      throw { status: 400, message: 'Please enter a valid 12 digit UPI Transaction ID / UTR number.' };
     }
 
     const existing = await SubmissionLookupModel.findSponsorByEmailAndType(email, inquiryType);
@@ -98,7 +103,8 @@ const SponsorService = {
       inquiryType,
       designation,
       productsServices,
-      website
+      website,
+      utrNumber: isExhibitor ? utrNumber : ''
     };
 
     const { refId } = await SponsorModel.create(sponsorData);
