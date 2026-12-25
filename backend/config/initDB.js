@@ -65,6 +65,7 @@ async function initDB() {
         designation     VARCHAR(150),
         products_services TEXT,
         website         VARCHAR(255),
+        utr_number      VARCHAR(40),
         created_at      DATETIME     DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -235,6 +236,7 @@ async function initDB() {
       ['designation', 'VARCHAR(150)'],
       ['products_services', 'TEXT'],
       ['website', 'VARCHAR(255)'],
+      ['utr_number', 'VARCHAR(40)'],
     ];
 
     for (const [column, definition] of sponsorColumns) {
