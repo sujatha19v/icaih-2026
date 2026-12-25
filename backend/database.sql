@@ -71,6 +71,10 @@ CREATE TABLE IF NOT EXISTS conference_applications (
   applicant_confirmation_name VARCHAR(150),
   applicant_confirmation_date VARCHAR(40),
   signature_name VARCHAR(150),
+  submission_type VARCHAR(40),
+  fee_amount DECIMAL(10,2) DEFAULT 0,
+  utr_number VARCHAR(20),
+  payment_status VARCHAR(30) DEFAULT 'pending-verification',
   status VARCHAR(40) DEFAULT 'Pending',
   reviewer_comments TEXT,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
