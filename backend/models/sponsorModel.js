@@ -48,7 +48,8 @@ const SponsorModel = {
     inquiryType = 'sponsor',
     designation,
     productsServices,
-    website
+    website,
+    utrNumber
   }) {
     const normalizedInquiryType = ['stall', 'exhibitor'].includes(inquiryType) ? inquiryType : 'sponsor';
     const conn = await pool.getConnection();
@@ -61,8 +62,8 @@ const SponsorModel = {
 
       await conn.query(
         `INSERT INTO sponsor_inquiries
-         (ref_id, inquiry_type, company_name, contact_person, email, phone, sponsor_tier, fee_amount, payment_status, payment_method, message, designation, products_services, website)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (ref_id, inquiry_type, company_name, contact_person, email, phone, sponsor_tier, fee_amount, payment_status, payment_method, message, designation, products_services, website, utr_number)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           refId,
           normalizedInquiryType,
@@ -77,7 +78,8 @@ const SponsorModel = {
           message || null,
           designation || null,
           productsServices || null,
-          website || null
+          website || null,
+          utrNumber || null
         ]
       );
 
