@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261225-exhibitor" />
+  <link rel="stylesheet" href="css/style.css?v=20261225-fees2" />
 </head>
 
 <body>
@@ -1324,7 +1324,7 @@
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Workshops" data-choice-group="workshops">
-              <span class="choice-title">Workshops (₹500 each)</span>
+              <span class="choice-title">Workshops (₹750 each)</span>
               <div class="checkbox-grid one">
                 <label class="checkbox-line"><input type="checkbox" name="workshops" value="AI in Diagnostics Workshop"><span>AI in Diagnostics Workshop</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="workshops" value="Medical AI for Beginners Workshop"><span>Medical AI for Beginners Workshop</span></label>
@@ -1337,18 +1337,18 @@
             <div class="registration-fee-summary" id="registrationFeeSummary" data-section="3. Conference Registration">
               <h4>Fee Summary</h4>
               <div class="fee-row">
-                <span>Registration fee:</span>
+                <span id="registrationFeeLabel">Registration fee:</span>
                 <span id="registrationFee">₹0</span>
               </div>
               <div class="fee-row">
-                <span>Workshops (<span id="workshopCount">0</span> × ₹500):</span>
+                <span>Workshops (<span id="workshopCount">0</span> × ₹750):</span>
                 <span id="workshopFee">₹0</span>
               </div>
               <div class="fee-row fee-total">
                 <span>Total payable:</span>
                 <span id="totalFee">₹0</span>
               </div>
-              <small class="field-help">For students: ₹1000 | For faculty & research scholars: ₹2000 | Each workshop: ₹500</small>
+              <small class="field-help">UG students (any stream): ₹1000 | PG students (any stream): ₹1500 | Nursing &amp; Paramedical: ₹500 | Faculty &amp; Research Scholars: ₹2000 | Each workshop: ₹750</small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -1623,11 +1623,11 @@
             <div class="registration-fee-summary" id="registrationFeeSummaryDeclaration" data-section="7. Declaration &amp; Feedback">
               <h4>Fee Summary</h4>
               <div class="fee-row">
-                <span>Registration fee:</span>
+                <span id="registrationFeeLabelDeclaration">Registration fee:</span>
                 <span id="registrationFeeDeclaration">₹0</span>
               </div>
               <div class="fee-row">
-                <span>Workshops (<span id="workshopCountDeclaration">0</span> × ₹500):</span>
+                <span>Workshops (<span id="workshopCountDeclaration">0</span> × ₹750):</span>
                 <span id="workshopFeeDeclaration">₹0</span>
               </div>
               <div class="fee-row fee-total">
@@ -1799,11 +1799,11 @@
         <label><span>Designation</span><input name="designation" placeholder="Designation"></label>
         <label><span>Email <b class="required-star">*</b></span><input name="email" type="email" required placeholder="email@company.com"></label>
         <label><span>Mobile number <b class="required-star">*</b></span><input name="phone" type="tel" inputmode="tel" required placeholder="10 digit mobile number (+91 allowed)"></label>
+        <label><span>Products / services to exhibit <b class="required-star">*</b></span><textarea name="productsServices" required placeholder="Describe the products or services you want to exhibit"></textarea></label>
+        <label><span>Website</span><input name="website" type="url" placeholder="https://yourcompany.com"></label>
         <label><span>Stall package <b class="required-star">*</b></span><select name="sponsorTier" id="exhibitorStallPackage" required>
             <option value="" aria-label="Choose a stall package"></option>
           </select></label>
-        <label><span>Products / services to exhibit <b class="required-star">*</b></span><textarea name="productsServices" required placeholder="Describe the products or services you want to exhibit"></textarea></label>
-        <label><span>Website</span><input name="website" type="url" placeholder="https://yourcompany.com"></label>
         <label><span>Message / special requirements</span><textarea name="message" placeholder="Specific requirements"></textarea></label>
 
         <div class="fee-summary-box">
@@ -1811,7 +1811,35 @@
           <small id="exhibitorSelectedFeeNote">Select a stall package to view the fee.</small>
         </div>
 
-        <input type="hidden" name="inquiryType" value="exhibitor">
+        <div class="payment-qr-box" id="exhibitorPaymentBox">
+          <h3>Secure Exhibitor Payment</h3>
+          <p id="exhibitorPaymentQrText">Select a stall package to view fee details.</p>
+          <img id="exhibitorPaymentQrImage" src="assets/qr/myth-reality-payment-qr.png" alt="ICAIH 2027 secure exhibitor payment QR code">
+          <button class="btn primary payment-button" id="openExhibitorPaymentBtn" type="button" disabled>Pay Now in UPI App</button>
+          <p class="payment-status manual-pending" id="exhibitorPaymentStatusText">Select a package and complete payment on the secure payment page.</p>
+          <input type="hidden" name="inquiryType" value="exhibitor">
+          <input type="hidden" name="feeAmount" id="exhibitorFeeAmount" value="0">
+          <input type="hidden" name="paymentStatus" id="exhibitorPaymentStatus" value="pending-verification">
+        </div>
+
+        <label><span>UPI Transaction ID / UTR number <b class="required-star">*</b></span><input name="utrNumber" id="exhibitorUtrNumber" type="text" inputmode="numeric" maxlength="12" required placeholder="Enter 12 digit UTR number" title="Please enter the 12 digit UPI transaction ID"></label>
+
+        <div class="payment-instructions" id="exhibitorPaymentInstructions" aria-labelledby="exhibitorPaymentInstructionsTitle">
+          <h3 id="exhibitorPaymentInstructionsTitle">Exhibitor Stall &amp; Payment Instructions</h3>
+          <ol>
+            <li>Fill in all the required exhibitor details.</li>
+            <li>Select your stall package.</li>
+            <li>Click <strong>Pay Now in UPI App</strong> or scan the QR code.</li>
+            <li>Complete the payment of the exact stall amount using your preferred UPI app.</li>
+            <li>After the payment is successful, return to this exhibitor form.</li>
+            <li>Enter your 12 digit <strong>UPI Transaction ID / UTR number</strong>.</li>
+            <li>Click <strong>Submit Exhibitor Request</strong> to complete your request. <strong>This step is mandatory.</strong></li>
+            <li>Your exhibitor details will not be submitted to the admin unless you click <strong>Submit Exhibitor Request</strong>.</li>
+            <li>If you complete the payment but do not submit the exhibitor form, your request will remain incomplete. Keep your payment receipt or transaction ID for verification.</li>
+          </ol>
+          <p class="payment-instructions-alert"><strong>Important:</strong> Payment alone does not complete your stall booking. You must return to this form and click <strong>Submit Exhibitor Request</strong>.</p>
+        </div>
+
         <button class="btn primary" id="exhibitorSubmitBtn" type="submit">Submit Exhibitor Request</button>
         <p class="form-message" id="exhibitorMessage"></p>
       </form>
@@ -1952,22 +1980,19 @@
 
               <div class="application-section research-paper-fields">
                 <h4>3. Paper / Presentation Details</h4>
-                <div class="choice-block">
-                  <span class="choice-title">Research Paper Theme:</span>
-                  <div class="checkbox-grid two">
-                    <label><input type="radio" name="topicTheme" value="AI in Clinical Care"> AI in Clinical Care</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Pharmaceutical Sciences"> AI in Pharmaceutical Sciences</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Public Health &amp; Population Health"> AI for Public Health &amp; Population Health</label>
-                    <label><input type="radio" name="topicTheme" value="Emerging Frontiers"> Emerging Frontiers</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Hospitals &amp; Health Systems"> AI in Hospitals &amp; Health Systems</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Nursing &amp; Allied Health Professionals"> AI for Nursing &amp; Allied Health Professionals</label>
-                    <label><input type="radio" name="topicTheme" value="AI in Diagnostics"> AI in Diagnostics</label>
-                    <label><input type="radio" name="topicTheme" value="Generative AI in Healthcare"> Generative AI in Healthcare</label>
-                    <label><input type="radio" name="topicTheme" value="AI for Patients &amp; Consumers"> AI for Patients &amp; Consumers</label>
-                    <label><input type="radio" name="topicTheme" value="Responsible &amp; Trustworthy AI"> Responsible &amp; Trustworthy AI</label>
-                    <label class="inline-other"><input type="radio" name="topicTheme" value="Other"> Other: <input name="topicThemeOtherResearch" placeholder="Specify"></label>
-                  </div>
-                </div>
+                <label><span>Research Paper Theme <b class="required-star">*</b></span><select name="topicTheme" required>
+                    <option value="" disabled selected>Select a research paper theme</option>
+                    <option value="AI in Clinical Care">AI in Clinical Care</option>
+                    <option value="AI in Pharmaceutical Sciences">AI in Pharmaceutical Sciences</option>
+                    <option value="AI for Public Health &amp; Population Health">AI for Public Health &amp; Population Health</option>
+                    <option value="Emerging Frontiers">Emerging Frontiers</option>
+                    <option value="AI in Hospitals &amp; Health Systems">AI in Hospitals &amp; Health Systems</option>
+                    <option value="AI for Nursing &amp; Allied Health Professionals">AI for Nursing &amp; Allied Health Professionals</option>
+                    <option value="AI in Diagnostics">AI in Diagnostics</option>
+                    <option value="Generative AI in Healthcare">Generative AI in Healthcare</option>
+                    <option value="AI for Patients &amp; Consumers">AI for Patients &amp; Consumers</option>
+                    <option value="Responsible &amp; Trustworthy AI">Responsible &amp; Trustworthy AI</option>
+                  </select></label>
                 <label><span>Abstract / Short Summary</span><textarea name="shortDescription" placeholder="Please provide a brief summary of your paper or presentation."></textarea></label>
                 <label><span>Keywords</span><input name="keywords" placeholder="Keywords"></label>
               </div>
@@ -2049,6 +2074,15 @@
                     <label><input type="radio" name="paperSubmissionType" value="Team"> Team (3–4 members) – ₹2500</label>
                   </div>
                   <p class="subtopic-hint">Individual: ₹2000 | Team of 3–4 members: ₹2500</p>
+                  <div class="fee-summary-box paper-benefits-box">
+                    <div><span>Included with your paper submission</span></div>
+                    <ul class="sponsor-benefit-list">
+                      <li>Free delegate pass</li>
+                      <li>Free lunch</li>
+                      <li>Complimentary tea / coffee</li>
+                      <li>Access to all stalls and events</li>
+                    </ul>
+                  </div>
                 </div>
                 <div id="paperTeamBlock" hidden>
                   <label><span>Team member names</span><textarea name="paperTeamMemberNames" placeholder="Enter 3 to 4 team member names (including the applicant), separated by commas or new lines"></textarea></label>
@@ -2250,7 +2284,7 @@
                 <span>₹0</span>
               </div>
               <div class="payment-fee-row">
-                <span>Workshops (0 × ₹500):</span>
+                <span>Workshops (0 × ₹750):</span>
                 <span>₹0</span>
               </div>
             </div>
@@ -2345,7 +2379,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261225-exhibitor"></script>
+  <script src="js/main.js?v=20261225-fees2"></script>
 </body>
 
 </html>
