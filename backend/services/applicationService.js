@@ -4,6 +4,10 @@ const SubmissionLookupModel = require('../models/submissionLookupModel');
 const { sendApplicationEmails } = require('./emailService');
 const RESEARCH_PAPER_THEMES = require('../utils/researchThemes');
 
+// Single config values — update these to change the deadline or paper fees everywhere.
+const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-02T23:59:59+05:30'); // end of day, Asia/Kolkata
+const PAPER_FEES = { individual: 2000, team: 2500 };
+
 const allowedFileTypes = new Set([
   'application/octet-stream',
   'application/pdf',
@@ -69,10 +73,18 @@ function normalizeFile(file) {
 
   return {
     originalName: file.originalname,
-    path: `/uploads/applications/${path.basename(file.path)}`,
+    path: file.path ? `/uploads/applications/${path.basename(file.path)}` : null,
     mimeType: file.mimetype,
-    size: file.size
+    size: file.size,
+    buffer: file.buffer || null
   };
+}
+
+function parsePaperTeamMembers(value) {
+  return clean(value)
+    .split(/[\n,;]+/)
+    .map(name => name.trim())
+    .filter(Boolean);
 }
 
 
@@ -108,7 +120,7 @@ function validateApplicationRequiredDetails(body, applicationType) {
       ['cityState', 'City / state'],
       ['participantCategory', 'Applicant category'],
       ['topicTheme', 'Conference theme / topic area'],
-      ['shortDescription', 'Abstract / short summary'],
+      ['paperSubmissionType', 'Submission type'],
       ['attendInPerson', 'Conference attendance option'],
       ['researchDeclarationPresent', 'Research presentation declaration'],
       ['researchDeclarationRules', 'Research rules declaration'],
@@ -169,17 +181,6 @@ function validateApplicationRequiredDetails(body, applicationType) {
     throw err;
   }
 
-  if (applicationType === 'research-paper') {
-    const theme = cleanWithOther(body, 'topicTheme', 'topicThemeOtherResearch');
-    const subtopic = clean(body.topicSubtopic);
-    const validSubtopics = RESEARCH_PAPER_THEMES[theme];
-    if (validSubtopics && !validSubtopics.includes(subtopic)) {
-      const err = new Error('Please select a valid research paper subtopic for the chosen theme.');
-      err.status = 400;
-      throw err;
-    }
-  }
-
   // Individual / Team details removed from the application form.
   // Do not validate participationType, teamName, or team member fields.
 }
@@ -206,9 +207,11 @@ const ApplicationService = {
       throw err;
     }
 
-    const err = new Error('Competition submissions are closed. The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination has been completed on 16 July 2026.');
-    err.status = 410;
-    throw err;
+    if (Date.now() > APPLICATION_SUBMISSION_DEADLINE.getTime()) {
+      const err = new Error('Competition submissions are closed. The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination was 2 January 2027.');
+      err.status = 410;
+      throw err;
+    }
 
     const normalizedSubmissionTitle = normalizeSubmissionTitle(body);
     const validationData = { ...body, submissionTitle: normalizedSubmissionTitle };
@@ -227,6 +230,79 @@ const ApplicationService = {
     }
 
     validateApplicationRequiredDetails(body, applicationType);
+
+    // Research paper: recalculate the fee on the server — never trust the browser amount.
+    let paperSubmissionType = '';
+    let paperTeamMembers = [];
+    let paperFeeAmount = 0;
+    let paperUtrNumber = '';
+    let paperFiles = [];
+
+    if (applicationType === 'research-paper') {
+      const rawType = clean(body.paperSubmissionType).toLowerCase();
+      if (!['individual', 'team'].includes(rawType)) {
+        const err = new Error('Please select a valid submission type (Individual or Team).');
+        err.status = 400;
+        throw err;
+      }
+      paperSubmissionType = rawType === 'team' ? 'Team' : 'Individual';
+
+      paperTeamMembers = parsePaperTeamMembers(body.paperTeamMemberNames);
+      if (paperSubmissionType === 'Team' && (paperTeamMembers.length < 3 || paperTeamMembers.length > 4)) {
+        const err = new Error('Team submissions must include 3 to 4 member names (including the applicant).');
+        err.status = 400;
+        throw err;
+      }
+
+      paperFeeAmount = paperSubmissionType === 'Team' ? PAPER_FEES.team : PAPER_FEES.individual;
+
+      paperUtrNumber = cleanDigits(body.utrNumber || body.utr || '');
+      if (!/^\d{12}$/.test(paperUtrNumber)) {
+        const err = new Error('Please enter a valid 12-digit UPI Transaction ID / UTR number.');
+        err.status = 400;
+        throw err;
+      }
+
+      const uploadedPapers = files.paperFile || [];
+      if (!uploadedPapers.length) {
+        const err = new Error('Please upload your research paper (PDF, DOC, DOCX, PPT, or PPTX — at least one file is required).');
+        err.status = 400;
+        throw err;
+      }
+
+      if (uploadedPapers.length > 5) {
+        const err = new Error('You can upload a maximum of 5 files for the research paper.');
+        err.status = 400;
+        throw err;
+      }
+
+      const allowedPaperExt = new Set(['.pdf', '.doc', '.docx', '.ppt', '.pptx']);
+      let paperTotalSize = 0;
+      for (const uploadedPaper of uploadedPapers) {
+        const paperExt = path.extname(uploadedPaper.originalname || '').toLowerCase();
+        if (!allowedPaperExt.has(paperExt)) {
+          const err = new Error(`Invalid file type: ${uploadedPaper.originalname}. Accepted formats for research paper: PDF, DOC, DOCX, PPT, PPTX.`);
+          err.status = 400;
+          throw err;
+        }
+
+        if (uploadedPaper.size > 5 * 1024 * 1024) {
+          const err = new Error(`${uploadedPaper.originalname} is larger than 5 MB.`);
+          err.status = 400;
+          throw err;
+        }
+
+        paperTotalSize += uploadedPaper.size;
+      }
+
+      if (paperTotalSize > 10 * 1024 * 1024) {
+        const err = new Error('The total size of all uploaded files must be 10 MB or less.');
+        err.status = 400;
+        throw err;
+      }
+
+      paperFiles = uploadedPapers.map(normalizeFile);
+    }
 
     const normalizedEmail = clean(body.email).toLowerCase();
     const existing = await SubmissionLookupModel.findApplicationByEmailAndType(normalizedEmail, applicationType);
@@ -253,8 +329,12 @@ const ApplicationService = {
       competitionCategory: clean(body.awardCategory || body.competitionCategory),
       participationType: clean(body.participationType),
       teamName: clean(body.teamName),
-      teamMembersCount: clean(body.teamMembersCount),
-      teamMemberNames: clean(body.teamMemberNames || body.individualMemberName),
+      teamMembersCount: applicationType === 'research-paper' ? (paperTeamMembers.length || null) : clean(body.teamMembersCount),
+      teamMemberNames: applicationType === 'research-paper' ? (paperTeamMembers.join(', ') || null) : clean(body.teamMemberNames || body.individualMemberName),
+      submissionType: paperSubmissionType || null,
+      feeAmount: paperFeeAmount || 0,
+      utrNumber: paperUtrNumber || null,
+      paymentStatus: applicationType === 'research-paper' ? 'pending-verification' : 'not-required',
       submissionTitle: normalizedSubmissionTitle,
       topicTheme: cleanWithOther(body, 'topicTheme', applicationType === 'research-paper' ? 'topicThemeOtherResearch' : 'topicThemeOther'),
       topicSubtopic: applicationType === 'research-paper' ? clean(body.topicSubtopic) : null,
@@ -279,7 +359,9 @@ const ApplicationService = {
       supportingDocuments: clean(body.supportingDocuments),
       emailFileName: clean(body.emailFileNameAward || body.emailFileNameResearch || body.emailFileNamePre),
       fileUploadPath: mainFile?.path || null,
-      fileUploadOriginalName: mainFile?.originalName || null,
+      fileUploadOriginalName: paperFiles.length
+        ? paperFiles.map(f => f.originalName).join(', ')
+        : mainFile?.originalName || null,
       idUploadPath: idFile?.path || null,
       idUploadOriginalName: idFile?.originalName || null,
       declarationConfirmed: isAffirmative(body.declarationConfirmed),
@@ -298,6 +380,7 @@ const ApplicationService = {
     data.refId = refId;
     data.mainFile = mainFile;
     data.idFile = idFile;
+    data.paperFiles = paperFiles;
     
     // Send email in background - don't fail the request if email fails
     sendApplicationEmails(data).catch(err => {
@@ -306,12 +389,14 @@ const ApplicationService = {
 
     return {
       message: applicationType === 'research-paper'
-        ? 'Form submitted successfully. Your research paper submission has been received. Confirmation email is being sent to Info@icaih.in.'
+        ? `Form submitted successfully. Your research paper submission has been received. Amount payable: ₹${paperFeeAmount}. Payment is pending verification.`
         : applicationType === 'award-nomination'
           ? 'Form submitted successfully. Your ICAIH 2027 international awards nomination has been received. Confirmation email is being sent to Info@icaih.in.'
           : 'Form submitted successfully. Your pre-conference competition application has been received. Confirmation email is being sent to Info@icaih.in.',
       refId,
       applicationType,
+      feeAmount: paperFeeAmount || 0,
+      paymentStatus: applicationType === 'research-paper' ? 'pending-verification' : 'not-required',
       emailStatus: 'Email being sent to Info@icaih.in'
     };
   },
