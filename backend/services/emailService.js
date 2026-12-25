@@ -373,17 +373,28 @@ function createMailOptions(data) {
 }
 
 
+function isExhibitorInquiry(data) {
+  return data.inquiryType === 'exhibitor';
+}
+
+function isStallInquiry(data) {
+  return isExhibitorInquiry(data) || data.inquiryType === 'stall' || /Exhibitor|Pavilion/i.test(String(data.sponsorTier || ''));
+}
+
 function sponsorRows(data) {
-  const isStall = data.inquiryType === 'stall' || /Exhibitor|Pavilion/i.test(String(data.sponsorTier || ''));
+  const isExhibitor = isExhibitorInquiry(data);
+  const isStall = isStallInquiry(data);
   const rows = [
     ['Registration ID', data.refId],
     ['Company Name', data.companyName],
     ['Contact Person', data.contactPerson],
+    ...(isExhibitor ? [['Designation', data.designation || '-']] : []),
     ['Email', data.email],
     ['Phone', data.phone],
-    [(data.inquiryType === 'stall' || /Exhibitor|Pavilion/i.test(String(data.sponsorTier || ''))) ? 'Stall / Exhibitor Tier' : 'Sponsorship Tier', data.sponsorTier],
+    [isStall ? (isExhibitor ? 'Stall Package' : 'Stall / Exhibitor Tier') : 'Sponsorship Tier', data.sponsorTier],
     ['Paid Amount', formatINR(data.feeAmount)],
     ['Payment Status', data.paymentStatus || 'pending-verification'],
+    ...(isExhibitor ? [['Products / Services to Exhibit', data.productsServices || '-'], ['Website', data.website || '-']] : []),
     ['Message', data.message || '-']
   ];
 
@@ -404,9 +415,9 @@ function buildSponsorUserHtml(data) {
         <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
-      <h2 style="color:#0a2a5a;">${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received</h2>
+      <h2 style="color:#0a2a5a;">${isExhibitorInquiry(data) ? 'Exhibitor Request' : data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received</h2>
       <p>Dear ${escapeHtml(data.contactPerson)},</p>
-      <p>Your ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'} for <strong>ICAIH 2027</strong> has been received successfully.</p>
+      <p>Your ${isExhibitorInquiry(data) ? 'exhibitor request' : data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'} for <strong>ICAIH 2027</strong> has been received successfully.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${sponsorRows(data)}
       ${getEventBlock()}
@@ -422,8 +433,8 @@ function buildSponsorAdminHtml(data) {
         <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
-      <h2 style="color:#0a2a5a;">New ICAIH 2027 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsor Inquiry'} – ${escapeHtml(data.companyName)}</h2>
-      <p><strong>${escapeHtml(data.companyName)}</strong> has submitted a ${data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'}.</p>
+      <h2 style="color:#0a2a5a;">New ICAIH 2027 ${isExhibitorInquiry(data) ? 'Exhibitor Request' : data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsor Inquiry'} – ${escapeHtml(data.companyName)}</h2>
+      <p><strong>${escapeHtml(data.companyName)}</strong> has submitted a ${isExhibitorInquiry(data) ? 'exhibitor request' : data.inquiryType === 'stall' ? 'stall / exhibitor booking' : 'sponsorship inquiry'}.</p>
       <p>Registration ID: <strong>${escapeHtml(data.refId)}</strong></p>
       ${sponsorRows(data)}
       ${getEventBlock()}
@@ -441,7 +452,9 @@ function createSponsorMailOptions(data) {
         from: `${sender.name} <${sender.email}>`,
         to: data.email,
         replyTo: 'Info@icaih.in',
-        subject: `ICAIH 2027 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received – ${data.refId}`,
+        subject: isExhibitorInquiry(data)
+          ? `ICAIH 2027 Exhibitor Request Received – ${data.refId}`
+          : `ICAIH 2027 ${data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received – ${data.refId}`,
         html: buildSponsorUserHtml(data)
       }
     },
@@ -451,7 +464,9 @@ function createSponsorMailOptions(data) {
         from: `${sender.name} <${sender.email}>`,
         to: adminEmail,
         replyTo: data.email,
-        subject: `New ICAIH 2027 Sponsor Inquiry – ${data.companyName} - ${data.refId}`,
+        subject: isExhibitorInquiry(data)
+          ? `New ICAIH 2027 Exhibitor Request – ${data.companyName} – ${data.refId}`
+          : `New ICAIH 2027 Sponsor Inquiry – ${data.companyName} - ${data.refId}`,
         html: buildSponsorAdminHtml(data)
       }
     }
