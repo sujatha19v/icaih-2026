@@ -9335,13 +9335,10 @@ nav.navbar {
 .topic-register:focus-visible { background: #2f6fed; color: #fff; }
 
 .pc-list li { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; column-gap: 0; }
-.pc-topics li { grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; }
-.pc-list .topic-register, .pc-topics .topic-register { margin-left: 12px; }
+.pc-list .topic-register { margin-left: 12px; }
 
 .pc-single { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pc-single p { margin: 0; color: #33415c; line-height: 1.6; }
-
-.rp-theme-card li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 .registration-selection {
   margin-bottom: 20px;
@@ -9362,8 +9359,6 @@ nav.navbar {
   .topic-register { padding: 8px 13px; }
 }
 
-.rp-theme-card li::before { top: 50%; transform: translateY(-50%); }
-
 .sponsor-package-card .btn.sponsor-card-action {
   background: var(--sponsor-accent, #17306f) !important;
   border: 1px solid var(--sponsor-accent, #17306f) !important;
@@ -9376,3 +9371,30 @@ nav.navbar {
 
 .partner-intro { max-width: 1100px; margin: 0 auto 2.5rem; text-align: center; }
 .partner-intro > p:not(.section-kicker) { max-width: 700px; margin-inline: auto; }
+
+/* One Register button per topic list and research theme */
+.rp-theme-card { display: flex; flex-direction: column; }
+.rp-theme-card ul { margin-bottom: 18px; }
+
+.rp-theme-card > .topic-register,
+.pc-register .topic-register {
+  padding: 10px 30px;
+  background: #2f6fed;
+  color: #fff;
+  font-size: .9rem;
+}
+
+.rp-theme-card > .topic-register { align-self: flex-start; margin-top: auto; }
+
+.rp-theme-card > .topic-register:hover,
+.rp-theme-card > .topic-register:focus-visible,
+.pc-register .topic-register:hover,
+.pc-register .topic-register:focus-visible { background: #1b4fc0; }
+
+.pc-register { margin-top: 20px; }
+
+.registration-selection ul { padding-left: 0; list-style: none; }
+.registration-selection li { padding: 10px 0; }
+.registration-selection li + li { border-top: 1px solid #cfeae6; }
+.registration-selection label { display: block; margin-top: 10px; }
+.registration-selection select { width: 100%; background: #fff; }

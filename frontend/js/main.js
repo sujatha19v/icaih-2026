@@ -3714,111 +3714,141 @@ document.addEventListener('change', function(e) {
 });
 
 
-/* Register buttons beside every competition, topic and research theme.
-   Each one ticks the matching choices in the registration form and opens it. */
+/* One Register button per competition, topic list and research theme.
+   It ticks the competition in the registration form and shows its topics in a
+   dropdown at the top of the form (kept in step with section 5). */
 (function initTopicRegistration() {
   const form = document.getElementById('registrationForm');
   const summary = document.getElementById('registrationSelection');
-  if (!form || !summary) return;
+  const themeSelect = document.getElementById('regA03Theme');
+  const subtopicSelect = document.getElementById('regA03Subtopic');
+  const posterSelect = document.getElementById('regM05Topic');
+  const essaySelect = document.getElementById('regA02Topic');
+  if (!form || !summary || !themeSelect || !subtopicSelect || !posterSelect || !essaySelect) return;
 
-  const setSelect = (id, text) => {
-    const select = document.getElementById(id);
-    const option = Array.from(select?.options || []).find(item => item.text.trim() === text);
-    if (!option) return false;
-    select.value = option.value;
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-    return true;
+  /* Sub-topic dropdown lists only the sub-topics of the chosen theme. */
+  const allSubtopics = Array.from(subtopicSelect.options).slice(1).map(option => option.value);
+  const fillSubtopics = () => {
+    const number = themeSelect.value.slice(0, 2);
+    const current = subtopicSelect.value;
+    const choices = number ? allSubtopics.filter(value => value.startsWith(`${number} `)) : [];
+    subtopicSelect.replaceChildren(
+      new Option(number ? 'Select sub-topic' : 'Select a research theme first', ''),
+      ...choices.map(value => new Option(value.replace(/^\d+ · /, ''), value))
+    );
+    subtopicSelect.value = choices.includes(current) ? current : '';
+  };
+
+  const groups = [
+    { match: 'M05', selects: [[posterSelect, 'Choose your poster topic']] },
+    { match: 'A02 – AI', selects: [[essaySelect, 'Choose your essay topic']] },
+    { match: 'A03', selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic']] }
+  ];
+
+  const checkedCompetitions = () => Array.from(
+    form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked')
+  );
+
+  let shownKey = '';
+  const updateSummary = () => {
+    const checked = checkedCompetitions();
+    summary.hidden = !checked.length;
+
+    // A topic must be chosen for each selected competition that has a topic list.
+    groups.forEach(group => {
+      const active = checked.some(input => input.value.startsWith(group.match));
+      group.selects.forEach(([select]) => {
+        const field = select.closest('.registration-field');
+        if (!field) return;
+        field.dataset.required = String(active);
+        if (!active && field.querySelector('.field-error')) validateRegistrationField(field);
+      });
+    });
+
+    const key = `${checked.map(input => input.value).join('|')}#${themeSelect.value}`;
+    if (key !== shownKey) {
+      shownKey = key;
+      const focusedId = document.activeElement?.dataset?.mirrorOf;
+      summary.querySelector('ul').replaceChildren(...checked.map(input => {
+        const item = document.createElement('li');
+        const name = document.createElement('b');
+        name.textContent = input.value;
+        item.appendChild(name);
+        const group = groups.find(entry => input.value.startsWith(entry.match));
+        group?.selects.forEach(([select, title]) => {
+          const label = document.createElement('label');
+          const text = document.createElement('span');
+          text.textContent = title;
+          const mirror = document.createElement('select');
+          mirror.dataset.mirrorOf = select.id;
+          mirror.append(...Array.from(select.options).map(option => new Option(option.text, option.value)));
+          mirror.addEventListener('change', event => {
+            event.stopPropagation();
+            select.value = mirror.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+          label.append(text, mirror);
+          item.appendChild(label);
+        });
+        return item;
+      }));
+      if (focusedId) summary.querySelector(`[data-mirror-of="${focusedId}"]`)?.focus();
+    }
+    summary.querySelectorAll('select').forEach(mirror => {
+      mirror.value = document.getElementById(mirror.dataset.mirrorOf).value;
+    });
   };
 
   const tick = (name, startsWith) => {
     const input = Array.from(form.querySelectorAll(`input[name="${name}"]`)).find(item => item.value.startsWith(startsWith));
-    if (!input) return;
+    if (!input || input.checked) return;
     input.checked = true;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
-  const updateSummary = () => {
-    const items = Array.from(form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked'))
-      .map(input => {
-        const value = id => document.getElementById(id)?.value || '';
-        let topic = '';
-        if (input.value.startsWith('M05')) topic = value('regM05Topic');
-        if (input.value.startsWith('A02 – AI')) topic = value('regA02Topic');
-        if (input.value.startsWith('A03')) topic = [value('regA03Theme'), value('regA03Subtopic').replace(/^\d+ · /, '')].filter(Boolean).join(' – ');
-        return topic ? `${input.value}: ${topic}` : input.value;
-      });
-    const list = summary.querySelector('ul');
-    list.replaceChildren(...items.map(text => {
-      const item = document.createElement('li');
-      item.textContent = text;
-      return item;
-    }));
-    summary.hidden = !items.length;
-  };
-
-  const register = ({ competition, topic, theme, subtopic }) => {
+  const register = (competition, theme) => {
     const isMother = competition.startsWith('M');
-    const both = form.querySelector('input[name="conferences"][value^="Both"]');
-    if (!both?.checked) tick('conferences', isMother ? 'MEDUSYNAPSE' : 'ICAIH');
+    if (!form.querySelector('input[name="conferences"][value^="Both"]')?.checked) {
+      tick('conferences', isMother ? 'MEDUSYNAPSE' : 'ICAIH');
+    }
     tick(isMother ? 'medusynapseCompetitions' : 'icaihCompetitions', competition);
-    if (topic) setSelect(isMother ? 'regM05Topic' : 'regA02Topic', topic);
-    if (theme) {
-      const previous = document.getElementById('regA03Theme')?.value;
-      setSelect('regA03Theme', theme);
-      const subSelect = document.getElementById('regA03Subtopic');
-      if (subtopic) setSelect('regA03Subtopic', subtopic);
-      else if (subSelect && previous !== document.getElementById('regA03Theme')?.value) subSelect.value = '';
+    if (theme && themeSelect.value !== theme) {
+      themeSelect.value = theme;
+      themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
     updateSummary();
-    showRegistrationStep(currentRegistrationStep, { scroll: false });
     summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const addButton = (parent, label, choice, text = 'Register') => {
+  const addButton = (parent, label, competition, theme) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'topic-register';
-    button.textContent = text;
+    button.textContent = 'Register';
     button.setAttribute('aria-label', `Register for ${label}`);
-    button.addEventListener('click', () => register(choice));
+    button.addEventListener('click', () => register(competition, theme));
     parent.appendChild(button);
-  };
-
-  const wrapText = item => {
-    const span = document.createElement('span');
-    span.textContent = item.textContent.trim();
-    item.replaceChildren(span);
-    return span.textContent;
   };
 
   document.querySelectorAll('.pc-list li').forEach(item => {
     const label = `${item.querySelector('b').textContent} – ${item.querySelector('span').textContent}`;
-    addButton(item, label, { competition: label });
-  });
-
-  document.querySelectorAll('[data-topic-list]').forEach(list => {
-    const competition = list.dataset.topicList;
-    list.querySelectorAll('li').forEach(item => {
-      const topic = wrapText(item);
-      addButton(item, `${competition}: ${topic}`, { competition, topic });
-    });
+    addButton(item, label, label);
   });
 
   document.querySelectorAll('[data-register-competition]').forEach(holder => {
-    addButton(holder, holder.dataset.registerCompetition, { competition: holder.dataset.registerCompetition });
+    addButton(holder, holder.dataset.registerLabel || holder.dataset.registerCompetition, holder.dataset.registerCompetition);
   });
 
   document.querySelectorAll('.rp-theme-card').forEach((card, index) => {
-    const number = String(index + 1).padStart(2, '0');
-    const theme = `${number} ${card.querySelector('h3').textContent.trim()}`;
-    card.querySelectorAll('li').forEach(item => {
-      const subtopic = wrapText(item);
-      addButton(item, `A03: ${subtopic}`, { competition: 'A03', theme, subtopic: `${number} · ${subtopic}` });
-    });
+    const theme = `${String(index + 1).padStart(2, '0')} ${card.querySelector('h3').textContent.trim()}`;
+    addButton(card, theme, 'A03', theme);
   });
 
+  // Runs before the summary refresh, so its dropdown shows the new sub-topics.
+  themeSelect.addEventListener('change', fillSubtopics);
   form.addEventListener('change', updateSummary);
-  form.addEventListener('reset', () => setTimeout(updateSummary));
+  form.addEventListener('reset', () => setTimeout(() => { fillSubtopics(); updateSummary(); }));
+  fillSubtopics();
   updateSummary();
 })();
 
