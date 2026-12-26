@@ -9065,38 +9065,69 @@ nav.navbar {
   }
 }
 
-/* VIT logo in the header logo strip */
+/* Header logo strip: Government of Tamil Nadu in the exact centre, slightly bigger */
+.logo-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(12px, 2.4vw, 36px);
+  max-width: none;
+}
+
+.logo-side {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.2vw, 34px);
+  min-width: 0;
+}
+
+.logo-side-left { justify-content: flex-end; }
+.logo-side-right { justify-content: flex-start; }
+
+.logo-strip img,
+.logo-strip img.logo-nhm,
+.logo-strip img.logo-myth,
+.logo-strip img.logo-tnhsp {
+  height: clamp(54px, 7vw, 92px);
+}
+
+.logo-strip img.logo-tn-gov {
+  height: clamp(84px, 10.5vw, 136px);
+  max-width: none;
+}
+
 .logo-strip img.logo-vit {
   height: auto;
-  width: 190px;
+  width: clamp(110px, 14vw, 190px);
   max-width: 190px;
 }
 
-@media (min-width: 769px) and (max-width: 1300px) {
+@media (max-width: 768px) {
   .logo-strip {
-    flex-wrap: nowrap;
-    gap: clamp(10px, 2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .logo-strip > img.logo-tn-gov {
+    order: -1;
+    height: 88px;
+  }
+
+  .logo-side {
+    justify-content: center;
+    gap: 18px;
   }
 
   .logo-strip img,
-  .logo-strip img.logo-tn-gov,
   .logo-strip img.logo-nhm,
   .logo-strip img.logo-myth,
   .logo-strip img.logo-tnhsp {
-    height: clamp(62px, 7.4vw, 94px);
-    min-width: 0;
+    height: 54px;
   }
 
   .logo-strip img.logo-vit {
     height: auto;
-    width: clamp(125px, 14vw, 180px);
-  }
-}
-
-@media (max-width: 768px) {
-  .logo-strip img.logo-vit {
-    width: 112px;
-    max-width: 112px;
+    width: 116px;
   }
 }
 
