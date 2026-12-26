@@ -5123,7 +5123,7 @@ body.participation-team .team-field {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .navbar {
     display: grid !important;
     grid-template-columns: 1fr auto auto !important;
@@ -5199,6 +5199,9 @@ body.participation-team .team-field {
     font-size: .86rem !important;
   }
 
+}
+
+@media (max-width: 980px) {
   .two-col,
   .register-section .two-col,
   #register .two-col {
@@ -8056,7 +8059,7 @@ body.gallery-lightbox-open{overflow:hidden}
 /* ==========================================================
    ICAIH 2026 final desktop navigation alignment
    ========================================================== */
-@media (min-width: 981px) {
+@media (min-width: 1181px) {
   .navbar {
     display: grid !important;
     grid-template-columns: 210px minmax(0, 1fr) 100px !important;
@@ -8140,30 +8143,6 @@ body.gallery-lightbox-open{overflow:hidden}
     box-sizing: border-box !important;
   }
 }
-
-@media (min-width: 981px) and (max-width: 1180px) {
-  .navbar {
-    grid-template-columns: 180px minmax(0, 1fr) 88px !important;
-    column-gap: 6px !important;
-    padding-inline: 16px !important;
-  }
-
-  .nav-links {
-    gap: 1px !important;
-  }
-
-  .nav-links a,
-  .nav-links .nav-link-button {
-    font-size: .61rem !important;
-    padding-inline: 2px !important;
-  }
-
-  .nav-actions .nav-register {
-    width: 88px !important;
-    font-size: .76rem !important;
-  }
-}
-
 
 /* ICAIH 2027 — distinctive AI-healthcare coming-soon experience */
 .icaih-2027-coming-soon {
@@ -9219,4 +9198,44 @@ nav.navbar {
 
 .paper-file-remove:hover {
   background: #fee2e2;
+}
+
+/* Header and About alignment */
+.navbar .brand span,
+.navbar .brand strong,
+.navbar .brand small {
+  white-space: nowrap !important;
+}
+
+@media (min-width: 1181px) {
+  .navbar {
+    grid-template-columns: max-content minmax(0, 1fr) 100px !important;
+  }
+
+  .navbar .brand {
+    gap: 12px !important;
+  }
+}
+
+.about-layout {
+  align-items: start !important;
+}
+
+.about-layout .about-text > p:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 1180px) {
+  .navbar .nav-links a,
+  .navbar .nav-links .nav-link-button {
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .navbar .nav-links a,
+  .navbar .nav-links .nav-link-button {
+    padding-inline: 5px !important;
+  }
 }
