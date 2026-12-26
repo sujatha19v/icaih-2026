@@ -9064,3 +9064,51 @@ nav.navbar {
     padding-inline: 5px !important;
   }
 }
+
+/* VIT logo in the header logo strip */
+.logo-strip img.logo-vit {
+  height: auto;
+  width: 190px;
+  max-width: 190px;
+}
+
+@media (min-width: 769px) and (max-width: 1300px) {
+  .logo-strip {
+    flex-wrap: nowrap;
+    gap: clamp(10px, 2vw, 28px);
+  }
+
+  .logo-strip img,
+  .logo-strip img.logo-tn-gov,
+  .logo-strip img.logo-nhm,
+  .logo-strip img.logo-myth,
+  .logo-strip img.logo-tnhsp {
+    height: clamp(62px, 7.4vw, 94px);
+    min-width: 0;
+  }
+
+  .logo-strip img.logo-vit {
+    height: auto;
+    width: clamp(125px, 14vw, 180px);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo-strip img.logo-vit {
+    width: 112px;
+    max-width: 112px;
+  }
+}
+
+/* "Proudly Presents" line above the main title */
+.hero-presents {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1.3;
+  text-align: center;
+}
