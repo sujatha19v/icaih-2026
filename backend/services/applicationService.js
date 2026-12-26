@@ -5,7 +5,7 @@ const { sendApplicationEmails } = require('./emailService');
 const RESEARCH_PAPER_THEMES = require('../utils/researchThemes');
 
 // Single config values — update these to change the deadline or paper fees everywhere.
-const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-02T23:59:59+05:30'); // end of day, Asia/Kolkata
+const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-15T23:59:59+05:30'); // end of day, Asia/Kolkata
 const PAPER_FEES = { individual: 2000, team: 2500 };
 
 const allowedFileTypes = new Set([
@@ -208,7 +208,7 @@ const ApplicationService = {
     }
 
     if (Date.now() > APPLICATION_SUBMISSION_DEADLINE.getTime()) {
-      const err = new Error('Competition submissions are closed. The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination was 2 January 2027.');
+      const err = new Error('Competition submissions are closed. The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination was 15 January 2027.');
       err.status = 410;
       throw err;
     }

@@ -1656,7 +1656,7 @@ function openCompetitionClosedModal() {
     title: 'Submissions are closed.',
     body: `
       <p>Submissions are closed.</p>
-      <p>The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination for ICAIH 2027 was 2 January 2027.</p>
+      <p>The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination for ICAIH 2027 was 15 January 2027.</p>
       <p>Thank you for your interest and support.</p>
     `,
     details: [],
@@ -2575,8 +2575,8 @@ const APPLICATION_CATEGORY_OPTIONS = {
 };
 
 const APPLICATION_LABELS = {
-  'pre-conference-competition': 'Pre-Conference Competitions Application Form (Submission Deadline: 2 January 2027)',
-  'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 2 January 2027)',
+  'pre-conference-competition': 'Pre-Conference Competitions Application Form (Submission Deadline: 15 January 2027)',
+  'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 15 January 2027)',
   'award-nomination': 'ICAIH 2027 International Awards Nomination Form'
 };
 
@@ -3491,7 +3491,7 @@ syncPreConferenceSubmissionTitle();
 updateApplicationFileMailLinks();
 
 // Single deadline config for competition / research paper / award submissions (end of day, Asia/Kolkata)
-const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-02T23:59:59+05:30');
+const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-15T23:59:59+05:30');
 
 document.getElementById('applicationForm')?.addEventListener('submit', async e => {
   e.preventDefault();
