@@ -253,7 +253,9 @@ function registrationRows(data) {
       ['Conferences', answer('Which conference(s) are you registering for?')],
       ['Conference Roles', answer('Your role at the conference')],
       ['Workshops', answer('Workshops')],
-      ['Registration Fee', formatINR(data.registrationFee || 0)],
+      ['Attending the Conference', answer('Will you attend the conference?')],
+      ['Conference Fee', formatINR(data.conferenceFee || 0)],
+      ['Research Paper Fee', formatINR(data.paperFee || 0)],
       ['Workshop Fee', formatINR(data.workshopFee || 0)],
       ['Total Payable', formatINR(data.feeAmount || 0)],
       ['UTR Number', data.utrNumber || '-'],
@@ -305,7 +307,8 @@ function buildUserHtml(data) {
       ${data.feeAmount > 0 ? `
       <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
-        <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
@@ -333,7 +336,8 @@ function buildAdminHtml(data) {
       ${data.feeAmount > 0 ? `
       <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
-        <p style="margin:8px 0;"><strong>Registration Fee:</strong> ${formatINR(data.registrationFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
+        <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>

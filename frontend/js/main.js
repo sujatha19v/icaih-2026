@@ -1842,6 +1842,13 @@ function validateRegistrationField(field) {
     if (!valid) errorMessage = 'Enter a valid 10-digit phone number';
   }
 
+  // Not attending is only possible with a competition or a workshop
+  if (value.startsWith('No') && validator === 'attendance'
+    && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="workshops"]:checked')) {
+    valid = false;
+    errorMessage = 'Choose a competition at the top of the form or a workshop below, or select Yes';
+  }
+
   // Check for placeholder in select/dropdown
   if (required && value && !isCheckboxGroup) {
     const control = field.querySelector('select');
@@ -1896,28 +1903,25 @@ function validateRegistrationStep(stepIndex) {
 }
 
 function calculateRegistrationFee() {
-  if (!registrationForm) return { registrationFee: 0, workshopFee: 0, totalFee: 0, workshopCount: 0 };
+  if (!registrationForm) return { registrationFee: 0, conferenceFee: 0, conferenceLabel: 'Conference fee', paperFee: 0, paperLabel: 'Research paper fee', workshopFee: 0, totalFee: 0, workshopCount: 0 };
   
   // Get participant category
   const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
   const category = getRegistrationFieldValue(categoryField);
   
-  // Research paper (A03) has its own fee, every other competition is free, and
-  // delegates who enter no competition pay the participant category fee.
-  const entries = Array.from(registrationForm.querySelectorAll(
-    'input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked'
-  )).map(input => input.value);
-  let registrationFee = 0;
-  let feeLabel = 'Competition entry (free)';
-  if (entries.some(value => value.startsWith('A03'))) {
-    const isTeam = (document.getElementById('regA03Type')?.value || '').startsWith('Team');
-    registrationFee = isTeam ? FEES.paperTeam : FEES.paperIndividual;
-    feeLabel = `Research paper fee (${isTeam ? 'Team' : 'Individual'})`;
-  } else if (!entries.length) {
-    const categoryFeeInfo = getCategoryFeeInfo(category);
-    registrationFee = categoryFeeInfo.fee;
-    feeLabel = `Registration fee (${categoryFeeInfo.label})`;
-  }
+  // Conference attendance, research paper (A03) and workshops are charged
+  // separately. All other competitions are free.
+  const attending = document.getElementById('regAttending')?.value || '';
+  const categoryFeeInfo = getCategoryFeeInfo(category);
+  const conferenceFee = attending.startsWith('Yes') ? categoryFeeInfo.fee : 0;
+  let conferenceLabel = 'Conference fee (answer Yes or No above)';
+  if (attending) conferenceLabel = conferenceFee ? `Conference fee (${categoryFeeInfo.label})` : 'Conference fee (not attending)';
+
+  const hasPaper = Boolean(registrationForm.querySelector('input[name="icaihCompetitions"][value^="A03"]:checked'));
+  const isTeam = (document.getElementById('regA03Type')?.value || '').startsWith('Team');
+  const paperFee = hasPaper ? (isTeam ? FEES.paperTeam : FEES.paperIndividual) : 0;
+  const paperLabel = hasPaper ? `Research paper fee (${isTeam ? 'Team' : 'Individual'})` : 'Research paper fee';
+  const registrationFee = conferenceFee + paperFee;
   
   // Get workshop count
   const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
@@ -1928,7 +1932,7 @@ function calculateRegistrationFee() {
   
   const totalFee = registrationFee + workshopFee;
 
-  return { registrationFee, workshopFee, totalFee, workshopCount, feeLabel };
+  return { registrationFee, workshopFee, totalFee, workshopCount, conferenceFee, conferenceLabel, paperFee, paperLabel };
 }
 
 function updateFeeSummary(suffix = '') {
@@ -1940,8 +1944,12 @@ function updateFeeSummary(suffix = '') {
   const totalFeeEl = document.getElementById(`totalFee${suffix}`);
   const feeAmountEl = document.getElementById('feeAmount');
   
-  if (regFeeLabelEl) regFeeLabelEl.textContent = `${fees.feeLabel}:`;
-  if (regFeeEl) regFeeEl.textContent = `₹${fees.registrationFee}`;
+  if (regFeeLabelEl) regFeeLabelEl.textContent = `${fees.conferenceLabel}:`;
+  if (regFeeEl) regFeeEl.textContent = `₹${fees.conferenceFee}`;
+  const paperLabelEl = document.getElementById(`paperFeeLabel${suffix}`);
+  const paperFeeEl = document.getElementById(`paperFee${suffix}`);
+  if (paperLabelEl) paperLabelEl.textContent = `${fees.paperLabel}:`;
+  if (paperFeeEl) paperFeeEl.textContent = `₹${fees.paperFee}`;
   if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
   if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
   if (totalFeeEl) totalFeeEl.textContent = `₹${fees.totalFee}`;
@@ -2086,9 +2094,10 @@ async function submitRegistrationWizard(event) {
   openPaymentPopup({
     context: 'registration',
     lines: [
-      [`${fees.feeLabel}:`, `₹${fees.registrationFee}`],
-      [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`]
-    ],
+      fees.conferenceFee && [`${fees.conferenceLabel}:`, `₹${fees.conferenceFee}`],
+      fees.paperFee && [`${fees.paperLabel}:`, `₹${fees.paperFee}`],
+      fees.workshopFee && [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`]
+    ].filter(Boolean),
     total: fees.totalFee,
     submitLabel: 'I have paid – Submit Registration',
     upiNote: 'ICAIH%202027%20Registration',

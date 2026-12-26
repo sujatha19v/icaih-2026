@@ -56,27 +56,34 @@ function getFormAnswer(formData, label) {
   return value === '-' ? '' : value;
 }
 
-function getEntryFee({ participantCategory, formData }) {
+// Conference attendance, research paper and workshops are charged separately.
+function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, formData = null }) {
   const icaihEntries = getFormAnswer(formData, 'ICAIH 2027 – AI in Healthcare Competitions');
   const motherTongueEntries = getFormAnswer(formData, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions');
+  const hasEntries = Boolean(icaihEntries || motherTongueEntries);
+  const attendance = getFormAnswer(formData, 'Will you attend the conference?');
+  const isAttending = attendance ? attendance.startsWith('Yes') : !hasEntries;
+  const workshops = Number(workshopCount || 0);
 
-  if (/(^|\| )A03 /.test(icaihEntries)) {
-    return getFormAnswer(formData, 'A03 – Submission type').startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
+  if (!isAttending && !hasEntries && !workshops) {
+    throw { status: 400, message: 'Please choose a competition or workshop, or select that you will attend the conference.' };
   }
-  if (icaihEntries || motherTongueEntries) return 0;
-  return getCategoryRegistrationFee(participantCategory);
-}
 
-function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, formData = null }) {
-  const registrationFee = getEntryFee({ participantCategory, formData });
-  const workshopFee = Number(workshopCount || 0) * FEES.workshop;
-  const totalFee = registrationFee + workshopFee;
-  
+  const conferenceFee = isAttending ? getCategoryRegistrationFee(participantCategory) : 0;
+  let paperFee = 0;
+  if (/(^|\| )A03 /.test(icaihEntries)) {
+    paperFee = getFormAnswer(formData, 'A03 – Submission type').startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
+  }
+  const workshopFee = workshops * FEES.workshop;
+  const registrationFee = conferenceFee + paperFee;
+
   return {
+    conferenceFee,
+    paperFee,
     registrationFee,
     workshopFee,
-    totalFee,
-    workshopCount: Number(workshopCount || 0)
+    totalFee: registrationFee + workshopFee,
+    workshopCount: workshops
   };
 }
 
@@ -276,6 +283,8 @@ const RegistrationService = {
       studentCount: payment.studentCount || null,
       workshopCount: payment.workshopCount || null,
       registrationFee: payment.registrationFee || 0,
+      conferenceFee: payment.conferenceFee || 0,
+      paperFee: payment.paperFee || 0,
       workshopFee: payment.workshopFee || 0,
       paymentConfirmed: false,
       paymentStatus,

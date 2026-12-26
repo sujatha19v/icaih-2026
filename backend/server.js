@@ -26,7 +26,7 @@ app.use('/api/applications', applicationRoutes);
 app.use('/api/payment', paymentRoutes);
 
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, message: 'ICAIH 2027 API is running.' });
+  res.json({ ok: true, message: 'ICAIH 2027 API is running.', feeRules: 'separate-fees' });
 });
 
 // Optional static frontend serving when backend is used directly
