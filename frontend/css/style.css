@@ -9373,3 +9373,6 @@ nav.navbar {
 }
 
 .sponsor-package-card .btn.sponsor-card-action:hover { filter: brightness(.9); }
+
+.partner-intro { max-width: 1100px; margin: 0 auto 2.5rem; text-align: center; }
+.partner-intro > p:not(.section-kicker) { max-width: 700px; margin-inline: auto; }
