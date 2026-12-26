@@ -139,6 +139,7 @@ blockquote {
 }
 
 .logo-strip img.logo-nhm,
+.logo-strip img.logo-myth,
 .logo-strip img.logo-tnhsp {
   height: 100px;
 }
@@ -156,6 +157,7 @@ blockquote {
   }
 
   .logo-strip img.logo-nhm,
+  .logo-strip img.logo-myth,
   .logo-strip img.logo-tnhsp {
     height: 56px;
   }
@@ -9033,6 +9035,10 @@ nav.navbar {
 
   .navbar .brand {
     gap: 12px !important;
+  }
+
+  .navbar .nav-actions {
+    grid-column: 3 !important;
   }
 }
 
