@@ -1652,11 +1652,10 @@ document.getElementById('submissionSuccessModal')?.addEventListener('click', eve
 
 function openCompetitionClosedModal() {
   openSubmissionSuccessModal({
-    tag: 'Submissions are closed.',
-    title: 'Submissions are closed.',
+    tag: 'Research paper submission is closed.',
+    title: 'Research paper submission is closed.',
     body: `
-      <p>Submissions are closed.</p>
-      <p>The deadline for Pre-Conference Competitions, Research Paper Submission, and International Awards Nomination for ICAIH 2027 was 15 January 2027.</p>
+      <p>Research paper submission for ICAIH 2027 closed on 15 January 2027. Other competitions and conference registration are still open.</p>
       <p>Thank you for your interest and support.</p>
     `,
     details: [],
@@ -2575,7 +2574,7 @@ const APPLICATION_CATEGORY_OPTIONS = {
 };
 
 const APPLICATION_LABELS = {
-  'pre-conference-competition': 'Pre-Conference Competitions Application Form (Submission Deadline: 15 January 2027)',
+  'pre-conference-competition': 'Pre-Conference Competitions Application Form',
   'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 15 January 2027)',
   'award-nomination': 'ICAIH 2027 International Awards Nomination Form'
 };
@@ -3490,7 +3489,7 @@ setApplicationType('pre-conference-competition');
 syncPreConferenceSubmissionTitle();
 updateApplicationFileMailLinks();
 
-// Single deadline config for competition / research paper / award submissions (end of day, Asia/Kolkata)
+// Deadline for research paper submissions only; competitions and awards stay open (end of day, Asia/Kolkata)
 const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-15T23:59:59+05:30');
 
 document.getElementById('applicationForm')?.addEventListener('submit', async e => {
@@ -3498,7 +3497,8 @@ document.getElementById('applicationForm')?.addEventListener('submit', async e =
 
   const form = e.currentTarget;
 
-  if (Date.now() > APPLICATION_SUBMISSION_DEADLINE.getTime()) {
+  if (getSafeApplicationType(document.getElementById('applicationType')?.value) === 'research-paper'
+    && Date.now() > APPLICATION_SUBMISSION_DEADLINE.getTime()) {
     openCompetitionClosedModal();
     return;
   }
