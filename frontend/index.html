@@ -152,7 +152,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261226-jan15" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-first" />
   <script>
     /* Older links to /#register open the registration page */
     if (window.location.hash === '#register') window.location.replace('/registration');
@@ -224,94 +224,40 @@
     </div>
   </div>
 
-  <header class="hero-poster" id="hero">
-    <div class="hero-poster-bg" aria-hidden="true"></div>
-    <div class="container hero-poster-inner">
-      <!-- Host strip -->
-      <div class="hero-host-strip">
-        <p>Government Medical College and Hospital, Omandurar Government Estate, Chennai</p>
-        <p>Myth Reality AI  •  VIT Chennai</p>
+  <header class="hx" id="hero">
+    <div class="hx-top">
+      <div class="hx-copy">
+        <p class="hx-hosts">Government Medical College and Hospital, Omandurar Government Estate, Chennai<br>Myth Reality AI <span aria-hidden="true">•</span> VIT Chennai</p>
+        <p class="hx-presents">Proudly Presents</p>
+        <h1 class="hx-title">
+          <span class="hx-name">ICAIH 2027</span>
+          <span class="hx-full">International Conference on Artificial Intelligence in Healthcare</span>
+          <span class="hx-name"><span class="hx-amp">&amp;</span> MEDUSYNAPSE 2027</span>
+          <span class="hx-full">Conference on Medical Education in Mother Tongue 2027</span>
+        </h1>
+        <p class="hx-tagline">Where Intelligence Meets Human Care</p>
       </div>
-
-      <!-- Main title -->
-      <p class="hero-presents">Proudly Presents</p>
-      <h1 class="hero-poster-title">ICAIH 2027 <span>&</span> MEDUSYNAPSE 2027</h1>
-
-      <!-- Two columns with divider -->
-      <div class="hero-poster-columns">
-        <div class="hero-poster-column">
-          <h2>International Conference on Artificial Intelligence in Healthcare</h2>
-          <p class="hero-poster-tagline">Where Intelligence Meets Human Care</p>
+      <div class="hx-launch">
+        <img src="assets/branding/hero-emblem.jpg" width="1144" height="476" alt="IATR-AI-NOUS emblem: a physician of ancient Greece, an AI brain, a surgical robot arm and an open book">
+        <p><span>Launch of the</span> National Centre of Excellence for Artificial Intelligence in Healthcare &amp; Robotic Surgery (NCOE-AIH)</p>
+      </div>
+    </div>
+    <div class="hx-bar">
+      <div class="hx-bar-inner">
+        <div class="hx-when">
+          <strong>29–30 January 2027</strong>
+          <span>VIT Chennai, Vandalur – Kelambakkam Road, Chennai – 600 127</span>
         </div>
-        <div class="hero-poster-divider" aria-hidden="true"></div>
-        <div class="hero-poster-column">
-          <h2>Conference on Medical Education in Mother Tongue 2027</h2>
-          <p class="hero-poster-tagline">Medical Education in Mother Tongue</p>
+        <div class="hx-count" role="timer" aria-label="Time left until ICAIH 2027">
+          <div><strong id="hero-days">--</strong><span>Days</span></div>
+          <div><strong id="hero-hours">--</strong><span>Hours</span></div>
+          <div><strong id="hero-minutes">--</strong><span>Minutes</span></div>
+          <div><strong id="hero-seconds">--</strong><span>Seconds</span></div>
         </div>
-      </div>
-
-      <!-- Gold ribbon banner -->
-      <div class="hero-poster-ribbon">
-        <span class="hero-ribbon-small">LAUNCH OF THE</span>
-        <span class="hero-ribbon-main">National Centre of Excellence for Artificial Intelligence in Healthcare & Robotic Surgery (NCOE-AIH)</span>
-      </div>
-
-      <!-- Two cards row: Venue + Countdown -->
-      <div class="hero-cards-row">
-        <!-- Venue card -->
-        <div class="hero-poster-card hero-venue-card">
-          <h3 class="hero-card-heading">VENUE</h3>
-          <div class="hero-card-row">
-            <span class="hero-card-icon">📅</span>
-            <span class="hero-card-date">29–30 January 2027</span>
-            <span class="hero-card-divider">•</span>
-            <span class="hero-card-icon">📍</span>
-            <span class="hero-card-location">VIT Chennai</span>
-          </div>
-          <p>Vandalur – Kelambakkam Road, Chennai – 600 127, Tamil Nadu, India</p>
-          <div class="hero-card-links">
-            <a href="mailto:Info@icaih.in">✉ info@icaih.in</a>
-          </div>
+        <div class="hx-register">
+          <a href="/registration">Register now</a>
+          <span>Registration closes 15 January 2027</span>
         </div>
-
-        <!-- Countdown card -->
-        <div class="hero-poster-card hero-countdown-card">
-          <div class="hero-countdown-visual" aria-hidden="true">
-            <div class="hero-ai-core">
-              <div class="hero-core-ring hero-ring-one"></div>
-              <div class="hero-core-ring hero-ring-two"></div>
-              <div class="hero-core-ring hero-ring-three"></div>
-              <div class="hero-core-center"><span>AI</span><small>HEALTH</small></div>
-              <i class="hero-node hero-node-one"></i>
-              <i class="hero-node hero-node-two"></i>
-              <i class="hero-node hero-node-three"></i>
-              <i class="hero-node hero-node-four"></i>
-            </div>
-          </div>
-          <div class="hero-countdown-label"><span class="hero-live-dot"></span> Countdown to ICAIH 2027</div>
-          <div class="hero-countdown-timer">
-            <div><strong id="hero-days">000</strong><span>Days</span></div>
-            <div><strong id="hero-hours">00</strong><span>Hours</span></div>
-            <div><strong id="hero-minutes">00</strong><span>Minutes</span></div>
-            <div><strong id="hero-seconds">00</strong><span>Seconds</span></div>
-          </div>
-          <div class="hero-theme-strip"><span>AI</span><span>Healthcare</span><span>Humanity</span><span>Inclusive Growth</span></div>
-        </div>
-      </div>
-
-      <!-- Registration card -->
-      <div class="hero-poster-register">
-        <p>Registration for Conference Competitions</p>
-        <a href="/registration" class="hero-poster-btn">REGISTER NOW</a>
-      </div>
-
-      <!-- Bottom tagline strip -->
-      <div class="hero-poster-bottom">
-        <span>A premier platform for AI-driven healthcare transformation</span>
-        <span class="hero-bottom-divider">•</span>
-        <span>Mother Tongue based Bilingual Medical Education</span>
-        <span class="hero-bottom-divider">•</span>
-        <span>Robotic Surgery</span>
       </div>
     </div>
   </header>
@@ -1804,7 +1750,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261226-jan15"></script>
+  <script src="js/main.js?v=20261226-first"></script>
 </body>
 
 </html>
