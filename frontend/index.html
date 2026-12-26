@@ -140,7 +140,7 @@
         },
         "offers": {
           "@type": "Offer",
-          "url": "https://www.icaih.in/#register",
+          "url": "https://www.icaih.in/registration",
           "availability": "https://schema.org/InStock",
           "validFrom": "2026-08-13T00:00:00+05:30",
           "priceCurrency": "INR"
@@ -150,7 +150,11 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261226-fees3" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-regpage" />
+  <script>
+    /* Older links to /#register open the registration page */
+    if (window.location.hash === '#register') window.location.replace('/registration');
+  </script>
 </head>
 
 <body>
@@ -185,7 +189,7 @@
       <a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
-      <a href="#register" class="nav-cta nav-register">Register</a>
+      <a href="/registration" class="nav-cta nav-register">Register</a>
     </div>
   </nav>
 
@@ -296,7 +300,7 @@
       <!-- Registration card -->
       <div class="hero-poster-register">
         <p>Registration for Conference Competitions</p>
-        <a href="#register" class="hero-poster-btn">REGISTER NOW</a>
+        <a href="/registration" class="hero-poster-btn">REGISTER NOW</a>
       </div>
 
       <!-- Bottom tagline strip -->
@@ -351,6 +355,7 @@
               <li><b>M04</b><span>Video: Medicine in India 2050</span></li>
               <li><b>M05</b><span>Medical poster competition</span></li>
             </ul>
+            <div class="pc-register"><a class="topic-register" href="/registration?group=medusynapse" aria-label="Register for MEDUSYNAPSE 2027 · Mother Tongue">Register</a></div>
           </article>
           <article class="pc-card pc-navy reveal">
             <h3>ICAIH 2027 · AI in Healthcare</h3>
@@ -362,12 +367,13 @@
               <li><b>A04</b><span>AI-enabled rural healthcare innovation</span></li>
               <li><b>A05</b><span>Tamil medical chatbot development</span></li>
             </ul>
+            <div class="pc-register"><a class="topic-register" href="/registration?group=icaih" aria-label="Register for ICAIH 2027 · AI in Healthcare">Register</a></div>
           </article>
         </div>
 
         <article class="pc-card pc-teal reveal">
           <h3>M01 · Mother Tongue Essay Topic</h3>
-          <div class="pc-single" data-register-competition="M01"><p>Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mother Tongue</p></div>
+          <div class="pc-single"><p>Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mother Tongue</p><a class="topic-register" href="/registration?entry=m01" aria-label="Register for M01 essay">Register</a></div>
         </article>
 
         <article class="pc-card pc-teal reveal">
@@ -382,7 +388,7 @@
             <li>Healthcare without language barriers</li>
             <li>From mother tongue to global medical knowledge</li>
           </ol>
-          <div class="pc-register" data-register-competition="M05" data-register-label="M05 poster competition"></div>
+          <div class="pc-register"><a class="topic-register" href="/registration?entry=m05" aria-label="Register for M05 poster competition">Register</a></div>
         </article>
 
         <article class="pc-card pc-navy reveal">
@@ -414,11 +420,11 @@
             <li>Healthcare AI Startups and Entrepreneurship</li>
             <li>Smart Hospitals of the Future – Vision 2050</li>
           </ol>
-          <div class="pc-register" data-register-competition="A02 – AI" data-register-label="A02 essay competition"></div>
+          <div class="pc-register"><a class="topic-register" href="/registration?entry=a02" aria-label="Register for A02 essay competition">Register</a></div>
         </article>
 
         <div class="pc-actions reveal">
-          <a class="btn primary" href="#register">Register for Competitions</a>
+          <a class="btn primary" href="/registration">Register for Competitions</a>
           <a class="btn secondary" href="#research-themes">View A03 Research Themes</a>
         </div>
       </div>
@@ -457,6 +463,7 @@
               <li>AI in Critical Care &amp; Emergency Medicine</li>
               <li>AI in Chronic Disease Management</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=01" aria-label="Register for 01 AI in Clinical Care">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI in Pharmaceutical Sciences</h3>
@@ -467,6 +474,7 @@
               <li>AI in Medical Affairs &amp; Scientific Communications</li>
               <li>AI for Regulatory Intelligence &amp; Compliance</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=02" aria-label="Register for 02 AI in Pharmaceutical Sciences">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI for Public Health &amp; Population Health</h3>
@@ -477,6 +485,7 @@
               <li>Population Health Analytics &amp; Predictive Intelligence</li>
               <li>AI for Health Equity</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=03" aria-label="Register for 03 AI for Public Health &amp; Population Health">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>Emerging Frontiers</h3>
@@ -488,6 +497,7 @@
               <li>Quantum Computing &amp; AI for Healthcare</li>
               <li>Future of Healthcare in the Age of Artificial General Intelligence (AGI)</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=04" aria-label="Register for 04 Emerging Frontiers">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI in Hospitals &amp; Health Systems</h3>
@@ -497,6 +507,7 @@
               <li>AI for Workforce Productivity &amp; Burnout Reduction</li>
               <li>AI in Quality Improvement &amp; Patient Safety</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=05" aria-label="Register for 05 AI in Hospitals &amp; Health Systems">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI for Nursing &amp; Allied Health Professionals</h3>
@@ -506,6 +517,7 @@
               <li>AI-Powered Clinical Training &amp; Simulation</li>
               <li>Future Skills for Healthcare Professionals in the AI Era</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=06" aria-label="Register for 06 AI for Nursing &amp; Allied Health Professionals">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI in Diagnostics</h3>
@@ -516,6 +528,7 @@
               <li>AI in Ophthalmology</li>
               <li>AI in Laboratory Medicine</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=07" aria-label="Register for 07 AI in Diagnostics">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>Generative AI in Healthcare</h3>
@@ -527,6 +540,7 @@
               <li>Generative AI for Medical Education &amp; Training</li>
               <li>AI-Powered Knowledge Management</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=08" aria-label="Register for 08 Generative AI in Healthcare">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>AI for Patients &amp; Consumers</h3>
@@ -537,6 +551,7 @@
               <li>AI for Behaviour Change &amp; Preventive Care</li>
               <li>AI for Remote Monitoring &amp; Home Healthcare</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=09" aria-label="Register for 09 AI for Patients &amp; Consumers">Register</a>
           </article>
           <article class="rp-theme-card reveal">
             <h3>Responsible &amp; Trustworthy AI</h3>
@@ -547,6 +562,7 @@
               <li>Bias, Fairness &amp; Transparency in Healthcare AI</li>
               <li>Cybersecurity for AI-Powered Health Systems</li>
             </ul>
+            <a class="topic-register" href="/registration?entry=a03&amp;theme=10" aria-label="Register for 10 Responsible &amp; Trustworthy AI">Register</a>
           </article>
         </div>
 
@@ -818,36 +834,7 @@
       </div>
     </section>
 
-    <section class="section" id="vision">
-      <div class="container two-col">
-        <div class="content-block reveal">
-          <p class="section-kicker">Chennai Declaration on AI in Healthcare 2026</p>
-          <h2>Strategic recommendations for action</h2>
-          <ol class="number-list">
-            <li>Responsible AI adoption</li>
-            <li>AI for rural healthcare</li>
-            <li>Healthcare data governance</li>
-            <li>AI innovation fund</li>
-            <li>AI workforce development</li>
-            <li>Public-private partnerships</li>
-            <li>Global research collaboration</li>
-          </ol>
-          <p class="small-note">From vision to policy to implementation.</p>
-        </div>
-        <div class="feature-panel reveal">
-          <h3>Vision 2030</h3>
-          <ul class="check-list">
-            <li>Tamil Nadu as India’s AI healthcare capital</li>
-            <li>Global healthcare innovation hub</li>
-            <li>Centre for responsible AI</li>
-            <li>Model state for AI-driven public health</li>
-          </ul>
-          <blockquote>Our vision. Our commitment. Our future.</blockquote>
-        </div>
-      </div>
-    </section>
-
-    <section class="section tinted" id="attendees">
+    <section class="section" id="attendees">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-kicker">Attendees</p>
@@ -1088,549 +1075,6 @@
       </div>
     </section>
 
-    <section class="section tinted" id="register">
-      <div class="container two-col">
-        <div class="content-block reveal">
-          <p class="section-kicker">Registration</p>
-          <h2>Register for ICAIH 2027 &amp; MEDUSYNAPSE 2027</h2>
-          <p>Complete the 7-section registration form to participate in ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare and MEDUSYNAPSE 2027 – Medical Education in Mother Tongue. Only the research paper (A03) and workshops have a fee; all other competitions are free. Registration closes on 2 January 2027.</p>
-        </div>
-        <form class="form-card reveal registration-wizard" id="registrationForm" novalidate>
-          <input type="hidden" name="registrationVersion" value="icaih-medusynapse-2027">
-
-          <div class="registration-selection" id="registrationSelection" aria-live="polite" hidden>
-            <strong>You are registering for:</strong>
-            <ul></ul>
-            <small>Choose your topic, then fill in your details below. You can change these choices in sections 4 and 5.</small>
-          </div>
-
-          <div class="registration-progress" id="registrationProgress" aria-label="Registration progress">
-            <button type="button" class="registration-progress-step is-active" data-registration-step="0"><span>1</span>Personal</button>
-            <button type="button" class="registration-progress-step" data-registration-step="1"><span>2</span>Professional</button>
-            <button type="button" class="registration-progress-step" data-registration-step="2"><span>3</span>Registration</button>
-            <button type="button" class="registration-progress-step" data-registration-step="3"><span>4</span>Competitions</button>
-            <button type="button" class="registration-progress-step" data-registration-step="4"><span>5</span>Topics</button>
-            <button type="button" class="registration-progress-step" data-registration-step="5"><span>6</span>Logistics</button>
-            <button type="button" class="registration-progress-step" data-registration-step="6"><span>7</span>Declaration</button>
-          </div>
-          <p class="registration-progress-help">Complete all 7 sections. Required fields are marked with <b class="required-star">*</b>.</p>
-
-          <fieldset class="registration-step is-active" data-registration-step="0">
-            <legend><span class="registration-step-number">1</span> Personal Details</legend>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Full Name" data-required="true">
-              <label for="regFullName"><span>Full Name <b class="required-star">*</b></span></label>
-              <input id="regFullName" name="fullName" type="text" autocomplete="name" placeholder="As it should appear on your certificate">
-              <small class="field-help">As it should appear on your certificate</small>
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Title" data-choice-group="personal_title">
-              <span class="choice-title">Title</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Prof. Dr."><span>Prof. Dr.</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Dr."><span>Dr.</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Mr."><span>Mr.</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Ms."><span>Ms.</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Mrs."><span>Mrs.</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_title" value="Other"><span>Other</span></label>
-              </div>
-            </div>
-            <div class="registration-field registration-other-field" data-other-for="personal_title" data-section="1. Personal Details" data-label="Title – Other" hidden>
-              <label for="regPersonalTitleOther"><span>Title – Other</span></label>
-              <input id="regPersonalTitleOther" name="personal_title_other" type="text" placeholder="Specify title">
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Gender" data-choice-group="personal_gender" data-required="true">
-              <span class="choice-title">Gender <b class="required-star">*</b></span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="personal_gender" value="Female"><span>Female</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_gender" value="Male"><span>Male</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_gender" value="Prefer not to say"><span>Prefer not to say</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Date of Birth">
-              <label for="regDob"><span>Date of Birth</span></label>
-              <input id="regDob" name="personal_dob" type="date">
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Age Group" data-choice-group="personal_ageGroup" data-required="true">
-              <span class="choice-title">Age Group <b class="required-star">*</b></span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="Below 20"><span>Below 20</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="20–30"><span>20–30</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="31–40"><span>31–40</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="41–50"><span>41–50</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="51–60"><span>51–60</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="61–70"><span>61–70</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="71–80"><span>71–80</span></label>
-                <label class="checkbox-line"><input type="radio" name="personal_ageGroup" value="Above 80"><span>Above 80</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Email Address" data-required="true" data-validate="email">
-              <label for="regEmail"><span>Email Address <b class="required-star">*</b></span></label>
-              <input id="regEmail" name="emailAddress" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com">
-              <small class="field-help">Please enter a valid email address.</small>
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="Mobile / WhatsApp Number" data-required="true" data-validate="phone">
-              <label for="regMobile"><span>Mobile / WhatsApp Number <b class="required-star">*</b></span></label>
-              <input id="regMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" data-phone-only placeholder="Enter 10 digit mobile number">
-              <small class="field-help">Enter a 10-digit mobile number (digits only).</small>
-            </div>
-
-            <div class="registration-field" data-section="1. Personal Details" data-label="City / District" data-required="true">
-              <label for="regCity"><span>City / District <b class="required-star">*</b></span></label>
-              <input id="regCity" name="cityDistrict" type="text" autocomplete="address-level2" placeholder="City or district">
-            </div>
-            <div class="registration-field" data-section="1. Personal Details" data-label="State" data-required="true">
-              <label for="regState"><span>State <b class="required-star">*</b></span></label>
-              <input id="regState" name="state" type="text" autocomplete="address-level1" placeholder="State">
-            </div>
-            <div class="registration-field" data-section="1. Personal Details" data-label="Country" data-required="true">
-              <label for="regCountry"><span>Country <b class="required-star">*</b></span></label>
-              <input id="regCountry" name="country" type="text" autocomplete="country-name" placeholder="Country">
-            </div>
-
-            <div class="registration-step-nav">
-              <span></span>
-              <button class="btn primary registration-next" type="button" data-next-step="1">Next: Professional Details</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="1" hidden>
-            <legend><span class="registration-step-number">2</span> Professional / Academic Details</legend>
-
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Your role at the conference" data-choice-group="conferenceRoles" data-required="true">
-              <span class="choice-title">Your role at the conference <b class="required-star">*</b></span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Delegate / Participant"><span>Delegate / Participant</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Paper Presenter"><span>Paper Presenter</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Poster Presenter"><span>Poster Presenter</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Workshop Attendee"><span>Workshop Attendee</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Speaker / Faculty"><span>Speaker / Faculty</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Exhibitor"><span>Exhibitor</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Sponsor"><span>Sponsor</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferenceRoles" value="Volunteer"><span>Volunteer</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Participant Category" data-choice-group="participantCategory" data-required="true">
-              <span class="choice-title">Participant Category <b class="required-star">*</b></span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="School Student"><span>School Student</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="UG Medical Student (MBBS / BDS / AYUSH)"><span>UG Medical Student (MBBS / BDS / AYUSH)</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Intern / CRRI"><span>Intern / CRRI</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="PG Medical Student"><span>PG Medical Student</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Nursing / Allied Health Student"><span>Nursing / Allied Health Student</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Engineering / Technology Student"><span>Engineering / Technology Student</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Practising Doctor"><span>Practising Doctor</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Medical Faculty / Educator"><span>Medical Faculty / Educator</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Nurse / Allied Health Professional"><span>Nurse / Allied Health Professional</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Researcher / Scientist"><span>Researcher / Scientist</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Technologist / Data Scientist / AI Engineer"><span>Technologist / Data Scientist / AI Engineer</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Entrepreneur / Startup Founder"><span>Entrepreneur / Startup Founder</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Healthcare Administrator"><span>Healthcare Administrator</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Industry Professional"><span>Industry Professional</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="General Public"><span>General Public</span></label>
-                <label class="checkbox-line"><input type="radio" name="participantCategory" value="Other"><span>Other</span></label>
-              </div>
-            </div>
-            <div class="registration-field registration-other-field" data-other-for="participantCategory" data-section="2. Professional / Academic Details" data-label="Participant Category – Other" hidden>
-              <label for="regParticipantCategoryOther"><span>Participant Category – Other</span></label>
-              <input id="regParticipantCategoryOther" name="participantCategory_other" type="text" placeholder="Specify category">
-            </div>
-
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Institution / Organisation Name" data-required="true">
-              <label for="regInstitution"><span>Institution / Organisation Name <b class="required-star">*</b></span></label>
-              <input id="regInstitution" name="institution" type="text" autocomplete="organization" placeholder="Institution / Organisation">
-            </div>
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Course / Designation" data-required="true">
-              <label for="regCourse"><span>Course / Designation <b class="required-star">*</b></span></label>
-              <input id="regCourse" name="courseDesignation" type="text" placeholder="Course or designation">
-            </div>
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Department / Specialty">
-              <label for="regDepartment"><span>Department / Specialty</span></label>
-              <input id="regDepartment" name="departmentSpecialty" type="text" placeholder="Optional">
-            </div>
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Year of Study (students only)">
-              <label for="regYear"><span>Year of Study (students only)</span></label>
-              <input id="regYear" name="yearOfStudy" type="text" placeholder="e.g. 2nd year">
-            </div>
-
-            <div class="registration-field" data-section="2. Professional / Academic Details" data-label="Type of Organisation" data-choice-group="organisationType">
-              <span class="choice-title">Type of Organisation</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Government"><span>Government</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Private"><span>Private</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Deemed University"><span>Deemed University</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Research Institute"><span>Research Institute</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Industry / Company"><span>Industry / Company</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="NGO"><span>NGO</span></label>
-                <label class="checkbox-line"><input type="radio" name="organisationType" value="Other"><span>Other</span></label>
-              </div>
-            </div>
-            <div class="registration-field registration-other-field" data-other-for="organisationType" data-section="2. Professional / Academic Details" data-label="Type of Organisation – Other" hidden>
-              <label for="regOrganisationTypeOther"><span>Type of Organisation – Other</span></label>
-              <input id="regOrganisationTypeOther" name="organisationType_other" type="text" placeholder="Specify organisation type">
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary registration-next" type="button" data-next-step="2">Next: Conference Registration</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="2" hidden>
-            <legend><span class="registration-step-number">3</span> Conference Registration</legend>
-
-            <div class="registration-field" data-section="3. Conference Registration" data-label="Which conference(s) are you registering for?" data-choice-group="conferences" data-required="true">
-              <span class="choice-title">Which conference(s) are you registering for? <b class="required-star">*</b></span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="checkbox" name="conferences" value="ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare"><span>ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferences" value="MEDUSYNAPSE 2027 – Medical Education in Mother Tongue"><span>MEDUSYNAPSE 2027 – Medical Education in Mother Tongue</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="conferences" value="Both (ICAIH 2027 & MEDUSYNAPSE 2027)"><span>Both (ICAIH 2027 & MEDUSYNAPSE 2027)</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="3. Conference Registration" data-label="Workshops" data-choice-group="workshops">
-              <span class="choice-title">Workshops (₹750 each)</span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="checkbox" name="workshops" value="AI in Diagnostics Workshop"><span>AI in Diagnostics Workshop</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Medical AI for Beginners Workshop"><span>Medical AI for Beginners Workshop</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Robotic Surgery Simulation Workshop"><span>Robotic Surgery Simulation Workshop</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="workshops" value="Healthcare Data Science Workshop"><span>Healthcare Data Science Workshop</span></label>
-              </div>
-              <small class="field-help">Registration is mandatory for workshops. Each workshop you choose adds ₹750.</small>
-            </div>
-
-            <div class="registration-fee-summary" id="registrationFeeSummary" data-section="3. Conference Registration">
-              <h4>Fee Summary</h4>
-              <div class="fee-row">
-                <span id="registrationFeeLabel">Registration fee:</span>
-                <span id="registrationFee">₹0</span>
-              </div>
-              <div class="fee-row">
-                <span>Workshops (<span id="workshopCount">0</span> × ₹750):</span>
-                <span id="workshopFee">₹0</span>
-              </div>
-              <div class="fee-row fee-total">
-                <span>Total payable:</span>
-                <span id="totalFee">₹0</span>
-              </div>
-              <small class="field-help">Research paper (A03): Individual ₹2000, Team ₹2500 | Each workshop: ₹750 | All other competitions: free<br>Attending the conference without entering a competition: UG students (any stream): ₹1000 | PG students (any stream): ₹1500 | Nursing &amp; Paramedical: ₹500 | Faculty &amp; Research Scholars: ₹2000</small>
-            </div>
-
-            <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
-              <span class="choice-title">Mode of attendance – Pre-conference competitions</span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="radio" name="attendancePre" value="In person"><span>In person</span></label>
-                <label class="checkbox-line"><input type="radio" name="attendancePre" value="Virtual / Online"><span>Virtual / Online</span></label>
-                <label class="checkbox-line"><input type="radio" name="attendancePre" value="Cannot say now"><span>Cannot say now</span></label>
-              </div>
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary registration-next" type="button" data-next-step="3">Next: Competitions</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="3" hidden>
-            <legend><span class="registration-step-number">4</span> Pre-Conference Competitions</legend>
-            <p class="registration-step-desc">Select every competition you would like to take part in. All are free except A03 research paper (Individual ₹2000, Team ₹2500).</p>
-
-            <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="MEDUSYNAPSE 2027 – Mother Tongue Competitions" data-choice-group="medusynapseCompetitions">
-              <span class="choice-title">MEDUSYNAPSE 2027 – Mother Tongue Competitions</span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="checkbox" name="medusynapseCompetitions" value="M01 – Medical essay in mother tongue"><span>M01 – Medical essay in mother tongue</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="medusynapseCompetitions" value="M02 – Medical glossary: 25 new terms"><span>M02 – Medical glossary: 25 new terms</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="medusynapseCompetitions" value="M03 – Medical translation (English to mother tongue)"><span>M03 – Medical translation (English to mother tongue)</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="medusynapseCompetitions" value="M04 – Video: Medicine in India 2050"><span>M04 – Video: Medicine in India 2050</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="medusynapseCompetitions" value="M05 – Medical poster competition"><span>M05 – Medical poster competition</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="ICAIH 2027 – AI in Healthcare Competitions" data-choice-group="icaihCompetitions">
-              <span class="choice-title">ICAIH 2027 – AI in Healthcare Competitions</span>
-              <div class="checkbox-grid one">
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A01 – Medical AI hackathon"><span>A01 – Medical AI hackathon</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – AI in healthcare essay competition"><span>A02 – AI in healthcare essay competition</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – Healthcare AI ideathon"><span>A02 – Healthcare AI ideathon</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A03 – AI healthcare research paper presentation"><span>A03 – AI healthcare research paper presentation</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A04 – AI-enabled rural healthcare innovation"><span>A04 – AI-enabled rural healthcare innovation</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A05 – Tamil medical chatbot development"><span>A05 – Tamil medical chatbot development</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="Participation type" data-choice-group="participationType">
-              <span class="choice-title">Participation type</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="participationType" value="Individual"><span>Individual</span></label>
-                <label class="checkbox-line"><input type="radio" name="participationType" value="Group / Team"><span>Group / Team</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="Team member names (if participating as a group)">
-              <label for="regTeamMembers"><span>Team member names (if participating as a group)</span></label>
-              <textarea id="regTeamMembers" name="teamMemberNames" placeholder="List team member names"></textarea>
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary registration-next" type="button" data-next-step="4">Next: Topic Selection</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="4" hidden>
-            <legend><span class="registration-step-number">5</span> Topic Selection</legend>
-            <p class="registration-step-desc">Fill in only the parts for the competitions you selected.</p>
-
-            <div class="registration-subsection">
-              <h4>M01 – Mother Tongue Essay Topic</h4>
-              <p class="field-help">Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mothertongue</p>
-              <div class="registration-field" data-section="5. Topic Selection" data-label="M01 – Language of your essay">
-                <label for="regM01Language"><span>M01 – Language of your essay</span></label>
-                <input id="regM01Language" name="m01Language" type="text" placeholder="e.g. Tamil">
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="M05 – Poster topic">
-              <label for="regM05Topic"><span>M05 – Poster topic</span></label>
-              <select id="regM05Topic" name="m05PosterTopic">
-                <option value="">Select poster topic</option>
-                <option>My doctor in 2050</option>
-                <option>My dream medical college</option>
-                <option>Medicine that speaks my mother tongue</option>
-                <option>AI-powered village health centre</option>
-                <option>AI with human compassion</option>
-                <option>My dream smart and green hospital</option>
-                <option>Healthcare without language barriers</option>
-                <option>From mother tongue to global medical knowledge</option>
-              </select>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A02 – AI in Healthcare essay topic">
-              <label for="regA02Topic"><span>A02 – AI in Healthcare essay topic</span></label>
-              <select id="regA02Topic" name="a02EssayTopic">
-                <option value="">Select essay topic</option>
-                <option>AI – The Future of Healthcare</option>
-                <option>AI in Early Disease Detection</option>
-                <option>AI in Cancer Screening and Treatment</option>
-                <option>AI in Radiology and Medical Imaging</option>
-                <option>AI in Robotic Surgery</option>
-                <option>AI in Emergency Medicine and Critical Care</option>
-                <option>AI in Maternal and Child Healthcare</option>
-                <option>AI in Mental Healthcare</option>
-                <option>AI in Drug Discovery and Development</option>
-                <option>AI in Precision and Personalised Medicine</option>
-                <option>AI in Medical Education and Research</option>
-                <option>AI for Rural Healthcare</option>
-                <option>AI in Public Health and Disease Surveillance</option>
-                <option>AI in Hospital Administration and Management</option>
-                <option>AI-enabled Telemedicine</option>
-                <option>Wearable Technology and AI-based Health Monitoring</option>
-                <option>AI in Preventive Healthcare</option>
-                <option>Medical AI – Ethics, Privacy and Patient Safety</option>
-                <option>AI in Epidemic Prediction and Disaster Management</option>
-                <option>Human Intelligence versus Artificial Intelligence in Medicine</option>
-                <option>AI in Geriatric Healthcare</option>
-                <option>AI in Rehabilitation and Assistive Healthcare</option>
-                <option>AI in Diabetes and Lifestyle Disease Management</option>
-                <option>Healthcare AI Startups and Entrepreneurship</option>
-                <option>Smart Hospitals of the Future – Vision 2050</option>
-              </select>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Research paper theme">
-              <label for="regA03Theme"><span>A03 – Research paper theme</span></label>
-              <select id="regA03Theme" name="a03ResearchTheme">
-                <option value="">Select research theme</option>
-                <option>01 AI in Clinical Care</option>
-                <option>02 AI in Pharmaceutical Sciences</option>
-                <option>03 AI for Public Health &amp; Population Health</option>
-                <option>04 Emerging Frontiers</option>
-                <option>05 AI in Hospitals &amp; Health Systems</option>
-                <option>06 AI for Nursing &amp; Allied Health Professionals</option>
-                <option>07 AI in Diagnostics</option>
-                <option>08 Generative AI in Healthcare</option>
-                <option>09 AI for Patients &amp; Consumers</option>
-                <option>10 Responsible &amp; Trustworthy AI</option>
-              </select>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Research paper sub-topic">
-              <label for="regA03Subtopic"><span>A03 – Research paper sub-topic</span></label>
-              <select id="regA03Subtopic" name="a03ResearchSubtopic">
-                <option value="">Select sub-topic</option>
-                <option>01 · AI-Augmented Clinical Decision Making</option>
-                <option>01 · AI-Powered Diagnostics &amp; Early Detection</option>
-                <option>01 · Precision Medicine &amp; Personalized Care</option>
-                <option>01 · Multimodal AI in Healthcare</option>
-                <option>01 · AI in Critical Care &amp; Emergency Medicine</option>
-                <option>01 · AI in Chronic Disease Management</option>
-                <option>02 · AI in Drug Discovery &amp; Development</option>
-                <option>02 · AI-Driven Clinical Trials</option>
-                <option>02 · AI for Pharmacovigilance &amp; Drug Safety</option>
-                <option>02 · AI in Medical Affairs &amp; Scientific Communications</option>
-                <option>02 · AI for Regulatory Intelligence &amp; Compliance</option>
-                <option>03 · AI for Disease Surveillance &amp; Outbreak Prediction</option>
-                <option>03 · AI for Public Health Decision-Making</option>
-                <option>03 · AI for Rural &amp; Underserved Communities</option>
-                <option>03 · Population Health Analytics &amp; Predictive Intelligence</option>
-                <option>03 · AI for Health Equity</option>
-                <option>04 · AI &amp; Digital Twins</option>
-                <option>04 · AI-Powered Robotics</option>
-                <option>04 · Agentic AI in Healthcare</option>
-                <option>04 · AI and Longevity Science</option>
-                <option>04 · Quantum Computing &amp; AI for Healthcare</option>
-                <option>04 · Future of Healthcare in the Age of Artificial General Intelligence (AGI)</option>
-                <option>05 · AI-Enabled Smart Hospitals</option>
-                <option>05 · AI for Hospital Operations &amp; Resource Optimization</option>
-                <option>05 · AI for Workforce Productivity &amp; Burnout Reduction</option>
-                <option>05 · AI in Quality Improvement &amp; Patient Safety</option>
-                <option>06 · AI-Augmented Nursing Practice</option>
-                <option>06 · AI for Allied Health Workforce Transformation</option>
-                <option>06 · AI-Powered Clinical Training &amp; Simulation</option>
-                <option>06 · Future Skills for Healthcare Professionals in the AI Era</option>
-                <option>07 · AI in Radiology</option>
-                <option>07 · AI in Pathology</option>
-                <option>07 · AI in Genomics &amp; Precision Diagnostics</option>
-                <option>07 · AI in Ophthalmology</option>
-                <option>07 · AI in Laboratory Medicine</option>
-                <option>08 · Large Language Models (LLMs) in Healthcare</option>
-                <option>08 · Generative AI for Clinicians</option>
-                <option>08 · Ambient AI &amp; Clinical Documentation</option>
-                <option>08 · AI Agents &amp; Autonomous Healthcare Workflows</option>
-                <option>08 · Generative AI for Medical Education &amp; Training</option>
-                <option>08 · AI-Powered Knowledge Management</option>
-                <option>09 · AI-Powered Patient Engagement</option>
-                <option>09 · Virtual Health Assistants &amp; Digital Humans</option>
-                <option>09 · AI in Mental Health &amp; Wellbeing</option>
-                <option>09 · AI for Behaviour Change &amp; Preventive Care</option>
-                <option>09 · AI for Remote Monitoring &amp; Home Healthcare</option>
-                <option>10 · AI Governance in Healthcare</option>
-                <option>10 · Ethical AI &amp; Responsible Innovation</option>
-                <option>10 · Explainable AI in Clinical Practice</option>
-                <option>10 · Bias, Fairness &amp; Transparency in Healthcare AI</option>
-                <option>10 · Cybersecurity for AI-Powered Health Systems</option>
-              </select>
-              <small class="field-help">Choose a sub-topic from the theme you selected above (numbered by theme).</small>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Submission type">
-              <label for="regA03Type"><span>A03 – Individual or team</span></label>
-              <select id="regA03Type" name="a03SubmissionType">
-                <option value="">Select individual or team</option>
-                <option value="Individual">Individual – ₹2000</option>
-                <option value="Team (3–4 members)">Team of 3–4 – ₹2500</option>
-              </select>
-              <small class="field-help">Pay this fee only once. If you also upload your paper with the Submit Research Paper form, enter the same UTR number there.</small>
-            </div>
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Title of your research paper">
-              <label for="regA03Title"><span>A03 – Title of your research paper</span></label>
-              <input id="regA03Title" name="a03PaperTitle" type="text" placeholder="Research paper title">
-            </div>
-            <div class="registration-field" data-section="5. Topic Selection" data-label="Ideathon / Hackathon / Innovation – brief idea description (A01, A02 Ideathon, A04, A05)">
-              <label for="regIdeaDescription"><span>Ideathon / Hackathon / Innovation – brief idea description (A01, A02 Ideathon, A04, A05)</span></label>
-              <textarea id="regIdeaDescription" name="ideaDescription" placeholder="Brief idea description"></textarea>
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary registration-next" type="button" data-next-step="5">Next: Logistics</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="5" hidden>
-            <legend><span class="registration-step-number">6</span> Logistics</legend>
-
-            <div class="registration-field" data-section="6. Logistics" data-label="Food preference" data-choice-group="foodPreference">
-              <span class="choice-title">Food preference</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="foodPreference" value="Vegetarian"><span>Vegetarian</span></label>
-                <label class="checkbox-line"><input type="radio" name="foodPreference" value="Non-vegetarian"><span>Non-vegetarian</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="6. Logistics" data-label="Do you need accommodation?" data-choice-group="accommodationNeeded">
-              <span class="choice-title">Do you need accommodation?</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="accommodationNeeded" value="Yes"><span>Yes</span></label>
-                <label class="checkbox-line"><input type="radio" name="accommodationNeeded" value="No"><span>No</span></label>
-              </div>
-            </div>
-
-            <div class="registration-field" data-section="6. Logistics" data-label="How did you hear about the conference?" data-choice-group="referralSource">
-              <span class="choice-title">How did you hear about the conference?</span>
-              <div class="checkbox-grid two">
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="College / Institution"><span>College / Institution</span></label>
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="WhatsApp"><span>WhatsApp</span></label>
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="Email"><span>Email</span></label>
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="Social media"><span>Social media</span></label>
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="Friend / Colleague"><span>Friend / Colleague</span></label>
-                <label class="checkbox-line"><input type="radio" name="referralSource" value="Other"><span>Other</span></label>
-              </div>
-            </div>
-            <div class="registration-field registration-other-field" data-other-for="referralSource" data-section="6. Logistics" data-label="How did you hear about the conference? – Other" hidden>
-              <label for="regReferralOther"><span>How did you hear about the conference? – Other</span></label>
-              <input id="regReferralOther" name="referralSource_other" type="text" placeholder="Specify source">
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary registration-next" type="button" data-next-step="6">Next: Declaration</button>
-            </div>
-          </fieldset>
-
-          <fieldset class="registration-step" data-registration-step="6" hidden>
-            <legend><span class="registration-step-number">7</span> Declaration &amp; Feedback</legend>
-
-            <div class="registration-field" data-section="7. Declaration &amp; Feedback" data-label="Declaration" data-choice-group="declaration" data-required="true">
-              <span class="choice-title">Declaration <b class="required-star">*</b></span>
-              <label class="checkbox-line declaration-line">
-                <input type="checkbox" name="declaration" value="I confirm that the details given above are true, and I agree to follow the rules of the conference and competitions.">
-                <span>I confirm that the details given above are true, and I agree to follow the rules of the conference and competitions.</span>
-              </label>
-            </div>
-
-            <div class="registration-field" data-section="7. Declaration &amp; Feedback" data-label="Comments / Suggestions / Queries">
-              <label for="regComments"><span>Comments / Suggestions / Queries</span></label>
-              <textarea id="regComments" name="comments" placeholder="Any comments, suggestions or queries"></textarea>
-            </div>
-
-            <div class="registration-fee-summary" id="registrationFeeSummaryDeclaration" data-section="7. Declaration &amp; Feedback">
-              <h4>Fee Summary</h4>
-              <div class="fee-row">
-                <span id="registrationFeeLabelDeclaration">Registration fee:</span>
-                <span id="registrationFeeDeclaration">₹0</span>
-              </div>
-              <div class="fee-row">
-                <span>Workshops (<span id="workshopCountDeclaration">0</span> × ₹750):</span>
-                <span id="workshopFeeDeclaration">₹0</span>
-              </div>
-              <div class="fee-row fee-total">
-                <span>Total payable:</span>
-                <span id="totalFeeDeclaration">₹0</span>
-              </div>
-            </div>
-
-            <div class="registration-step-nav">
-              <button class="btn secondary registration-prev" type="button">Previous</button>
-              <button class="btn primary" id="registrationSubmitBtn" type="button">Submit Registration</button>
-            </div>
-          </fieldset>
-
-          <input type="hidden" name="feeAmount" id="feeAmount" value="0">
-          <input type="hidden" name="discountPercent" id="discountPercent" value="0">
-          <input type="hidden" name="paymentStatus" id="paymentStatus" value="pending">
-          <input type="hidden" name="utrNumber" id="utrNumber" value="">
-          <p class="form-message" id="registrationMessage"></p>
-        </form>
-      </div>
-    </section>
-
     <section class="section" id="contact">
       <div class="container">
         <div class="content-block contact-block reveal">
@@ -1682,14 +1126,14 @@
           <a href="#sponsors"><span>04</span> Sponsorship</a>
           <button class="footer-link-button" id="openCompetitionModalFooter" type="button"><span>05</span> Competition</button>
           <a href="#guidelines"><span>06</span> Guidelines</a>
-          <a href="#register"><span>07</span> Registration Form</a>
+          <a href="/registration"><span>07</span> Registration Form</a>
           <a href="#contact"><span>08</span> Contact</a>
         </nav>
       </div>
 
       <div class="footer-panel footer-involved">
         <h4>Get Involved</h4>
-        <a href="#register">Register as Attendee</a>
+        <a href="/registration">Register as Attendee</a>
         <a href="#sponsors">View Sponsorship</a>
         <button class="footer-sponsor-open footer-inline-button" type="button">Become a Sponsor</button>
         <button class="footer-exhibitor-open footer-inline-button" type="button">Become an Exhibitor</button>
@@ -2358,7 +1802,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261226-fees3"></script>
+  <script src="js/main.js?v=20261226-regpage"></script>
 </body>
 
 </html>

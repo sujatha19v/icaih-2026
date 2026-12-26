@@ -2238,7 +2238,7 @@ function closePaymentPopup() {
 
   // Untick declaration checkbox (registration flow only)
   if (paymentContext === 'registration') {
-    const declarationCheckbox = registrationForm.querySelector('input[name="declaration"]');
+    const declarationCheckbox = registrationForm?.querySelector('input[name="declaration"]');
     if (declarationCheckbox) {
       declarationCheckbox.checked = false;
     }
@@ -2444,11 +2444,11 @@ function initRegistrationWizard() {
     });
   });
 
-  // Initialize payment popup
-  initPaymentPopup();
 }
 
 initRegistrationWizard();
+// The payment popup is also used by the research paper form on the home page.
+initPaymentPopup();
 
 /* ── Sponsor form submit ── */
 document.getElementById('sponsorForm')?.addEventListener('submit', async e => {
@@ -3729,9 +3729,8 @@ document.addEventListener('change', function(e) {
 });
 
 
-/* One Register button per competition, topic list and research theme.
-   It ticks the competition in the registration form and shows its topics in a
-   dropdown at the top of the form (kept in step with section 5). */
+/* Registration page: competition dropdown, topic dropdowns and the choice made
+   on the home page (/registration?group=icaih or ?entry=a03&theme=01). */
 (function initTopicRegistration() {
   const form = document.getElementById('registrationForm');
   const summary = document.getElementById('registrationSelection');
@@ -3740,7 +3739,9 @@ document.addEventListener('change', function(e) {
   const posterSelect = document.getElementById('regM05Topic');
   const essaySelect = document.getElementById('regA02Topic');
   const typeSelect = document.getElementById('regA03Type');
-  if (!form || !summary || !themeSelect || !subtopicSelect || !posterSelect || !essaySelect || !typeSelect) return;
+  const picker = document.getElementById('competitionPicker');
+  const pickerLabel = document.getElementById('competitionPickerLabel');
+  if (!form || !summary || !picker || !themeSelect || !subtopicSelect || !posterSelect || !essaySelect || !typeSelect) return;
 
   /* Sub-topic dropdown lists only the sub-topics of the chosen theme. */
   const allSubtopics = Array.from(subtopicSelect.options).slice(1).map(option => option.value);
@@ -3765,10 +3766,29 @@ document.addEventListener('change', function(e) {
     form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked')
   );
 
+  /* Dropdown of the competitions that are not chosen yet. When a main title's
+     Register button was used, only that title's competitions are listed. */
+  const titles = [
+    { key: 'medusynapse', name: 'medusynapseCompetitions', label: 'MEDUSYNAPSE 2027 · Mother Tongue' },
+    { key: 'icaih', name: 'icaihCompetitions', label: 'ICAIH 2027 · AI in Healthcare' }
+  ];
+  let activeTitle = null;
+  const fillPicker = checked => {
+    const shown = activeTitle ? [activeTitle] : titles;
+    if (checked.length) pickerLabel.textContent = 'Add another competition (optional)';
+    else pickerLabel.textContent = activeTitle ? `Choose your competition – ${activeTitle.label}` : 'Choose a competition';
+    picker.replaceChildren(new Option('Select competition', ''), ...shown.map(title => {
+      const group = document.createElement('optgroup');
+      group.label = title.label;
+      form.querySelectorAll(`input[name="${title.name}"]:not(:checked)`).forEach(input => group.append(new Option(input.value, input.value)));
+      return group;
+    }).filter(group => group.children.length));
+  };
+
   let shownKey = '';
   const updateSummary = () => {
     const checked = checkedCompetitions();
-    summary.hidden = !checked.length;
+    fillPicker(checked);
     updateFeeSummary();
     updateFeeSummary('Declaration');
 
@@ -3791,7 +3811,19 @@ document.addEventListener('change', function(e) {
         const item = document.createElement('li');
         const name = document.createElement('b');
         name.textContent = input.value;
-        item.appendChild(name);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'registration-remove';
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', `Remove ${input.value}`);
+        remove.addEventListener('click', () => {
+          input.checked = false;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        const header = document.createElement('div');
+        header.className = 'registration-choice';
+        header.append(name, remove);
+        item.appendChild(header);
         const group = groups.find(entry => input.value.startsWith(entry.match));
         group?.selects.forEach(([select, title]) => {
           const label = document.createElement('label');
@@ -3812,7 +3844,7 @@ document.addEventListener('change', function(e) {
       }));
       if (focusedId) summary.querySelector(`[data-mirror-of="${focusedId}"]`)?.focus();
     }
-    summary.querySelectorAll('select').forEach(mirror => {
+    summary.querySelectorAll('select[data-mirror-of]').forEach(mirror => {
       mirror.value = document.getElementById(mirror.dataset.mirrorOf).value;
     });
   };
@@ -3835,39 +3867,27 @@ document.addEventListener('change', function(e) {
       themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
     }
     updateSummary();
-    summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-
-  const addButton = (parent, label, competition, theme) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'topic-register';
-    button.textContent = 'Register';
-    button.setAttribute('aria-label', `Register for ${label}`);
-    button.addEventListener('click', () => register(competition, theme));
-    parent.appendChild(button);
-  };
-
-  document.querySelectorAll('.pc-list li').forEach(item => {
-    const label = `${item.querySelector('b').textContent} – ${item.querySelector('span').textContent}`;
-    addButton(item, label, label);
-  });
-
-  document.querySelectorAll('[data-register-competition]').forEach(holder => {
-    addButton(holder, holder.dataset.registerLabel || holder.dataset.registerCompetition, holder.dataset.registerCompetition);
-  });
-
-  document.querySelectorAll('.rp-theme-card').forEach((card, index) => {
-    const theme = `${String(index + 1).padStart(2, '0')} ${card.querySelector('h3').textContent.trim()}`;
-    addButton(card, theme, 'A03', theme);
-  });
 
   // Runs before the summary refresh, so its dropdown shows the new sub-topics.
   themeSelect.addEventListener('change', fillSubtopics);
   form.addEventListener('change', updateSummary);
   form.addEventListener('reset', () => setTimeout(() => { fillSubtopics(); updateSummary(); }));
+  picker.addEventListener('change', event => {
+    event.stopPropagation();
+    if (picker.value) register(picker.value);
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  activeTitle = titles.find(title => title.key === params.get('group')) || null;
   fillSubtopics();
   updateSummary();
+  const entry = { m01: 'M01', m05: 'M05', a02: 'A02 – AI', a03: 'A03' }[params.get('entry')];
+  if (entry) {
+    const theme = Array.from(themeSelect.options).find(option => option.value && option.value.slice(0, 2) === params.get('theme'));
+    register(entry, theme?.value);
+  }
+  if (window.location.search) history.replaceState(null, '', window.location.pathname);
 })();
 
 /* Scroll to page sections without adding #section names to the web address. */
@@ -3882,7 +3902,7 @@ document.addEventListener('change', function(e) {
     if (!link || link.target === '_blank') return;
     const href = link.getAttribute('href');
 
-    if (href === '/') {
+    if (href === '/' && ['/', '/index.html'].includes(window.location.pathname)) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       clearHash();
@@ -3896,7 +3916,7 @@ document.addEventListener('change', function(e) {
     clearHash();
   });
 
-  // Links from other pages (such as /#register) still open at the right section.
+  // Links from other pages (such as /#sponsors) still open at the right section.
   window.addEventListener('load', () => setTimeout(clearHash, 600));
   window.addEventListener('hashchange', () => setTimeout(clearHash, 600));
 })();
