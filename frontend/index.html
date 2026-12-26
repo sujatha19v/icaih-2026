@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261226-dropdown" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-fees3" />
 </head>
 
 <body>
@@ -338,7 +338,7 @@
           <p class="section-kicker">Pre-Conference Competitions</p>
           <h2>ICAIH 2027 &amp; MEDUSYNAPSE 2027</h2>
           <p>International Conference on Artificial Intelligence in Healthcare<br>Conference on Medical Education in Mother Tongue</p>
-          <p class="pc-date"><strong>29–30 January 2027 · VIT Campus, Chennai</strong><br>Free entry · Registration closes 2 January 2027</p>
+          <p class="pc-date"><strong>29–30 January 2027 · VIT Campus, Chennai</strong><br>All competitions are free except A03 research paper (Individual ₹2000 · Team ₹2500)<br>Registration closes 2 January 2027</p>
         </div>
 
         <div class="pc-grid">
@@ -907,7 +907,7 @@
       <div class="container">
         <div class="content-block reveal stall-intro-panel">
           <p class="section-kicker">Exhibitor Stall Opportunities</p>
-          <h2>Showcase Your Brand at ICAIH 2027</h2>
+          <h2>Showcase Your Brand at ICAIH 2027 &amp; MEDUSYNAPSE 2027</h2>
           <p>Present your products, services, healthcare technologies, AI solutions, and startup innovations directly to healthcare professionals, researchers, institutions, investors, and industry leaders. Stall and exhibitor fees are listed with each package below.</p>
           <button class="btn primary" id="openStallModal" type="button">Book Stall Space</button>
         </div>
@@ -1093,7 +1093,7 @@
         <div class="content-block reveal">
           <p class="section-kicker">Registration</p>
           <h2>Register for ICAIH 2027 &amp; MEDUSYNAPSE 2027</h2>
-          <p>Complete the 7-section registration form to participate in ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare and MEDUSYNAPSE 2027 – Medical Education in Mother Tongue. Pre-conference competitions are free to enter; registration closes on 2 January 2027.</p>
+          <p>Complete the 7-section registration form to participate in ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare and MEDUSYNAPSE 2027 – Medical Education in Mother Tongue. Only the research paper (A03) and workshops have a fee; all other competitions are free. Registration closes on 2 January 2027.</p>
         </div>
         <form class="form-card reveal registration-wizard" id="registrationForm" novalidate>
           <input type="hidden" name="registrationVersion" value="icaih-medusynapse-2027">
@@ -1302,7 +1302,7 @@
                 <label class="checkbox-line"><input type="checkbox" name="workshops" value="Robotic Surgery Simulation Workshop"><span>Robotic Surgery Simulation Workshop</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="workshops" value="Healthcare Data Science Workshop"><span>Healthcare Data Science Workshop</span></label>
               </div>
-              <small class="field-help">Registration is mandatory for workshops. Workshop fee is added on top of conference registration fee.</small>
+              <small class="field-help">Registration is mandatory for workshops. Each workshop you choose adds ₹750.</small>
             </div>
 
             <div class="registration-fee-summary" id="registrationFeeSummary" data-section="3. Conference Registration">
@@ -1319,7 +1319,7 @@
                 <span>Total payable:</span>
                 <span id="totalFee">₹0</span>
               </div>
-              <small class="field-help">UG students (any stream): ₹1000 | PG students (any stream): ₹1500 | Nursing &amp; Paramedical: ₹500 | Faculty &amp; Research Scholars: ₹2000 | Each workshop: ₹750</small>
+              <small class="field-help">Research paper (A03): Individual ₹2000, Team ₹2500 | Each workshop: ₹750 | All other competitions: free<br>Attending the conference without entering a competition: UG students (any stream): ₹1000 | PG students (any stream): ₹1500 | Nursing &amp; Paramedical: ₹500 | Faculty &amp; Research Scholars: ₹2000</small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -1338,8 +1338,8 @@
           </fieldset>
 
           <fieldset class="registration-step" data-registration-step="3" hidden>
-            <legend><span class="registration-step-number">4</span> Pre-Conference Competitions (Free)</legend>
-            <p class="registration-step-desc">Select every competition you would like to take part in.</p>
+            <legend><span class="registration-step-number">4</span> Pre-Conference Competitions</legend>
+            <p class="registration-step-desc">Select every competition you would like to take part in. All are free except A03 research paper (Individual ₹2000, Team ₹2500).</p>
 
             <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="MEDUSYNAPSE 2027 – Mother Tongue Competitions" data-choice-group="medusynapseCompetitions">
               <span class="choice-title">MEDUSYNAPSE 2027 – Mother Tongue Competitions</span>
@@ -1519,6 +1519,15 @@
               <small class="field-help">Choose a sub-topic from the theme you selected above (numbered by theme).</small>
             </div>
 
+            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Submission type">
+              <label for="regA03Type"><span>A03 – Individual or team</span></label>
+              <select id="regA03Type" name="a03SubmissionType">
+                <option value="">Select individual or team</option>
+                <option value="Individual">Individual – ₹2000</option>
+                <option value="Team (3–4 members)">Team of 3–4 – ₹2500</option>
+              </select>
+              <small class="field-help">Pay this fee only once. If you also upload your paper with the Submit Research Paper form, enter the same UTR number there.</small>
+            </div>
             <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Title of your research paper">
               <label for="regA03Title"><span>A03 – Title of your research paper</span></label>
               <input id="regA03Title" name="a03PaperTitle" type="text" placeholder="Research paper title">
@@ -2349,7 +2358,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261226-dropdown"></script>
+  <script src="js/main.js?v=20261226-fees3"></script>
 </body>
 
 </html>

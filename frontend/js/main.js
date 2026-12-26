@@ -1711,7 +1711,9 @@ const FEES = {
   pg: 1500,
   nursing: 500,
   faculty: 2000,
-  workshop: 750
+  workshop: 750,
+  paperIndividual: 2000,
+  paperTeam: 2500
 };
 
 // Participant category → fee group mapping
@@ -1900,9 +1902,22 @@ function calculateRegistrationFee() {
   const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
   const category = getRegistrationFieldValue(categoryField);
   
-  // Determine base fee from participant category fee group
-  const categoryFeeInfo = getCategoryFeeInfo(category);
-  const registrationFee = categoryFeeInfo.fee;
+  // Research paper (A03) has its own fee, every other competition is free, and
+  // delegates who enter no competition pay the participant category fee.
+  const entries = Array.from(registrationForm.querySelectorAll(
+    'input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked'
+  )).map(input => input.value);
+  let registrationFee = 0;
+  let feeLabel = 'Competition entry (free)';
+  if (entries.some(value => value.startsWith('A03'))) {
+    const isTeam = (document.getElementById('regA03Type')?.value || '').startsWith('Team');
+    registrationFee = isTeam ? FEES.paperTeam : FEES.paperIndividual;
+    feeLabel = `Research paper fee (${isTeam ? 'Team' : 'Individual'})`;
+  } else if (!entries.length) {
+    const categoryFeeInfo = getCategoryFeeInfo(category);
+    registrationFee = categoryFeeInfo.fee;
+    feeLabel = `Registration fee (${categoryFeeInfo.label})`;
+  }
   
   // Get workshop count
   const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
@@ -1913,7 +1928,7 @@ function calculateRegistrationFee() {
   
   const totalFee = registrationFee + workshopFee;
 
-  return { registrationFee, workshopFee, totalFee, workshopCount, categoryLabel: categoryFeeInfo.label };
+  return { registrationFee, workshopFee, totalFee, workshopCount, feeLabel };
 }
 
 function updateFeeSummary(suffix = '') {
@@ -1925,7 +1940,7 @@ function updateFeeSummary(suffix = '') {
   const totalFeeEl = document.getElementById(`totalFee${suffix}`);
   const feeAmountEl = document.getElementById('feeAmount');
   
-  if (regFeeLabelEl) regFeeLabelEl.textContent = `Registration fee (${fees.categoryLabel}):`;
+  if (regFeeLabelEl) regFeeLabelEl.textContent = `${fees.feeLabel}:`;
   if (regFeeEl) regFeeEl.textContent = `₹${fees.registrationFee}`;
   if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
   if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
@@ -2071,7 +2086,7 @@ async function submitRegistrationWizard(event) {
   openPaymentPopup({
     context: 'registration',
     lines: [
-      ['Registration fee:', `₹${fees.registrationFee}`],
+      [`${fees.feeLabel}:`, `₹${fees.registrationFee}`],
       [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`]
     ],
     total: fees.totalFee,
@@ -3724,7 +3739,8 @@ document.addEventListener('change', function(e) {
   const subtopicSelect = document.getElementById('regA03Subtopic');
   const posterSelect = document.getElementById('regM05Topic');
   const essaySelect = document.getElementById('regA02Topic');
-  if (!form || !summary || !themeSelect || !subtopicSelect || !posterSelect || !essaySelect) return;
+  const typeSelect = document.getElementById('regA03Type');
+  if (!form || !summary || !themeSelect || !subtopicSelect || !posterSelect || !essaySelect || !typeSelect) return;
 
   /* Sub-topic dropdown lists only the sub-topics of the chosen theme. */
   const allSubtopics = Array.from(subtopicSelect.options).slice(1).map(option => option.value);
@@ -3742,7 +3758,7 @@ document.addEventListener('change', function(e) {
   const groups = [
     { match: 'M05', selects: [[posterSelect, 'Choose your poster topic']] },
     { match: 'A02 – AI', selects: [[essaySelect, 'Choose your essay topic']] },
-    { match: 'A03', selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic']] }
+    { match: 'A03', selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic'], [typeSelect, 'Individual or team']] }
   ];
 
   const checkedCompetitions = () => Array.from(
@@ -3753,6 +3769,8 @@ document.addEventListener('change', function(e) {
   const updateSummary = () => {
     const checked = checkedCompetitions();
     summary.hidden = !checked.length;
+    updateFeeSummary();
+    updateFeeSummary('Declaration');
 
     // A topic must be chosen for each selected competition that has a topic list.
     groups.forEach(group => {

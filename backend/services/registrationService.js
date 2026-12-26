@@ -10,6 +10,10 @@ function sanitize(val) {
   return String(val || '').trim();
 }
 
+function formatINR(amount) {
+  return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+}
+
 
 // New fee configuration for ICAIH 2027
 const FEES = {
@@ -43,8 +47,28 @@ function getCategoryRegistrationFee(participantCategory) {
   return FEES.faculty;
 }
 
-function calculateNewRegistrationFee({ participantCategory, workshopCount = 0 }) {
-  const registrationFee = getCategoryRegistrationFee(participantCategory);
+// Research paper (A03) fees. All other competitions are free to enter.
+const PAPER_FEES = { individual: 2000, team: 2500 };
+
+function getFormAnswer(formData, label) {
+  if (!Array.isArray(formData)) return '';
+  const value = sanitize(formData.find(item => item && item.label === label)?.value);
+  return value === '-' ? '' : value;
+}
+
+function getEntryFee({ participantCategory, formData }) {
+  const icaihEntries = getFormAnswer(formData, 'ICAIH 2027 – AI in Healthcare Competitions');
+  const motherTongueEntries = getFormAnswer(formData, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions');
+
+  if (/(^|\| )A03 /.test(icaihEntries)) {
+    return getFormAnswer(formData, 'A03 – Submission type').startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
+  }
+  if (icaihEntries || motherTongueEntries) return 0;
+  return getCategoryRegistrationFee(participantCategory);
+}
+
+function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, formData = null }) {
+  const registrationFee = getEntryFee({ participantCategory, formData });
   const workshopFee = Number(workshopCount || 0) * FEES.workshop;
   const totalFee = registrationFee + workshopFee;
   
@@ -208,7 +232,8 @@ const RegistrationService = {
 
       // Calculate fee using new rules
       const participantCategory = body.participantCategory || 'General Public';
-      payment = calculateNewRegistrationFee({ participantCategory, workshopCount });
+      payment = calculateNewRegistrationFee({ participantCategory, workshopCount, formData: body.formData });
+      payment.feeAmount = payment.totalFee;
       requiresPayment = Number(payment.totalFee || 0) > 0;
     } else {
       if (role === 'TSI Member') {
