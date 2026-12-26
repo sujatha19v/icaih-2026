@@ -9317,3 +9317,59 @@ nav.navbar {
   #register .content-block h2 { font-size: 2.1rem; }
   #register .registration-progress { flex-wrap: nowrap; justify-content: space-between; gap: 6px; }
 }
+
+/* Register buttons for competitions, topics and themes */
+.topic-register {
+  flex: 0 0 auto;
+  padding: 5px 13px;
+  border: 1px solid #2f6fed;
+  border-radius: 999px;
+  background: #fff;
+  color: #1d56c9;
+  font: 700 .76rem/1.3 var(--font-body, inherit);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.topic-register:hover,
+.topic-register:focus-visible { background: #2f6fed; color: #fff; }
+
+.pc-list li { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; column-gap: 0; }
+.pc-topics li { grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; }
+.pc-list .topic-register, .pc-topics .topic-register { margin-left: 12px; }
+
+.pc-single { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pc-single p { margin: 0; color: #33415c; line-height: 1.6; }
+
+.rp-theme-card li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.registration-selection {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border: 1px solid #9fd8d1;
+  border-radius: 14px;
+  background: #eefaf8;
+  color: #132a57;
+  scroll-margin-top: 110px;
+}
+
+.registration-selection[hidden] { display: none; }
+.registration-selection ul { margin: 8px 0; padding-left: 20px; }
+.registration-selection li { margin: 4px 0; line-height: 1.5; }
+.registration-selection small { color: #4a5a78; }
+
+@media (max-width: 768px) {
+  .topic-register { padding: 8px 13px; }
+}
+
+.rp-theme-card li::before { top: 50%; transform: translateY(-50%); }
+
+.sponsor-package-card .btn.sponsor-card-action {
+  background: var(--sponsor-accent, #17306f) !important;
+  border: 1px solid var(--sponsor-accent, #17306f) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sponsor-package-card .btn.sponsor-card-action:hover { filter: brightness(.9); }

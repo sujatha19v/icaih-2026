@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   ICAIH 2026 – Main JS
+   ICAIH 2027 – Main JS
    Crowdshaki / Razorpay Dynamic UPI Payment Flow
    ═══════════════════════════════════════════════════════════════ */
 
@@ -171,7 +171,7 @@ const MYTH_UPI_PAYMENT = {
   mode: '00',
   purposeCode: '00',
   version: '01',
-  transactionNote: 'ICAIH 2026 Registration',
+  transactionNote: 'ICAIH 2027 Registration',
   fallbackQrImage: 'assets/qr/myth-reality-payment-qr.png'
 };
 
@@ -348,19 +348,19 @@ const SPONSOR_ICONS = {
 };
 
 const ALL_SPONSOR_PACKAGES = [
-  { category: 'Premium Sponsorship Benefits', title: 'Title Sponsor', amount: 0, accent: '#0b8f8c', icon: SPONSOR_ICONS.title, benefits: ['Exclusive Title Branding Rights','Premium Brand Visibility Across All Platforms','High-Impact Speaking Opportunity','Premium Exhibition & Showcase Space','VIP Access & Strategic Networking','Strong Media, PR & Recognition Value'] },
-  { category: 'Premium Sponsorship Benefits', title: 'Co-Title Sponsor', amount: 0, accent: '#b88700', icon: SPONSOR_ICONS.partnership, benefits: ['Prominent Co-Branding with ICAIH 2026','Speaking Opportunity in a Key Session','Premium Exhibition Stall','High-Visibility Logo Placement','Delegate Passes and VIP Networking Access'] },
-  { category: 'Premium Sponsorship Benefits', title: 'Healthcare Innovation Sponsor', amount: 0, accent: '#0b8f8c', icon: SPONSOR_ICONS.innovation, benefits: ['Official Healthcare Innovation Sponsor Recognition','Dedicated Innovation Showcase Opportunity','Product, Service, or Clinical Solution Demonstration','Panel Participation with Industry Leaders','Premium Branding Across Conference Platforms','Strategic B2B Networking Access'] },
-  { category: 'Strategic Sponsorship Benefits', title: 'Platinum Sponsor', amount: 0, accent: '#6b7280', icon: SPONSOR_ICONS.premium, benefits: ['Prominent Brand Visibility','Dedicated Exhibition Booth','Stage Recognition During the Event','Strategic Networking Access','Session-Level Visibility','Product Demonstration Opportunity'] },
-  { category: 'Strategic Sponsorship Benefits', title: 'AI Transformation Sponsor', amount: 0, accent: '#b88700', icon: SPONSOR_ICONS.ai, benefits: ['Official AI Transformation Sponsor Recognition','AI-Focused Brand Visibility','AI Healthcare Session Visibility','AI Solution Demonstration Opportunity','Strategic Access to Healthcare Decision Makers'] },
-  { category: 'Strategic Sponsorship Benefits', title: 'Gold Sponsor', amount: 0, accent: '#234b9b', icon: SPONSOR_ICONS.award, benefits: ['Official Gold Sponsor Recognition','Logo Placement on Selected Conference Materials','Exhibition Stall for Brand Promotion','Website and Digital Visibility','Delegate Participation and Networking','Promotional Material Distribution Opportunity'] },
-  { category: 'Partner Benefits', title: 'Delegate Kit Sponsor', amount: 0, accent: '#0b8f8c', icon: SPONSOR_ICONS.kit, benefits: ['Exclusive Delegate Kit Branding','Direct Brand Reach to Every Delegate','Promotional Inserts Inside Kits','High Visibility at Registration Area','Website and Brochure Recognition','Long-Lasting Brand Recall'] },
-  { category: 'Partner Benefits', title: 'Knowledge Partner', amount: 0, accent: '#b88700', icon: SPONSOR_ICONS.knowledge, benefits: ['Official Knowledge Partner Recognition','Academic Branding Across Conference Platforms','Research Visibility Among Academic Audiences','Association with Knowledge Sessions','Expert Contribution or Session Moderation Opportunity','Website and Brochure Logo Visibility'] },
-  { category: 'Partner Benefits', title: 'Technology Partner', amount: 0, accent: '#6b7280', icon: SPONSOR_ICONS.technology, benefits: ['Official Technology Partner Recognition','Technology Showcase Opportunity','Product Demo and Solution Presentation','Brand Visibility Across Conference Platforms','Networking with Healthcare and Innovation Leaders','B2B Partnership and Collaboration Access'] },
-  { category: 'Associate & Brand Visibility Benefits', title: 'Healthcare Partner', amount: 0, accent: '#0b8f8c', icon: SPONSOR_ICONS.healthcare, benefits: ['Official Healthcare Partner Recognition','Healthcare Sector Brand Visibility','Clinical Innovation Showcase Opportunity','Exhibition Visibility for Healthcare Services','Networking with Healthcare Leaders','Website and Brochure Branding'] },
-  { category: 'Associate & Brand Visibility Benefits', title: 'Silver Sponsor', amount: 0, accent: '#b88700', icon: SPONSOR_ICONS.silver, benefits: ['Official Silver Sponsor Recognition','Logo Visibility in Selected Materials','Website and Brochure Branding','Event Recognition During the Conference','Delegate Entry for Sponsor Representatives'] },
-  { category: 'Associate & Brand Visibility Benefits', title: 'Associate Sponsor', amount: 0, accent: '#234b9b', icon: SPONSOR_ICONS.associate, benefits: ['Official Associate Sponsor Recognition','Website Visibility in Sponsor Section','Branding in Selected Event Materials','Promotional Mention During Conference Communication','Affordable Brand Exposure to Healthcare and AI Audience'] },
-  { title: 'Premium Exhibitor', amount: 39999, accent: '#8a6a00', icon: SPONSOR_ICONS.premium, benefits: ['Exhibition Booth (3m × 3m)','Spacious stall for product and service showcase','Display banners, brochures, standees, and live demos','Direct interaction with healthcare professionals and delegates','Brand visibility on ICAIH 2026 website','Company profile included in the official exhibitor directory','Two complimentary delegate passes'] },
+  { category: 'Premium Sponsorship Benefits', title: 'Title Sponsor', amount: 2999999, accent: '#0b8f8c', icon: SPONSOR_ICONS.title, benefits: ['Exclusive Title Branding Rights','Premium Brand Visibility Across All Platforms','High-Impact Speaking Opportunity','Premium Exhibition & Showcase Space','VIP Access & Strategic Networking','Strong Media, PR & Recognition Value'] },
+  { category: 'Premium Sponsorship Benefits', title: 'Co-Title Sponsor', amount: 1999999, accent: '#9a6b00', icon: SPONSOR_ICONS.partnership, benefits: ['Prominent Co-Branding with ICAIH 2027','Speaking Opportunity in a Key Session','Premium Exhibition Stall','High-Visibility Logo Placement','Delegate Passes and VIP Networking Access'] },
+  { category: 'Premium Sponsorship Benefits', title: 'Platinum Sponsor', amount: 499999, accent: '#17306f', icon: SPONSOR_ICONS.premium, benefits: ['Prominent Brand Visibility','Dedicated Exhibition Booth','Stage Recognition During the Event','Strategic Networking Access','Session-Level Visibility','Product Demonstration Opportunity'] },
+  { category: 'Strategic Sponsorship Benefits', title: 'Healthcare Innovation Sponsor', amount: 999999, accent: '#0b8f8c', icon: SPONSOR_ICONS.innovation, benefits: ['Official Healthcare Innovation Sponsor Recognition','Dedicated Innovation Showcase Opportunity','Product, Service, or Clinical Solution Demonstration','Panel Participation with Industry Leaders','Premium Branding Across Conference Platforms','Strategic B2B Networking Access'] },
+  { category: 'Strategic Sponsorship Benefits', title: 'AI Transformation Sponsor', amount: 499999, accent: '#9a6b00', icon: SPONSOR_ICONS.ai, benefits: ['Official AI Transformation Sponsor Recognition','AI-Focused Brand Visibility','AI Healthcare Session Visibility','AI Solution Demonstration Opportunity','Strategic Access to Healthcare Decision Makers'] },
+  { category: 'Strategic Sponsorship Benefits', title: 'Gold Sponsor', amount: 299999, accent: '#17306f', icon: SPONSOR_ICONS.award, benefits: ['Official Gold Sponsor Recognition','Logo Placement on Selected Conference Materials','Exhibition Stall for Brand Promotion','Website and Digital Visibility','Delegate Participation and Networking','Promotional Material Distribution Opportunity'] },
+  { category: 'Partner Benefits', title: 'Delegate Kit Sponsor', amount: 299999, accent: '#0b8f8c', icon: SPONSOR_ICONS.kit, benefits: ['Exclusive Delegate Kit Branding','Direct Brand Reach to Every Delegate','Promotional Inserts Inside Kits','High Visibility at Registration Area','Website and Brochure Recognition','Long-Lasting Brand Recall'] },
+  { category: 'Partner Benefits', title: 'Knowledge Partner', amount: 199999, accent: '#9a6b00', icon: SPONSOR_ICONS.knowledge, benefits: ['Official Knowledge Partner Recognition','Academic Branding Across Conference Platforms','Research Visibility Among Academic Audiences','Association with Knowledge Sessions','Expert Contribution or Session Moderation Opportunity','Website and Brochure Logo Visibility'] },
+  { category: 'Partner Benefits', title: 'Technology Partner', amount: 199999, accent: '#17306f', icon: SPONSOR_ICONS.technology, benefits: ['Official Technology Partner Recognition','Technology Showcase Opportunity','Product Demo and Solution Presentation','Brand Visibility Across Conference Platforms','Networking with Healthcare and Innovation Leaders','B2B Partnership and Collaboration Access'] },
+  { category: 'Associate & Brand Visibility Benefits', title: 'Healthcare Partner', amount: 199999, accent: '#0b8f8c', icon: SPONSOR_ICONS.healthcare, benefits: ['Official Healthcare Partner Recognition','Healthcare Sector Brand Visibility','Clinical Innovation Showcase Opportunity','Exhibition Visibility for Healthcare Services','Networking with Healthcare Leaders','Website and Brochure Branding'] },
+  { category: 'Associate & Brand Visibility Benefits', title: 'Silver Sponsor', amount: 99999, accent: '#9a6b00', icon: SPONSOR_ICONS.silver, benefits: ['Official Silver Sponsor Recognition','Logo Visibility in Selected Materials','Website and Brochure Branding','Event Recognition During the Conference','Delegate Entry for Sponsor Representatives'] },
+  { category: 'Associate & Brand Visibility Benefits', title: 'Associate Sponsor', amount: 99999, accent: '#17306f', icon: SPONSOR_ICONS.associate, benefits: ['Official Associate Sponsor Recognition','Website Visibility in Sponsor Section','Branding in Selected Event Materials','Promotional Mention During Conference Communication','Affordable Brand Exposure to Healthcare and AI Audience'] },
+  { title: 'Premium Exhibitor', amount: 39999, accent: '#8a6a00', icon: SPONSOR_ICONS.premium, benefits: ['Exhibition Booth (3m × 3m)','Spacious stall for product and service showcase','Display banners, brochures, standees, and live demos','Direct interaction with healthcare professionals and delegates','Brand visibility on ICAIH 2027 website','Company profile included in the official exhibitor directory','Two complimentary delegate passes'] },
   { title: 'Standard Exhibitor', amount: 34999, accent: '#12315f', icon: SPONSOR_ICONS.associate, benefits: ['Exhibition Booth (2m × 2m)','Dedicated stall space for showcasing products and services','Opportunity to engage directly with participants','Company information included in the exhibitor booklet','One free delegate pass for company representative','Brand exposure among healthcare professionals, students, and researchers'] },
   { title: 'Standard Pavilion', amount: 29999, accent: '#087447', icon: SPONSOR_ICONS.innovation, benefits: ['Startup showcase space','Dedicated table space in the Startup Pavilion','Present innovative healthcare and AI solutions','Startup profile included in the official conference directory','Meet potential investors and funding partners','Interact with AI experts, researchers, and industry leaders','Opportunity to demonstrate ideas and gain valuable feedback','Build collaborations for future growth'] }
 ];
@@ -678,7 +678,7 @@ function openUpiAppChooser({ upiUrl, amount, purpose, messageId }) {
   }
 
   if (amountText) amountText.textContent = formatINR(amount);
-  if (purposeText) purposeText.textContent = purpose || 'ICAIH 2026 Payment';
+  if (purposeText) purposeText.textContent = purpose || 'ICAIH 2027 Payment';
 
   chooser.classList.add('open');
   chooser.setAttribute('aria-hidden', 'false');
@@ -830,7 +830,7 @@ function updateRegistrationPaymentUI({ keepPayment = false } = {}) {
 
   if (paymentQrImage && details.requiresPayment) {
     paymentQrImage.src = buildDynamicQrImageUrl(details);
-    paymentQrImage.alt = `ICAIH 2026 secure payment QR code for ${formatINR(details.feeAmount)}`;
+    paymentQrImage.alt = `ICAIH 2027 secure payment QR code for ${formatINR(details.feeAmount)}`;
     paymentQrImage.title = `Scan to open the secure payment flow for ${formatINR(details.feeAmount)}`;
   }
 }
@@ -1362,7 +1362,7 @@ function getSponsorPaymentDetails() {
     feeAmount,
     requiresPayment: feeAmount > 0,
     note: sponsorTier
-      ? `${sponsorTier} ${sponsorFormMode === 'stall' ? 'stall booking fee' : 'sponsorship fee'} — to be announced. Submit your inquiry and our team will confirm the amount and payment steps.`
+      ? `${sponsorTier} ${sponsorFormMode === 'stall' ? 'stall booking fee' : 'sponsorship fee'}: ${formatSponsorFee(feeAmount)}.${feeAmount > 100000 ? ' UPI apps usually limit a single payment to about ₹1,00,000. If your payment is declined, submit this form and our team will contact you to arrange payment.' : ''}`
       : sponsorFormMode === 'stall' ? 'Select a stall / exhibitor tier to view the fee.' : 'Select a sponsorship tier to view the fee.'
   };
 }
@@ -1458,7 +1458,7 @@ function updateSponsorPaymentUI({ keepPayment = false } = {}) {
 
   if (paymentQrImage && details.requiresPayment) {
     paymentQrImage.src = buildSponsorDynamicQrImageUrl(details);
-    paymentQrImage.alt = `ICAIH 2026 secure payment QR code for ${formatINR(details.feeAmount)}`;
+    paymentQrImage.alt = `ICAIH 2027 secure payment QR code for ${formatINR(details.feeAmount)}`;
     paymentQrImage.title = `Scan to open the secure payment flow for ${formatINR(details.feeAmount)}`;
   }
 
@@ -1622,7 +1622,7 @@ function openSubmissionSuccessModal(config = {}) {
   if (tag) tag.textContent = config.tag || 'Form Submitted';
   if (title) title.textContent = config.title || 'Submission Received Successfully!';
   if (body) body.innerHTML = config.body || 'Thank you. Your form has been received successfully.';
-  if (note) note.textContent = config.note || 'Your details have been saved. The ICAIH 2026 team will contact you if further information is required.';
+  if (note) note.textContent = config.note || 'Your details have been saved. The ICAIH 2027 team will contact you if further information is required.';
 
   const rows = Array.isArray(config.details) ? config.details : [];
   if (details) {
@@ -1969,17 +1969,12 @@ function collectRegistrationAnswers(form) {
       if (choiceName) {
         const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
         if (firstInput && firstInput.type === 'checkbox') {
-          // For checkbox groups, return the actual checkbox value if checked
-          const checked = field.querySelector(`input[name="${CSS.escape(choiceName)}"]:checked`);
-          // For workshop field, join all selected values
-          if (choiceName === 'workshops') {
-            const allChecked = Array.from(
-              field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
-            );
-            value = allChecked.map(input => input.value).join(' | ') || '-';
-          } else {
-            value = checked ? checked.value : '-';
-          }
+          // For checkbox groups, return the actual checkbox values
+          // Join every selected value so no competition, conference or workshop is lost
+          const allChecked = Array.from(
+            field.querySelectorAll(`input[name="${CSS.escape(choiceName)}"]:checked`)
+          );
+          value = allChecked.map(input => input.value).join(' | ') || '-';
         } else {
           // For radio groups, join multiple values
           const checked = Array.from(
@@ -2501,20 +2496,20 @@ document.getElementById('sponsorForm')?.addEventListener('submit', async e => {
       tag: submittedMode === 'stall' ? 'Stall Booking Submitted' : 'Sponsor Form Submitted',
       title: submittedMode === 'stall' ? 'Stall Space Request Received!' : 'Sponsorship Request Received!',
       body: submittedMode === 'stall'
-        ? 'Thank you for booking an exhibitor stall at <strong>ICAIH 2026</strong>. Your request has been received successfully.'
-        : 'Thank you for your interest in sponsoring <strong>ICAIH 2026</strong>. Your sponsorship request has been received successfully.',
+        ? 'Thank you for booking an exhibitor stall at <strong>ICAIH 2027</strong>. Your request has been received successfully.'
+        : 'Thank you for your interest in sponsoring <strong>ICAIH 2027</strong>. Your sponsorship request has been received successfully.',
       details: [
         { label: 'Company Name', value: submittedData.companyName },
         { label: 'Contact Person', value: submittedData.contactPerson },
         { label: 'Email', value: submittedData.email },
         { label: submittedMode === 'stall' ? 'Stall Package' : 'Sponsorship Tier', value: submittedTier },
-        { label: 'Paid Amount', value: formatINR(details.feeAmount) },
+        { label: 'Package Amount', value: formatINR(details.feeAmount) },
         { label: 'Registration ID', value: submittedRefId },
         { label: 'Payment Status', value: 'Pending Verification' }
       ],
       note: submittedMode === 'stall'
-        ? 'Your stall booking details have been saved. The ICAIH 2026 team will contact you regarding space allocation and setup instructions.'
-        : 'Your sponsorship details have been saved. The ICAIH 2026 team will contact you regarding confirmation and branding requirements.'
+        ? 'Your stall booking details have been saved. The ICAIH 2027 team will contact you regarding space allocation and setup instructions.'
+        : 'Your sponsorship details have been saved. The ICAIH 2027 team will contact you regarding confirmation and branding requirements.'
     });
   } catch (error) {
     showMessage(
@@ -3295,7 +3290,7 @@ function syncPreConferenceSubmissionTitle() {
 
   if (applicationType === 'award-nomination') {
     const awardCategory = document.querySelector('input[name="awardCategory"]:checked:not(:disabled)')?.value || '';
-    hiddenTitle.value = awardCategory || 'ICAIH 2026 International Awards Nomination';
+    hiddenTitle.value = awardCategory || 'ICAIH 2027 International Awards Nomination';
     return;
   }
 
@@ -3683,7 +3678,7 @@ document.addEventListener('keydown', e => {
 });
 
 
-/* ICAIH 2026 Guidelines navigation actions */
+/* ICAIH 2027 Guidelines navigation actions */
 function openApplicationTypeFromGuidelines(type) {
   openApplicationModal();
   setApplicationType(type);
@@ -3718,6 +3713,114 @@ document.addEventListener('change', function(e) {
   // No TSI membership number handling required
 });
 
+
+/* Register buttons beside every competition, topic and research theme.
+   Each one ticks the matching choices in the registration form and opens it. */
+(function initTopicRegistration() {
+  const form = document.getElementById('registrationForm');
+  const summary = document.getElementById('registrationSelection');
+  if (!form || !summary) return;
+
+  const setSelect = (id, text) => {
+    const select = document.getElementById(id);
+    const option = Array.from(select?.options || []).find(item => item.text.trim() === text);
+    if (!option) return false;
+    select.value = option.value;
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  };
+
+  const tick = (name, startsWith) => {
+    const input = Array.from(form.querySelectorAll(`input[name="${name}"]`)).find(item => item.value.startsWith(startsWith));
+    if (!input) return;
+    input.checked = true;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  const updateSummary = () => {
+    const items = Array.from(form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked'))
+      .map(input => {
+        const value = id => document.getElementById(id)?.value || '';
+        let topic = '';
+        if (input.value.startsWith('M05')) topic = value('regM05Topic');
+        if (input.value.startsWith('A02 – AI')) topic = value('regA02Topic');
+        if (input.value.startsWith('A03')) topic = [value('regA03Theme'), value('regA03Subtopic').replace(/^\d+ · /, '')].filter(Boolean).join(' – ');
+        return topic ? `${input.value}: ${topic}` : input.value;
+      });
+    const list = summary.querySelector('ul');
+    list.replaceChildren(...items.map(text => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      return item;
+    }));
+    summary.hidden = !items.length;
+  };
+
+  const register = ({ competition, topic, theme, subtopic }) => {
+    const isMother = competition.startsWith('M');
+    const both = form.querySelector('input[name="conferences"][value^="Both"]');
+    if (!both?.checked) tick('conferences', isMother ? 'MEDUSYNAPSE' : 'ICAIH');
+    tick(isMother ? 'medusynapseCompetitions' : 'icaihCompetitions', competition);
+    if (topic) setSelect(isMother ? 'regM05Topic' : 'regA02Topic', topic);
+    if (theme) {
+      const previous = document.getElementById('regA03Theme')?.value;
+      setSelect('regA03Theme', theme);
+      const subSelect = document.getElementById('regA03Subtopic');
+      if (subtopic) setSelect('regA03Subtopic', subtopic);
+      else if (subSelect && previous !== document.getElementById('regA03Theme')?.value) subSelect.value = '';
+    }
+    updateSummary();
+    showRegistrationStep(currentRegistrationStep, { scroll: false });
+    summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const addButton = (parent, label, choice, text = 'Register') => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'topic-register';
+    button.textContent = text;
+    button.setAttribute('aria-label', `Register for ${label}`);
+    button.addEventListener('click', () => register(choice));
+    parent.appendChild(button);
+  };
+
+  const wrapText = item => {
+    const span = document.createElement('span');
+    span.textContent = item.textContent.trim();
+    item.replaceChildren(span);
+    return span.textContent;
+  };
+
+  document.querySelectorAll('.pc-list li').forEach(item => {
+    const label = `${item.querySelector('b').textContent} – ${item.querySelector('span').textContent}`;
+    addButton(item, label, { competition: label });
+  });
+
+  document.querySelectorAll('[data-topic-list]').forEach(list => {
+    const competition = list.dataset.topicList;
+    list.querySelectorAll('li').forEach(item => {
+      const topic = wrapText(item);
+      addButton(item, `${competition}: ${topic}`, { competition, topic });
+    });
+  });
+
+  document.querySelectorAll('[data-register-competition]').forEach(holder => {
+    addButton(holder, holder.dataset.registerCompetition, { competition: holder.dataset.registerCompetition });
+  });
+
+  document.querySelectorAll('.rp-theme-card').forEach((card, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const theme = `${number} ${card.querySelector('h3').textContent.trim()}`;
+    card.querySelectorAll('li').forEach(item => {
+      const subtopic = wrapText(item);
+      addButton(item, `A03: ${subtopic}`, { competition: 'A03', theme, subtopic: `${number} · ${subtopic}` });
+    });
+  });
+
+  form.addEventListener('change', updateSummary);
+  form.addEventListener('reset', () => setTimeout(updateSummary));
+  updateSummary();
+})();
 
 /* Scroll to page sections without adding #section names to the web address. */
 (function keepAddressClean() {

@@ -150,7 +150,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261226-topics" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-sponsor" />
 </head>
 
 <body>
@@ -367,12 +367,12 @@
 
         <article class="pc-card pc-teal reveal">
           <h3>M01 · Mother Tongue Essay Topic</h3>
-          <p>Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mother Tongue</p>
+          <div class="pc-single" data-register-competition="M01"><p>Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mother Tongue</p></div>
         </article>
 
         <article class="pc-card pc-teal reveal">
           <h3>M05 · Poster Competition Topics</h3>
-          <ol class="pc-topics" style="--pc-rows:4">
+          <ol class="pc-topics" data-topic-list="M05" style="--pc-rows:4">
             <li>My doctor in 2050</li>
             <li>My dream medical college</li>
             <li>Medicine that speaks my mother tongue</li>
@@ -386,7 +386,7 @@
 
         <article class="pc-card pc-navy reveal">
           <h3>A02 · AI in Healthcare Essay Topics</h3>
-          <ol class="pc-topics" style="--pc-rows:13">
+          <ol class="pc-topics" data-topic-list="A02 – AI" style="--pc-rows:13">
             <li>AI – The Future of Healthcare</li>
             <li>AI in Early Disease Detection</li>
             <li>AI in Cancer Screening and Treatment</li>
@@ -876,7 +876,7 @@
         <div class="content-block reveal" style="text-align:center;max-width:700px;margin:0 auto 2.5rem;">
           <p class="section-kicker">Sponsors and Partners</p>
           <h2>Partner with ICAIH 2027</h2>
-          <p>Support an international platform focused on healthcare AI innovation, responsible AI, public health, rural healthcare access, and startup collaboration. Sponsorship, exhibitor and stall fees are applicable for ICAIH 2027 and will be announced shortly — submit your interest below and our team will follow up.</p>
+          <p>Support an international platform focused on healthcare AI innovation, responsible AI, public health, rural healthcare access, and startup collaboration. Choose a sponsorship package below and submit your interest, and our team will follow up.</p>
           <button class="btn primary" id="openSponsorModal" type="button">Become a Sponsor</button>
         </div>
 
@@ -906,7 +906,7 @@
         <div class="content-block reveal stall-intro-panel">
           <p class="section-kicker">Exhibitor Stall Opportunities</p>
           <h2>Showcase Your Brand at ICAIH 2027</h2>
-          <p>Present your products, services, healthcare technologies, AI solutions, and startup innovations directly to healthcare professionals, researchers, institutions, investors, and industry leaders. Stall and exhibitor fees are applicable and will be confirmed shortly.</p>
+          <p>Present your products, services, healthcare technologies, AI solutions, and startup innovations directly to healthcare professionals, researchers, institutions, investors, and industry leaders. Stall and exhibitor fees are listed with each package below.</p>
           <button class="btn primary" id="openStallModal" type="button">Book Stall Space</button>
         </div>
 
@@ -1095,6 +1095,12 @@
         </div>
         <form class="form-card reveal registration-wizard" id="registrationForm" novalidate>
           <input type="hidden" name="registrationVersion" value="icaih-medusynapse-2027">
+
+          <div class="registration-selection" id="registrationSelection" aria-live="polite" hidden>
+            <strong>You are registering for:</strong>
+            <ul></ul>
+            <small>Fill in your details to continue. You can change these choices in sections 4 and 5.</small>
+          </div>
 
           <div class="registration-progress" id="registrationProgress" aria-label="Registration progress">
             <button type="button" class="registration-progress-step is-active" data-registration-step="0"><span>1</span>Personal</button>
@@ -2341,7 +2347,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261226-center"></script>
+  <script src="js/main.js?v=20261226-sponsor"></script>
 </body>
 
 </html>
