@@ -9446,6 +9446,8 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .phone-otp { margin-top: 10px; }
 .phone-otp [hidden], .phone-otp[hidden] { display: none !important; }
 .phone-otp .btn { min-height: 44px; padding: 10px 20px; }
+#sendPhoneOtp { background: #fff !important; color: #17306f !important; border: 2px solid #17306f !important; box-shadow: none !important; }
+#sendPhoneOtp:disabled { color: #52637f !important; border-color: #b9cbe4 !important; background: #f4f8ff !important; opacity: 1; cursor: default; }
 .phone-otp-entry { display: grid; grid-template-columns: minmax(0, 220px) auto; gap: 8px 10px; align-items: center; justify-content: start; margin-top: 12px; }
 .phone-otp-entry label { grid-column: 1 / -1; }
 .phone-otp-entry input { letter-spacing: .25em; }
