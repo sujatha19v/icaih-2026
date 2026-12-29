@@ -9456,3 +9456,9 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .phone-otp-message:empty { display: none; }
 .phone-otp-message[data-state="ok"] { color: #087447; font-weight: 600; }
 .phone-otp-message[data-state="error"] { color: #b42318; }
+
+#abstract-format { scroll-margin-top: 110px; }
+.abstract-format h4:not(:first-child) { margin-top: 18px; }
+.abstract-format .abstract-download { display: inline-flex; margin: 8px 0 4px; color: #fff !important; text-decoration: none; text-align: center; }
+.rp-template-link { margin-top: 16px !important; }
+.rp-template-link a { color: #fff !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

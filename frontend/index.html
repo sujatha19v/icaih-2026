@@ -152,7 +152,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261229-otp2" />
+  <link rel="stylesheet" href="css/style.css?v=20261229-abs" />
   <script>
     /* Older links to /#register open the registration page */
     if (window.location.hash === '#register') window.location.replace('/registration');
@@ -449,6 +449,7 @@
             <h2>Submit your research paper for ICAIH 2027</h2>
             <p>Submit your original research, case study, poster, review paper, innovation project, or startup solution for ICAIH 2027. Submission fee: ₹2000 for an individual entry or ₹2500 for a team of 3–4 members. Selected papers are published in the conference proceedings with ISBN and presented on stage.</p>
             <button class="btn primary" id="openResearchAwardsCompetitionBtn" type="button">Submit Research Paper</button>
+            <p class="rp-template-link"><a href="/assets/downloads/ICAIH_2027_Abstract_Template.docx" download>Download the abstract template (Word)</a> or <a href="#abstract-format">read the abstract guidelines</a></p>
           </div>
           <div class="rp-deadline-card">
             <strong><span class="nowrap">1 December 2026</span> – <span class="nowrap">15 January 2027</span></strong>
@@ -978,13 +979,40 @@
                 <li>Select <strong>Research Paper Submission Form</strong>.</li>
                 <li>Fill in your personal, academic, and professional details.</li>
                 <li>Select the applicant category and the <strong>Research Paper Theme</strong> (one of the 10 conference themes).</li>
-                <li>Enter the abstract or short summary and keywords if applicable.</li>
+                <li>Prepare your abstract in the <a href="#abstract-format">official abstract format</a>, then enter the abstract or short summary and keywords if applicable.</li>
                 <li>Select the <strong>Submission Type</strong> — Individual or Team — and for teams enter 3 to 4 member names (including the applicant).</li>
                 <li>Upload your research paper (PDF, DOC, or DOCX, maximum 5 MB).</li>
                 <li>Confirm whether you will attend the conference in person.</li>
                 <li>Read and accept the declarations, then click <strong>Submit Research Paper</strong> and complete the UPI payment in the popup (enter your 12-digit UTR number) to finish submitting.</li>
               </ol>
               <p class="guideline-note">The 10 Research Paper Themes are: AI in Clinical Care; AI in Pharmaceutical Sciences; AI for Public Health &amp; Population Health; Emerging Frontiers; AI in Hospitals &amp; Health Systems; AI for Nursing &amp; Allied Health Professionals; AI in Diagnostics; Generative AI in Healthcare; AI for Patients &amp; Consumers; and Responsible &amp; Trustworthy AI.</p>
+              <div class="supporting-doc-box abstract-format" id="abstract-format">
+                <h4>Abstract Format</h4>
+                <p>Prepare your abstract in the official ICAIH 2027 template. Papers on the conference themes are invited for oral and poster presentation.</p>
+                <a class="btn primary abstract-download" href="/assets/downloads/ICAIH_2027_Abstract_Template.docx" download>Download Abstract Template (Word)</a>
+                <h4>Page and text</h4>
+                <ul>
+                  <li><strong>Length:</strong> not more than one page, in English</li>
+                  <li><strong>Page:</strong> A4 size, 15 mm margins on all sides, single spacing</li>
+                  <li><strong>Main text:</strong> Times New Roman, 10 pt</li>
+                  <li><strong>Title and section headings:</strong> Times New Roman, bold, 12 pt; title centred</li>
+                  <li><strong>Authors, institutions and corresponding author's email:</strong> Times New Roman, 10 pt, centred</li>
+                </ul>
+                <h4>Sections, in this order</h4>
+                <ol>
+                  <li><strong>Introduction</strong></li>
+                  <li><strong>Materials and Methods:</strong> describe the method clearly and in enough detail</li>
+                  <li><strong>Results and Discussion:</strong> explain and illustrate your findings; up to 2 figures and 1 table</li>
+                  <li><strong>Conclusion:</strong> main principles, any exceptions or problems, theoretical or practical implications, and recommendations</li>
+                  <li><strong>Acknowledgment:</strong> sponsors and project number</li>
+                  <li><strong>References:</strong> 2 to 3 major references</li>
+                </ol>
+                <h4>Important</h4>
+                <ul>
+                  <li>Plagiarism and AI content must be less than 10%</li>
+                  <li>Place all figures and tables inside the main text</li>
+                </ul>
+              </div>
               <div class="supporting-doc-box">
                 <h4>Paper Upload &amp; Payment Instructions</h4>
                 <p>Upload your research paper directly in the form (PDF, DOC, or DOCX, maximum 5 MB), then complete the submission fee payment by UPI in the payment popup before submitting.</p>
@@ -1525,6 +1553,7 @@
                 <ul id="paperFileList" class="paper-file-list"></ul>
                 <small class="field-error-message" id="paperFileError"></small>
                 <small class="field-help">Up to 5 files · PDF, DOC, DOCX, PPT, PPTX · Each file max 5 MB · All files together max 10 MB.</small>
+                <small class="field-help"><a href="/assets/downloads/ICAIH_2027_Abstract_Template.docx" download>Download the abstract template (Word)</a></small>
               </div>
 
               <div class="application-section award-nomination-fields file-instruction-section">
@@ -1812,7 +1841,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261229-otp2"></script>
+  <script src="js/main.js?v=20261229-abs"></script>
 </body>
 
 </html>
