@@ -9436,3 +9436,5 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .registration-remove:hover { background: #fdecea; }
 .registration-selection ul:empty { display: none; }
 .registration-picker { margin-bottom: 12px; }
+
+.registration-includes { max-width: 720px; margin: 18px auto 0 !important; padding: 14px 20px; background: #fff; border: 1px solid #b9cbe4; border-radius: 10px; color: #132a57 !important; }
