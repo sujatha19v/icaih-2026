@@ -1,6 +1,7 @@
 const RegistrationModel = require('../models/registrationModel');
 const SubmissionLookupModel = require('../models/submissionLookupModel');
 const { sendRegistrationEmails } = require('./emailService');
+const OtpService = require('./otpService');
 
 function isEmail(val) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
@@ -218,6 +219,11 @@ const RegistrationService = {
       throw { status: 400, message: 'Please enter a valid 10 digit phone number.' };
     }
 
+    const phoneVerified = OtpService.isEnabled();
+    if (phoneVerified && !OtpService.isVerified(phone, body.phoneVerificationToken)) {
+      throw { status: 400, code: 'PHONE_NOT_VERIFIED', message: 'Please verify your mobile number with the OTP.' };
+    }
+
     // Validate UTR if provided
     const utrNumber = sanitize(body.utrNumber || '');
     if (utrNumber && !/^\d{12}$/.test(utrNumber)) {
@@ -290,7 +296,11 @@ const RegistrationService = {
       paymentStatus,
       paymentMethod: '',
       utrNumber: utrNumber || null,
-      formData: isWizardRegistration ? body.formData : null
+      formData: isWizardRegistration
+        ? (phoneVerified && Array.isArray(body.formData)
+          ? [...body.formData, { section: '1. Personal Details', label: 'Mobile number verified by OTP', value: 'Yes' }]
+          : body.formData)
+        : null
     };
 
     const { refId } = await RegistrationModel.create(registrationData);

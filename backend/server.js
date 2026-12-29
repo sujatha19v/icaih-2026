@@ -8,11 +8,14 @@ const contactRoutes = require('./routes/contactRoutes');
 const sponsorRoutes = require('./routes/sponsorRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const otpRoutes = require('./routes/otpRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Railway sits in front of the app; this gives the visitor's real address for OTP limits.
+app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -24,6 +27,7 @@ app.use('/api/contact', contactRoutes);
 app.use('/api/sponsor-inquiry', sponsorRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/otp', otpRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, message: 'ICAIH 2027 API is running.', feeRules: 'separate-fees' });

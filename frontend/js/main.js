@@ -1682,6 +1682,7 @@ function resetRegistrationFormState(form) {
     if (control) control.value = '';
   });
   form.querySelectorAll('.field-error').forEach(field => field.classList.remove('field-error'));
+  phoneOtp.reset?.();
   showMessage('registrationMessage', '', '');
   showRegistrationStep(0, { scroll: false });
   updateRegistrationPaymentUI();
@@ -1742,6 +1743,13 @@ function getCategoryFeeInfo(category) {
   if (PG_STUDENT_CATEGORIES.has(category)) return { label: 'PG student (any stream)', fee: FEES.pg };
   if (NURSING_PARAMEDICAL_CATEGORIES.has(category)) return { label: 'Nursing / Paramedical', fee: FEES.nursing };
   return { label: 'Faculty & Research Scholars', fee: FEES.faculty };
+}
+
+// Mobile OTP. The server says whether it is switched on; if it is off, the form works without it.
+const phoneOtp = { enabled: false, phone: '', token: '' };
+
+function isRegistrationPhoneVerified(digits) {
+  return !phoneOtp.enabled || Boolean(phoneOtp.token && phoneOtp.phone === digits);
 }
 
 function getRegistrationFieldValue(field) {
@@ -1844,6 +1852,10 @@ function validateRegistrationField(field) {
     if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
     valid = /^\d{10}$/.test(digits);
     if (!valid) errorMessage = 'Enter a valid 10-digit phone number';
+    else if (!isRegistrationPhoneVerified(digits)) {
+      valid = false;
+      errorMessage = 'Please verify this mobile number with the OTP';
+    }
   }
 
   // Not attending is only possible with a competition or a workshop
@@ -2049,6 +2061,7 @@ function buildRegistrationPayload(form) {
     email: normalizedFields.email,
     phone: normalizedFields.phone,
     organization: normalizedFields.organization,
+    phoneVerificationToken: phoneOtp.token,
     participantCategory: resolveRegistrationChoice(answers, 'Participant Category'),
     conferences: conferences,
     conferenceRoles: answers.find(item => item.label === 'Your role at the conference')?.value || '',
@@ -2143,6 +2156,11 @@ async function doSubmitRegistration() {
     const result = await response.json().catch(() => ({}));
 
     if (!response.ok) {
+      if (result.code === 'PHONE_NOT_VERIFIED') {
+        phoneOtp.reset?.();
+        await phoneOtp.refresh?.();
+        showRegistrationStep(0);
+      }
       throw new Error(result.message || 'Registration failed.');
     }
 
@@ -2459,7 +2477,172 @@ function initRegistrationWizard() {
 
 }
 
+function initPhoneOtp() {
+  const box = document.getElementById('phoneOtp');
+  const phoneInput = document.getElementById('regMobile');
+  if (!box || !phoneInput) return;
+
+  const sendButton = document.getElementById('sendPhoneOtp');
+  const entry = document.getElementById('phoneOtpEntry');
+  const codeInput = document.getElementById('phoneOtpCode');
+  const verifyButton = document.getElementById('verifyPhoneOtp');
+  const message = document.getElementById('phoneOtpMessage');
+  const field = phoneInput.closest('.registration-field');
+  let timer = null;
+  let sentTo = '';
+  let busy = false;
+
+  const readPhone = () => {
+    let digits = phoneInput.value.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    return digits;
+  };
+  const say = (text, state = '') => {
+    message.textContent = text;
+    message.dataset.state = state;
+  };
+  const stopTimer = label => {
+    clearInterval(timer);
+    timer = null;
+    sendButton.disabled = false;
+    sendButton.textContent = label;
+  };
+  const startTimer = seconds => {
+    clearInterval(timer);
+    const until = Date.now() + seconds * 1000;
+    const tick = () => {
+      const left = Math.ceil((until - Date.now()) / 1000);
+      if (left <= 0) {
+        stopTimer('Send OTP again');
+        return;
+      }
+      sendButton.disabled = true;
+      sendButton.textContent = `Send again in ${left}s`;
+    };
+    timer = setInterval(tick, 1000);
+    tick();
+  };
+  const post = async (path, body) => {
+    let response;
+    try {
+      response = await fetch(`${API_BASE}/api/otp/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+    } catch {
+      throw new Error('Could not connect. Please check your internet and try again.');
+    }
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw Object.assign(new Error(result.message || 'Please try again.'), { retryAfter: result.retryAfter });
+    return result;
+  };
+
+  phoneOtp.reset = () => {
+    phoneOtp.phone = '';
+    phoneOtp.token = '';
+    sentTo = '';
+    codeInput.value = '';
+    entry.hidden = true;
+    sendButton.hidden = false;
+    stopTimer('Send OTP');
+    say('');
+  };
+
+  phoneOtp.refresh = async () => {
+    try {
+      const response = await fetch(`${API_BASE}/api/otp/status`, { cache: 'no-store' });
+      phoneOtp.enabled = response.ok && (await response.json()).enabled === true;
+    } catch {
+      phoneOtp.enabled = false; // the server still checks when the form is submitted
+    }
+    box.hidden = !phoneOtp.enabled;
+  };
+
+  phoneInput.addEventListener('input', () => {
+    const current = readPhone();
+    if ((phoneOtp.phone || sentTo) && current !== (phoneOtp.phone || sentTo)) phoneOtp.reset();
+  });
+
+  sendButton.addEventListener('click', async () => {
+    const phone = readPhone();
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      say('Enter a valid 10-digit Indian mobile number first.', 'error');
+      phoneInput.focus();
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    sendButton.disabled = true;
+    say('Sending OTP…');
+    try {
+      const result = await post('send', { phone });
+      if (readPhone() !== phone) {
+        phoneOtp.reset();
+        return;
+      }
+      sentTo = phone;
+      entry.hidden = false;
+      codeInput.value = '';
+      say(result.message || 'OTP sent.', 'ok');
+      startTimer(result.retryAfter || 60);
+      setRegistrationFieldError(field, false);
+      codeInput.focus();
+    } catch (error) {
+      say(error.message, 'error');
+      if (error.retryAfter) startTimer(error.retryAfter);
+      else sendButton.disabled = false;
+    } finally {
+      busy = false;
+    }
+  });
+
+  const verify = async () => {
+    const otp = codeInput.value.trim();
+    if (!/^\d{6}$/.test(otp)) {
+      say('Enter the 6-digit OTP from the SMS.', 'error');
+      codeInput.focus();
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    verifyButton.disabled = true;
+    const phone = sentTo;
+    try {
+      const result = await post('verify', { phone, otp });
+      if (readPhone() !== phone) {
+        phoneOtp.reset();
+        return;
+      }
+      phoneOtp.phone = phone;
+      phoneOtp.token = result.token;
+      entry.hidden = true;
+      stopTimer('Send OTP');
+      sendButton.hidden = true;
+      say('✓ Mobile number verified', 'ok');
+      setRegistrationFieldError(field, false);
+      showMessage('registrationMessage', '', '');
+    } catch (error) {
+      say(error.message, 'error');
+      codeInput.select();
+    } finally {
+      busy = false;
+      verifyButton.disabled = false;
+    }
+  };
+  verifyButton.addEventListener('click', verify);
+  codeInput.addEventListener('input', () => {
+    codeInput.value = codeInput.value.replace(/\D/g, '').slice(0, 6);
+  });
+  codeInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') verify();
+  });
+
+  phoneOtp.refresh();
+}
+
 initRegistrationWizard();
+initPhoneOtp();
 // The payment popup is also used by the research paper form on the home page.
 initPaymentPopup();
 

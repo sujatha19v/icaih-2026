@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#132a57" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-points" />
+  <link rel="stylesheet" href="/css/style.css?v=20261229-otp" />
 </head>
 
 <body class="registration-page">
@@ -200,6 +200,15 @@
               <label for="regMobile"><span>Mobile / WhatsApp Number <b class="required-star">*</b></span></label>
               <input id="regMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" data-phone-only placeholder="Enter 10 digit mobile number">
               <small class="field-help">Enter a 10-digit mobile number (digits only).</small>
+              <div class="phone-otp" id="phoneOtp" hidden>
+                <button class="btn secondary" type="button" id="sendPhoneOtp">Send OTP</button>
+                <div class="phone-otp-entry" id="phoneOtpEntry" hidden>
+                  <label for="phoneOtpCode"><span>Enter the 6-digit OTP</span></label>
+                  <input id="phoneOtpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP">
+                  <button class="btn primary" type="button" id="verifyPhoneOtp">Verify</button>
+                </div>
+                <p class="phone-otp-message" id="phoneOtpMessage" role="status"></p>
+              </div>
             </div>
 
             <div class="registration-field" data-section="1. Personal Details" data-label="City / District" data-required="true">
@@ -860,7 +869,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261229-points"></script>
+  <script src="/js/main.js?v=20261229-otp"></script>
 </body>
 
 </html>

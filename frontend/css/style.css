@@ -9442,3 +9442,15 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .registration-includes li { margin: 3px 0; list-style: disc; }
 .registration-includes li::marker { color: #0b8f8c; }
 .registration-includes.is-compact { width: auto; margin: 10px 0 0; padding: 12px 16px; background: #f4f8ff; font-size: .9rem; }
+
+.phone-otp { margin-top: 10px; }
+.phone-otp [hidden], .phone-otp[hidden] { display: none !important; }
+.phone-otp .btn { min-height: 44px; padding: 10px 20px; }
+.phone-otp-entry { display: grid; grid-template-columns: minmax(0, 220px) auto; gap: 8px 10px; align-items: center; justify-content: start; margin-top: 12px; }
+.phone-otp-entry label { grid-column: 1 / -1; }
+.phone-otp-entry input { letter-spacing: .25em; }
+.phone-otp-entry input::placeholder { letter-spacing: normal; }
+.phone-otp-message { margin: 8px 0 0; font-size: .92rem; color: #40567d; }
+.phone-otp-message:empty { display: none; }
+.phone-otp-message[data-state="ok"] { color: #087447; font-weight: 600; }
+.phone-otp-message[data-state="error"] { color: #b42318; }
