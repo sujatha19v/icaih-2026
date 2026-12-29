@@ -9437,4 +9437,8 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .registration-selection ul:empty { display: none; }
 .registration-picker { margin-bottom: 12px; }
 
-.registration-includes { max-width: 720px; margin: 18px auto 0 !important; padding: 14px 20px; background: #fff; border: 1px solid #b9cbe4; border-radius: 10px; color: #132a57 !important; }
+.registration-includes { width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 16px 26px; background: #fff; border: 1px solid #b9cbe4; border-radius: 10px; color: #132a57; text-align: left; line-height: 1.6; }
+.registration-includes ul { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+.registration-includes li { margin: 3px 0; list-style: disc; }
+.registration-includes li::marker { color: #0b8f8c; }
+.registration-includes.is-compact { width: auto; margin: 10px 0 0; padding: 12px 16px; background: #f4f8ff; font-size: .9rem; }
