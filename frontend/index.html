@@ -152,7 +152,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261229-abs" />
+  <link rel="stylesheet" href="css/style.css?v=20261229-full" />
   <script>
     /* Older links to /#register open the registration page */
     if (window.location.hash === '#register') window.location.replace('/registration');
@@ -981,14 +981,14 @@
                 <li>Select the applicant category and the <strong>Research Paper Theme</strong> (one of the 10 conference themes).</li>
                 <li>Prepare your abstract in the <a href="#abstract-format">official abstract format</a>, then enter the abstract or short summary and keywords if applicable.</li>
                 <li>Select the <strong>Submission Type</strong> — Individual or Team — and for teams enter 3 to 4 member names (including the applicant).</li>
-                <li>Upload your research paper (PDF, DOC, or DOCX, maximum 5 MB).</li>
+                <li>Upload your <strong>full research paper</strong> and your <strong>one-page abstract</strong> (PDF, DOC, or DOCX, maximum 5 MB each).</li>
                 <li>Confirm whether you will attend the conference in person.</li>
                 <li>Read and accept the declarations, then click <strong>Submit Research Paper</strong> and complete the UPI payment in the popup (enter your 12-digit UTR number) to finish submitting.</li>
               </ol>
               <p class="guideline-note">The 10 Research Paper Themes are: AI in Clinical Care; AI in Pharmaceutical Sciences; AI for Public Health &amp; Population Health; Emerging Frontiers; AI in Hospitals &amp; Health Systems; AI for Nursing &amp; Allied Health Professionals; AI in Diagnostics; Generative AI in Healthcare; AI for Patients &amp; Consumers; and Responsible &amp; Trustworthy AI.</p>
               <div class="supporting-doc-box abstract-format" id="abstract-format">
                 <h4>Abstract Format</h4>
-                <p>Prepare your abstract in the official ICAIH 2027 template. Papers on the conference themes are invited for oral and poster presentation.</p>
+                <p>Prepare your one-page abstract in the official ICAIH 2027 template and submit it together with your full paper. Papers on the conference themes are invited for oral and poster presentation.</p>
                 <a class="btn primary abstract-download" href="/assets/downloads/ICAIH_2027_Abstract_Template.docx" download>Download Abstract Template (Word)</a>
                 <h4>Page and text</h4>
                 <ul>
@@ -1015,7 +1015,7 @@
               </div>
               <div class="supporting-doc-box">
                 <h4>Paper Upload &amp; Payment Instructions</h4>
-                <p>Upload your research paper directly in the form (PDF, DOC, or DOCX, maximum 5 MB), then complete the submission fee payment by UPI in the payment popup before submitting.</p>
+                <p>Upload your full research paper and your one-page abstract directly in the form (PDF, DOC, or DOCX, maximum 5 MB each), then complete the submission fee payment by UPI in the payment popup before submitting.</p>
                 <p><strong>Submission fee:</strong> Individual ₹2000 | Team (3–4 members) ₹2500</p>
                 <p><strong>File naming format:</strong> YourName_Research_Topic.pdf / docx</p>
                 <p><strong>Example:</strong> Pavithra_AI_Diagnosis_Paper.pdf</p>
@@ -1549,9 +1549,10 @@
                   <label><span>Team member names</span><textarea name="paperTeamMemberNames" placeholder="Enter 3 to 4 team member names (including the applicant), separated by commas or new lines"></textarea></label>
                   <small class="field-help">Team submissions must include 3 to 4 member names, including the applicant.</small>
                 </div>
-                <label class="file-upload-label"><span>Upload your research paper <b class="required-star">*</b></span><input type="file" name="paperFile" accept=".pdf,.doc,.docx,.ppt,.pptx" data-required-file multiple></label>
+                <label class="file-upload-label"><span>Upload your full paper and abstract <b class="required-star">*</b></span><input type="file" name="paperFile" accept=".pdf,.doc,.docx,.ppt,.pptx" data-required-file multiple></label>
                 <ul id="paperFileList" class="paper-file-list"></ul>
                 <small class="field-error-message" id="paperFileError"></small>
+                <small class="field-help">Upload the full research paper and the one-page abstract in the ICAIH 2027 template.</small>
                 <small class="field-help">Up to 5 files · PDF, DOC, DOCX, PPT, PPTX · Each file max 5 MB · All files together max 10 MB.</small>
                 <small class="field-help"><a href="/assets/downloads/ICAIH_2027_Abstract_Template.docx" download>Download the abstract template (Word)</a></small>
               </div>
@@ -1841,7 +1842,7 @@
     }());
   </script>
 
-  <script src="js/main.js?v=20261229-abs"></script>
+  <script src="js/main.js?v=20261229-full"></script>
 </body>
 
 </html>

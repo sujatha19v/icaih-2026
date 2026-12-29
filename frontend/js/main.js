@@ -3144,8 +3144,8 @@ function validateApplicationFiles(form) {
 
   if (isResearch) {
     if (!files.length) {
-      showPaperFileError('Please upload at least one research paper file.');
-      showMessage('applicationMessage', 'Please upload your research paper (PDF, DOC, DOCX, PPT or PPTX — at least one file is required).', 'error');
+      showPaperFileError('Please upload your full paper and abstract.');
+      showMessage('applicationMessage', 'Please upload your full research paper and one-page abstract (PDF, DOC, DOCX, PPT or PPTX).', 'error');
       return false;
     }
 
