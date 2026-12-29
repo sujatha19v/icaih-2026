@@ -6,7 +6,7 @@ const crypto = require('crypto');
 //   FAST2SMS_MESSAGE  the exact DLT approved text, with {#var#} where the OTP goes
 // Until all five are set, OTP is off and registration works without it.
 const API_URL = 'https://www.fast2sms.com/dev/bulkV2';
-const PLACEHOLDER = '{#var#}';
+const PLACEHOLDER = /\{#[a-z]+#\}/gi; // {#var#}, or a tagged form such as {#numeric#}
 const OTP_TTL_MS = 10 * 60 * 1000;
 const RESEND_WAIT_MS = 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -32,10 +32,19 @@ function getConfig() {
   };
 }
 
+// Names of settings that still need attention. Values are never returned.
+function getProblems() {
+  const problems = ['FAST2SMS_API_KEY', 'FAST2SMS_SENDER_ID', 'FAST2SMS_TEMPLATE_ID', 'FAST2SMS_ENTITY_ID', 'FAST2SMS_MESSAGE']
+    .filter(name => !env(name))
+    .map(name => `${name} is missing`);
+  const message = getConfig().message;
+  const count = (message.match(PLACEHOLDER) || []).length;
+  if (message && count !== 1) problems.push(`FAST2SMS_MESSAGE must have {#var#} exactly once (found ${count})`);
+  return problems;
+}
+
 function isEnabled() {
-  const c = getConfig();
-  return Boolean(c.apiKey && c.senderId && c.templateId && c.entityId)
-    && c.message.split(PLACEHOLDER).length === 2;
+  return getProblems().length === 0;
 }
 
 function fail(status, message, extra = {}) {
@@ -103,6 +112,7 @@ async function sendSms(phone, code) {
 
 const OtpService = {
   isEnabled,
+  getProblems,
 
   async send(rawPhone, ip) {
     if (!isEnabled()) throw fail(503, 'Mobile verification is not available.');

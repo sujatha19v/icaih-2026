@@ -13,7 +13,7 @@ function sendError(res, err) {
 }
 
 router.get('/status', (req, res) => {
-  res.set('Cache-Control', 'no-store').json({ ok: true, enabled: OtpService.isEnabled() });
+  res.set('Cache-Control', 'no-store').json({ ok: true, enabled: OtpService.isEnabled(), problems: OtpService.getProblems() });
 });
 
 router.post('/send', async (req, res) => {
