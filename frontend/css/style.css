@@ -9530,3 +9530,56 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 /* Square IATRAI logo in the menu */
 .navbar .brand img { width: 68px !important; height: 68px !important; padding: 5px !important; border-radius: 8px !important; object-fit: contain; }
 @media (max-width: 1180px) { .navbar .brand img { width: 58px !important; height: 58px !important; padding: 4px !important; border-radius: 7px !important; } }
+
+/* First page boxes: brighter, with both dates */
+.hero-venue-card { background: linear-gradient(150deg, #a9ecd3 0%, #d2f7e6 55%, #fff0c4 100%); border-color: #6fcfae; }
+.hero-countdown-card { background: linear-gradient(150deg, #cdb8fb 0%, #ead9fd 50%, #ffd3e2 100%); border-color: #b698f0; }
+.hero-card-heading { color: #0b5a49; font-size: 1.05rem; letter-spacing: .06em; }
+.hero-dates { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 14px; text-align: left; }
+.hero-dates li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px 16px 12px 12px; background: rgba(255, 255, 255, .85); border-radius: 12px; }
+.hero-date-chip { display: block; padding: 10px 4px; border-radius: 9px; background: #e2703a; color: #fff; text-align: center; font-size: .8rem; font-weight: 600; line-height: 1.3; }
+.hero-date-chip.is-main { background: #6b3fa0; }
+.hero-date-chip b { display: block; font-size: 1.45rem; line-height: 1.15; }
+.hero-dates strong { color: #2b2450; font-size: 1.02rem; line-height: 1.35; }
+.hero-poster-card .hero-dates p { margin: 3px 0 0; font-size: .9rem; line-height: 1.45; color: #3f4a5e; }
+.hero-countdown-label { color: #3a2468; font-size: .84rem; flex-wrap: wrap; }
+.hero-countdown-timer div { padding: 14px 4px 11px; background: rgba(255, 255, 255, .88); border-radius: 12px; }
+.hero-countdown-timer strong { font-family: 'Poppins', sans-serif; font-size: 1.85rem; font-variant-numeric: tabular-nums; }
+.hero-countdown-timer div:nth-child(1) strong { color: #6b3fa0; }
+.hero-countdown-timer div:nth-child(2) strong { color: #b3401c; }
+.hero-countdown-timer div:nth-child(3) strong { color: #0b6b57; }
+.hero-countdown-timer div:nth-child(4) strong { color: #b32a62; }
+.hero-countdown-timer span { color: #4a4370; font-size: .7rem; font-weight: 600; }
+.hero-theme-strip span { color: #3a2468; }
+.hero-core-ring { border: 2px solid rgba(107, 63, 160, .45); }
+.hero-core-center { width: 62px; height: 62px; justify-content: center; border-radius: 50%; background: #6b3fa0; color: #fff; }
+.hero-core-center small { font-size: .5rem; }
+/* dots stay on the outer ring */
+.hero-node { inset: auto; top: 50%; left: 50%; width: 10px; height: 10px; margin: -5px; background: #e2703a; animation: hero-node-ring 12s linear infinite; }
+.hero-node-two { animation-delay: -3s; } .hero-node-three { animation-delay: -6s; } .hero-node-four { animation-delay: -9s; }
+@keyframes hero-node-ring { from { transform: rotate(0deg) translateX(var(--ring, 69px)); } to { transform: rotate(360deg) translateX(var(--ring, 69px)); } }
+@media (max-width: 768px) { .hero-node { --ring: 59px; } }
+@media (max-width: 480px) {
+  .hero-poster-card, .hero-countdown-card { padding: 22px 14px; }
+  .hero-dates li { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 10px; }
+  .hero-date-chip b { font-size: 1.2rem; }
+  .hero-countdown-timer { gap: 7px; }
+  .hero-countdown-timer strong { font-size: 1.4rem; }
+  .hero-countdown-timer span { font-size: .58rem; letter-spacing: 0; }
+}
+
+/* Competitions: details in three equal boxes */
+.pc-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 0 0 28px; text-align: left; }
+.pc-info-box { padding: 24px 26px; background: #fff; border: 1px solid #cdd9f1; border-top: 4px solid #0c7e73; border-radius: 12px; }
+.pc-info-box:nth-child(2) { border-top-color: #e2703a; }
+.pc-info-box:nth-child(3) { border-top-color: #6b3fa0; }
+.pc-info-box h3 { margin: 0 0 14px; font-size: 1.12rem; color: #132a57; }
+.pc-info-box dl { margin: 0; display: grid; gap: 12px; }
+.pc-info-box dl > div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 14px; }
+.pc-info-box dt { color: #4b5b7c; line-height: 1.5; }
+.pc-info-box dd { margin: 0; color: #132a57; font-weight: 600; line-height: 1.5; }
+.pc-info-box ul { margin: 0; padding-left: 20px; list-style: disc; }
+.pc-info-box li { margin: 0 0 9px; list-style: disc; color: #132a57; line-height: 1.5; }
+.pc-info-box li::marker { color: #6b3fa0; }
+.about-medu { padding-top: 18px; border-top: 1px solid #cdd9f1; }
+@media (max-width: 960px) { .pc-info { grid-template-columns: 1fr; gap: 16px; } }

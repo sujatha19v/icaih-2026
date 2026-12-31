@@ -238,7 +238,7 @@ function createTransporter(config) {
 }
 
 function getRegistrationEventTitle(data) {
-  return Array.isArray(data.formData) ? 'ICAIH 2027 & MEDUSYNAPSE 2027' : 'ICAIH 2027';
+  return Array.isArray(data.formData) ? 'ICAIH 2027 • MEDUSYNAPSE 2027' : 'ICAIH 2027';
 }
 
 function registrationRows(data) {
@@ -314,12 +314,12 @@ function buildUserHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">Registration Successful</h2>
       <p>Dear ${escapeHtml(data.name)},</p>
-      <p>Thank you for registering for <strong>ICAIH 2027 & MEDUSYNAPSE 2027</strong>.</p>
+      <p>Thank you for registering for <strong>ICAIH 2027 • MEDUSYNAPSE 2027</strong>.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
       ${registrationRows(data)}
       ${data.feeAmount > 0 ? `
@@ -344,7 +344,7 @@ function buildAdminHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">New ICAIH 2027 Registration – ${escapeHtml(data.name)}</h2>
@@ -435,7 +435,7 @@ function buildSponsorUserHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">${isExhibitorInquiry(data) ? 'Exhibitor Request' : data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsorship Inquiry'} Received</h2>
@@ -453,7 +453,7 @@ function buildSponsorAdminHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">New ICAIH 2027 ${isExhibitorInquiry(data) ? 'Exhibitor Request' : data.inquiryType === 'stall' ? 'Stall / Exhibitor Booking' : 'Sponsor Inquiry'} – ${escapeHtml(data.companyName)}</h2>
@@ -577,7 +577,7 @@ function buildApplicationUserHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">${escapeHtml(label)} Received</h2>
@@ -600,7 +600,7 @@ function buildApplicationAdminHtml(data) {
   return `
     <div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:760px;margin:auto;padding:20px;">
       <div style="text-align:center;margin-bottom:24px;">
-        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 & MEDUSYNAPSE 2027</h1>
+        <h1 style="color:#0a2a5a;margin:0;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>
         <p style="color:#4a6fa5;margin:8px 0 0;">International Conference on Artificial Intelligence in Healthcare</p>
       </div>
       <h2 style="color:#0a2a5a;">New ICAIH 2027 ${escapeHtml(label)} – ${escapeHtml(data.fullName)}</h2>
