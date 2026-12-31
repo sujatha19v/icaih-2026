@@ -9658,3 +9658,7 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 [data-topic-for][hidden], #topicStepNote[hidden] { display: none !important; }
 [data-topic-for] h4 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.45; }
 .topic-none { margin: 0 0 14px; color: #33474f; }
+
+/* Research paper: highlighted last date */
+.section-head p.rp-last-date { display: table; margin: 18px auto 0; padding: 12px 28px; border-radius: 10px; background: #e0b04a; color: #0b2f2e; font-size: 1.35rem; font-weight: 800; line-height: 1.35; }
+@media (max-width: 480px) { .section-head p.rp-last-date { padding: 11px 18px; font-size: 1.15rem; } }
