@@ -9662,3 +9662,14 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 /* Research paper: highlighted last date */
 .section-head p.rp-last-date { display: table; margin: 18px auto 0; padding: 12px 28px; border-radius: 10px; background: #e0b04a; color: #0b2f2e; font-size: 1.35rem; font-weight: 800; line-height: 1.35; }
 @media (max-width: 480px) { .section-head p.rp-last-date { padding: 11px 18px; font-size: 1.15rem; } }
+
+/* First page: soft mint to cream pastel background */
+.hero-poster { background: linear-gradient(180deg, #d9f1ea 0%, #e9f7f1 45%, #fdf6e3 100%); }
+.hero-venue-card { background: #fff3d6; border-color: #ecc980; }
+.hero-countdown-card { background: #e8defa; border-color: #c3adec; }
+.hero-poster-ribbon { background: #ffdccb; }
+.top-announcement-bar { background: #fff0c9; border-color: #eed592; }
+.top-announcement-bar::before { background: linear-gradient(90deg, #fff0c9, rgba(255, 240, 201, 0)); }
+.top-announcement-bar::after { background: linear-gradient(270deg, #fff0c9, rgba(255, 240, 201, 0)); }
+.hero-poster-card .hero-countdown-until { margin: 14px 0 12px; color: #3a2468; font-size: .92rem; line-height: 1.45; text-align: center; }
+.hero-countdown-until strong { color: #3a2468; font-size: inherit; }

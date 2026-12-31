@@ -152,7 +152,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="css/style.css?v=20261231-lastdate" />
+  <link rel="stylesheet" href="css/style.css?v=20261231-mint" />
   <script>
     /* Older links to /#register open the registration page */
     if (window.location.hash === '#register') window.location.replace('/registration');
@@ -295,11 +295,12 @@
           </div>
           <div class="hero-countdown-label"><span class="hero-live-dot"></span> Countdown to ICAIH 2027 • MEDUSYNAPSE 2027</div>
           <div class="hero-countdown-timer">
-            <div><strong id="hero-days">000</strong><span>Days</span></div>
+            <div><strong id="hero-days">00</strong><span>Days</span></div>
             <div><strong id="hero-hours">00</strong><span>Hours</span></div>
             <div><strong id="hero-minutes">00</strong><span>Minutes</span></div>
             <div><strong id="hero-seconds">00</strong><span>Seconds</span></div>
           </div>
+          <p class="hero-countdown-until">Time left until <strong>29 January 2027, 9:30 AM</strong> (India time)</p>
           <div class="hero-theme-strip"><span>AI</span><span>Healthcare</span><span>Humanity</span><span>Inclusive Growth</span></div>
         </div>
       </div>
@@ -1828,33 +1829,7 @@
     </div>
   </div>
 
-
-  <script>
-    (function () {
-      var target = new Date('2027-01-29T09:30:00+05:30').getTime();
-      function updateICAIH2027Countdown() {
-        var distance = Math.max(0, target - Date.now());
-        var days = Math.floor(distance / 86400000);
-        var hours = Math.floor((distance % 86400000) / 3600000);
-        var minutes = Math.floor((distance % 3600000) / 60000);
-        var seconds = Math.floor((distance % 60000) / 1000);
-        var values = {
-          'cs27-days': String(days).padStart(3, '0'),
-          'cs27-hours': String(hours).padStart(2, '0'),
-          'cs27-minutes': String(minutes).padStart(2, '0'),
-          'cs27-seconds': String(seconds).padStart(2, '0')
-        };
-        Object.keys(values).forEach(function (id) {
-          var element = document.getElementById(id);
-          if (element) element.textContent = values[id];
-        });
-      }
-      updateICAIH2027Countdown();
-      setInterval(updateICAIH2027Countdown, 1000);
-    }());
-  </script>
-
-  <script src="js/main.js?v=20261231-lastdate"></script>
+  <script src="js/main.js?v=20261231-mint"></script>
 </body>
 
 </html>
