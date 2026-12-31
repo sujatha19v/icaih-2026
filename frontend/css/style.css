@@ -9673,3 +9673,7 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 .top-announcement-bar::after { background: linear-gradient(270deg, #fff0c9, rgba(255, 240, 201, 0)); }
 .hero-poster-card .hero-countdown-until { margin: 14px 0 12px; color: #3a2468; font-size: .92rem; line-height: 1.45; text-align: center; }
 .hero-countdown-until strong { color: #3a2468; font-size: inherit; }
+
+/* Pre-conference heading with three names: one line on computers */
+#competitions .section-head:has(.pc-title) { max-width: 1180px; }
+#competitions .pc-title { max-width: none; font-size: clamp(1.45rem, 3.05vw, 2.4rem); line-height: 1.3; }
