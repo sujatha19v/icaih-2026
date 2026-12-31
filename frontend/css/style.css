@@ -9462,3 +9462,15 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .abstract-format .abstract-download { display: inline-flex; margin: 8px 0 4px; color: #fff !important; text-decoration: none; text-align: center; }
 .rp-template-link { margin-top: 16px !important; }
 .rp-template-link a { color: #fff !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Long menu names: two lines on computers, normal wrapping on phones */
+@media (min-width: 1181px) {
+  .navbar .nav-links a:has(.nav-part) { flex-direction: column !important; height: auto !important; flex-shrink: 0 !important; line-height: 1.4 !important; }
+  .navbar .nav-links a, .navbar .nav-links .nav-link-button { font-size: clamp(.66rem, .72vw, .86rem) !important; }
+}
+@media (min-width: 1181px) and (max-width: 1279px) {
+  .navbar .nav-links { gap: 0 !important; }
+}
+@media (max-width: 640px) {
+  .navbar .nav-links a { white-space: normal !important; }
+}
