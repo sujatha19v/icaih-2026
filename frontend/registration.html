@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#132a57" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261229-full" />
+  <link rel="stylesheet" href="/css/style.css?v=20261231-paper" />
 </head>
 
 <body class="registration-page">
@@ -104,7 +104,7 @@
         <div class="content-block reveal">
           <p class="section-kicker">Registration</p>
           <h1>Register for ICAIH 2027 &amp; MEDUSYNAPSE 2027</h1>
-          <p>Complete the 7-section registration form to participate in ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare and MEDUSYNAPSE 2027 – Medical Education in Mother Tongue. Conference attendance, the research paper (A03) and workshops each have a separate fee; all other competitions are free. Research paper submission closes on 15 January 2027.</p>
+          <p>Complete the 7-section registration form to participate in ICAIH 2027 – International Conference on Artificial Intelligence in Healthcare and MEDUSYNAPSE 2027 – Medical Education in Mother Tongue. Conference attendance, the research paper and workshops each have a separate fee; all competitions are free. Research paper submission closes on 15 January 2027.</p>
           <div class="registration-includes">
             <strong>Conference registration includes:</strong>
             <ul>
@@ -123,7 +123,7 @@
             <label class="registration-picker"><span id="competitionPickerLabel">Choose a competition</span>
               <select id="competitionPicker"></select>
             </label>
-            <small>Attending the conference without a competition? Leave this blank. You can also change your choices in sections 4 and 5.</small>
+            <small>Only attending the conference? Leave this blank. You can also change your choices in sections 4 and 5.</small>
           </div>
 
           <div class="registration-progress" id="registrationProgress" aria-label="Registration progress">
@@ -372,7 +372,7 @@
                 <span>Total payable:</span>
                 <span id="totalFee">₹0</span>
               </div>
-              <small class="field-help">Each fee is separate: conference attendance, research paper (A03: Individual ₹2000, Team ₹2500) and workshops (₹750 each). All other competitions are free.</small>
+              <small class="field-help">Each fee is separate: conference attendance, research paper (Individual ₹2000, Team ₹2500) and workshops (₹750 each). All competitions are free.</small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -392,7 +392,7 @@
 
           <fieldset class="registration-step" data-registration-step="3" hidden>
             <legend><span class="registration-step-number">4</span> Pre-Conference Competitions</legend>
-            <p class="registration-step-desc">Select every competition you would like to take part in. All are free except A03 research paper (Individual ₹2000, Team ₹2500).</p>
+            <p class="registration-step-desc">Select every competition you would like to take part in. All competitions are free. The research paper is separate and has its own fee.</p>
 
             <div class="registration-field" data-section="4. Pre-Conference Competitions" data-label="MEDUSYNAPSE 2027 – Mother Tongue Competitions" data-choice-group="medusynapseCompetitions">
               <span class="choice-title">MEDUSYNAPSE 2027 – Mother Tongue Competitions</span>
@@ -411,9 +411,15 @@
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A01 – Medical AI hackathon"><span>A01 – Medical AI hackathon</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – AI in healthcare essay competition"><span>A02 – AI in healthcare essay competition</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – Healthcare AI ideathon"><span>A02 – Healthcare AI ideathon</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A03 – AI healthcare research paper presentation"><span>A03 – AI healthcare research paper presentation</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A04 – AI-enabled rural healthcare innovation"><span>A04 – AI-enabled rural healthcare innovation</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A05 – Tamil medical chatbot development"><span>A05 – Tamil medical chatbot development</span></label>
+              </div>
+            </div>
+
+            <div class="registration-field" data-section="4. Research Paper" data-label="Research paper presentation" data-choice-group="researchPaper">
+              <span class="choice-title">Research paper (separate from competitions)</span>
+              <div class="checkbox-grid one">
+                <label class="checkbox-line"><input type="checkbox" name="researchPaper" value="AI healthcare research paper presentation"><span>AI healthcare research paper presentation – Individual ₹2000, Team ₹2500</span></label>
               </div>
             </div>
 
@@ -496,8 +502,8 @@
               </select>
             </div>
 
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Research paper theme">
-              <label for="regA03Theme"><span>A03 – Research paper theme</span></label>
+            <div class="registration-field" data-section="5. Topic Selection" data-label="Research paper – Theme">
+              <label for="regA03Theme"><span>Research paper – Theme</span></label>
               <select id="regA03Theme" name="a03ResearchTheme">
                 <option value="">Select research theme</option>
                 <option>01 AI in Clinical Care</option>
@@ -513,8 +519,8 @@
               </select>
             </div>
 
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Research paper sub-topic">
-              <label for="regA03Subtopic"><span>A03 – Research paper sub-topic</span></label>
+            <div class="registration-field" data-section="5. Topic Selection" data-label="Research paper – Sub-topic">
+              <label for="regA03Subtopic"><span>Research paper – Sub-topic</span></label>
               <select id="regA03Subtopic" name="a03ResearchSubtopic">
                 <option value="">Select sub-topic</option>
                 <option>01 · AI-Augmented Clinical Decision Making</option>
@@ -572,8 +578,8 @@
               <small class="field-help">Choose a sub-topic from the theme you selected above (numbered by theme).</small>
             </div>
 
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Submission type">
-              <label for="regA03Type"><span>A03 – Individual or team</span></label>
+            <div class="registration-field" data-section="5. Topic Selection" data-label="Research paper – Submission type">
+              <label for="regA03Type"><span>Research paper – Individual or team</span></label>
               <select id="regA03Type" name="a03SubmissionType">
                 <option value="">Select individual or team</option>
                 <option value="Individual">Individual – ₹2000</option>
@@ -581,8 +587,8 @@
               </select>
               <small class="field-help">Pay this fee only once. If you also upload your paper with the Submit Research Paper form, enter the same UTR number there.</small>
             </div>
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A03 – Title of your research paper">
-              <label for="regA03Title"><span>A03 – Title of your research paper</span></label>
+            <div class="registration-field" data-section="5. Topic Selection" data-label="Research paper – Title">
+              <label for="regA03Title"><span>Research paper – Title</span></label>
               <input id="regA03Title" name="a03PaperTitle" type="text" placeholder="Research paper title">
             </div>
             <div class="registration-field" data-section="5. Topic Selection" data-label="Ideathon / Hackathon / Innovation – brief idea description (A01, A02 Ideathon, A04, A05)">
@@ -869,7 +875,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261229-full"></script>
+  <script src="/js/main.js?v=20261231-paper"></script>
 </body>
 
 </html>

@@ -1860,7 +1860,7 @@ function validateRegistrationField(field) {
 
   // Not attending is only possible with a competition or a workshop
   if (value.startsWith('No') && validator === 'attendance'
-    && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="workshops"]:checked')) {
+    && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="researchPaper"]:checked, input[name="workshops"]:checked')) {
     valid = false;
     errorMessage = 'Choose a competition at the top of the form or a workshop below, or select Yes';
   }
@@ -1925,15 +1925,15 @@ function calculateRegistrationFee() {
   const categoryField = registrationForm.querySelector('.registration-field[data-label="Participant Category"]');
   const category = getRegistrationFieldValue(categoryField);
   
-  // Conference attendance, research paper (A03) and workshops are charged
-  // separately. All other competitions are free.
+  // Conference attendance, research paper and workshops are charged
+  // separately. All competitions are free.
   const attending = document.getElementById('regAttending')?.value || '';
   const categoryFeeInfo = getCategoryFeeInfo(category);
   const conferenceFee = attending.startsWith('Yes') ? categoryFeeInfo.fee : 0;
   let conferenceLabel = 'Conference fee (answer Yes or No above)';
   if (attending) conferenceLabel = conferenceFee ? `Conference fee (${categoryFeeInfo.label})` : 'Conference fee (not attending)';
 
-  const hasPaper = Boolean(registrationForm.querySelector('input[name="icaihCompetitions"][value^="A03"]:checked'));
+  const hasPaper = Boolean(registrationForm.querySelector('input[name="researchPaper"]:checked'));
   const isTeam = (document.getElementById('regA03Type')?.value || '').startsWith('Team');
   const paperFee = hasPaper ? (isTeam ? FEES.paperTeam : FEES.paperIndividual) : 0;
   const paperLabel = hasPaper ? `Research paper fee (${isTeam ? 'Team' : 'Individual'})` : 'Research paper fee';
@@ -3953,27 +3953,29 @@ document.addEventListener('change', function(e) {
     subtopicSelect.value = choices.includes(current) ? current : '';
   };
 
+  const PAPER = 'AI healthcare research paper';
   const groups = [
     { match: 'M05', selects: [[posterSelect, 'Choose your poster topic']] },
     { match: 'A02 – AI', selects: [[essaySelect, 'Choose your essay topic']] },
-    { match: 'A03', selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic'], [typeSelect, 'Individual or team']] }
+    { match: PAPER, selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic'], [typeSelect, 'Individual or team']] }
   ];
 
   const checkedCompetitions = () => Array.from(
-    form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked')
+    form.querySelectorAll('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="researchPaper"]:checked')
   );
 
   /* Dropdown of the competitions that are not chosen yet. When a main title's
      Register button was used, only that title's competitions are listed. */
   const titles = [
     { key: 'medusynapse', name: 'medusynapseCompetitions', label: 'MEDUSYNAPSE 2027 · Mother Tongue' },
-    { key: 'icaih', name: 'icaihCompetitions', label: 'ICAIH 2027 · AI in Healthcare' }
+    { key: 'icaih', name: 'icaihCompetitions', label: 'ICAIH 2027 · AI in Healthcare' },
+    { key: 'paper', name: 'researchPaper', label: 'Research paper (separate from competitions)' }
   ];
   let activeTitle = null;
   const fillPicker = checked => {
     const shown = activeTitle ? [activeTitle] : titles;
-    if (checked.length) pickerLabel.textContent = 'Add another competition (optional)';
-    else pickerLabel.textContent = activeTitle ? `Choose your competition – ${activeTitle.label}` : 'Choose a competition';
+    if (checked.length) pickerLabel.textContent = 'Add another choice (optional)';
+    else pickerLabel.textContent = activeTitle ? `Choose your competition – ${activeTitle.label}` : 'Choose a competition or research paper';
     picker.replaceChildren(new Option('Select competition', ''), ...shown.map(title => {
       const group = document.createElement('optgroup');
       group.label = title.label;
@@ -4058,7 +4060,9 @@ document.addEventListener('change', function(e) {
     if (!form.querySelector('input[name="conferences"][value^="Both"]')?.checked) {
       tick('conferences', isMother ? 'MEDUSYNAPSE' : 'ICAIH');
     }
-    tick(isMother ? 'medusynapseCompetitions' : 'icaihCompetitions', competition);
+    let field = isMother ? 'medusynapseCompetitions' : 'icaihCompetitions';
+    if (competition.startsWith(PAPER)) field = 'researchPaper';
+    tick(field, competition);
     if (theme && themeSelect.value !== theme) {
       themeSelect.value = theme;
       themeSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -4079,7 +4083,7 @@ document.addEventListener('change', function(e) {
   activeTitle = titles.find(title => title.key === params.get('group')) || null;
   fillSubtopics();
   updateSummary();
-  const entry = { m01: 'M01', m05: 'M05', a02: 'A02 – AI', a03: 'A03' }[params.get('entry')];
+  const entry = { m01: 'M01', m05: 'M05', a02: 'A02 – AI', a03: PAPER }[params.get('entry')];
   if (entry) {
     const theme = Array.from(themeSelect.options).find(option => option.value && option.value.slice(0, 2) === params.get('theme'));
     register(entry, theme?.value);
