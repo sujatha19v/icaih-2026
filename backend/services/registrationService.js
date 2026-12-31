@@ -61,8 +61,8 @@ function getFormAnswer(formData, label) {
 function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, formData = null }) {
   const icaihEntries = getFormAnswer(formData, 'ICAIH 2027 – AI in Healthcare Competitions');
   const motherTongueEntries = getFormAnswer(formData, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions');
-  // Older copies of the form sent the paper as competition A03.
-  const hasPaper = Boolean(getFormAnswer(formData, 'Research paper presentation')) || /(^|\| )A03 /.test(icaihEntries);
+  // Older copies of the form sent the paper as a competition. A03 is now a different, free competition.
+  const hasPaper = Boolean(getFormAnswer(formData, 'Research paper presentation')) || icaihEntries.includes('AI healthcare research paper');
   const hasEntries = Boolean(icaihEntries || motherTongueEntries || hasPaper);
   const attendance = getFormAnswer(formData, 'Will you attend the conference?');
   const isAttending = attendance ? attendance.startsWith('Yes') : !hasEntries;
