@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#132a57" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261231-paper" />
+  <link rel="stylesheet" href="/css/style.css?v=20261231-essay" />
 </head>
 
 <body class="registration-page">
@@ -409,7 +409,6 @@
               <span class="choice-title">ICAIH 2027 – AI in Healthcare Competitions</span>
               <div class="checkbox-grid one">
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A01 – Medical AI hackathon"><span>A01 – Medical AI hackathon</span></label>
-                <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – AI in healthcare essay competition"><span>A02 – AI in healthcare essay competition</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A02 – Healthcare AI ideathon"><span>A02 – Healthcare AI ideathon</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A04 – AI-enabled rural healthcare innovation"><span>A04 – AI-enabled rural healthcare innovation</span></label>
                 <label class="checkbox-line"><input type="checkbox" name="icaihCompetitions" value="A05 – Tamil medical chatbot development"><span>A05 – Tamil medical chatbot development</span></label>
@@ -447,8 +446,40 @@
             <p class="registration-step-desc">Fill in only the parts for the competitions you selected.</p>
 
             <div class="registration-subsection">
-              <h4>M01 – Mother Tongue Essay Topic</h4>
-              <p class="field-help">Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mothertongue</p>
+              <h4>M01 – Medical essay in mother tongue</h4>
+              <div class="registration-field" data-section="5. Topic Selection" data-label="M01 – Essay topic">
+                <label for="regM01Topic"><span>M01 – Essay topic</span></label>
+                <select id="regM01Topic" name="m01EssayTopic">
+                  <option value="">Select essay topic</option>
+                  <option>Role of Artificial Intelligence in Medical Education, Medical Science and Healthcare in Mother Tongue</option>
+                  <option>AI – The Future of Healthcare</option>
+                  <option>AI in Early Disease Detection</option>
+                  <option>AI in Cancer Screening and Treatment</option>
+                  <option>AI in Radiology and Medical Imaging</option>
+                  <option>AI in Robotic Surgery</option>
+                  <option>AI in Emergency Medicine and Critical Care</option>
+                  <option>AI in Maternal and Child Healthcare</option>
+                  <option>AI in Mental Healthcare</option>
+                  <option>AI in Drug Discovery and Development</option>
+                  <option>AI in Precision and Personalised Medicine</option>
+                  <option>AI in Medical Education and Research</option>
+                  <option>AI for Rural Healthcare</option>
+                  <option>AI in Public Health and Disease Surveillance</option>
+                  <option>AI in Hospital Administration and Management</option>
+                  <option>AI-enabled Telemedicine</option>
+                  <option>Wearable Technology and AI-based Health Monitoring</option>
+                  <option>AI in Preventive Healthcare</option>
+                  <option>Medical AI – Ethics, Privacy and Patient Safety</option>
+                  <option>AI in Epidemic Prediction and Disaster Management</option>
+                  <option>Human Intelligence versus Artificial Intelligence in Medicine</option>
+                  <option>AI in Geriatric Healthcare</option>
+                  <option>AI in Rehabilitation and Assistive Healthcare</option>
+                  <option>AI in Diabetes and Lifestyle Disease Management</option>
+                  <option>Healthcare AI Startups and Entrepreneurship</option>
+                  <option>Smart Hospitals of the Future – Vision 2050</option>
+                </select>
+              </div>
+
               <div class="registration-field" data-section="5. Topic Selection" data-label="M01 – Language of your essay">
                 <label for="regM01Language"><span>M01 – Language of your essay</span></label>
                 <input id="regM01Language" name="m01Language" type="text" placeholder="e.g. Tamil">
@@ -467,38 +498,6 @@
                 <option>My dream smart and green hospital</option>
                 <option>Healthcare without language barriers</option>
                 <option>From mother tongue to global medical knowledge</option>
-              </select>
-            </div>
-
-            <div class="registration-field" data-section="5. Topic Selection" data-label="A02 – AI in Healthcare essay topic">
-              <label for="regA02Topic"><span>A02 – AI in Healthcare essay topic</span></label>
-              <select id="regA02Topic" name="a02EssayTopic">
-                <option value="">Select essay topic</option>
-                <option>AI – The Future of Healthcare</option>
-                <option>AI in Early Disease Detection</option>
-                <option>AI in Cancer Screening and Treatment</option>
-                <option>AI in Radiology and Medical Imaging</option>
-                <option>AI in Robotic Surgery</option>
-                <option>AI in Emergency Medicine and Critical Care</option>
-                <option>AI in Maternal and Child Healthcare</option>
-                <option>AI in Mental Healthcare</option>
-                <option>AI in Drug Discovery and Development</option>
-                <option>AI in Precision and Personalised Medicine</option>
-                <option>AI in Medical Education and Research</option>
-                <option>AI for Rural Healthcare</option>
-                <option>AI in Public Health and Disease Surveillance</option>
-                <option>AI in Hospital Administration and Management</option>
-                <option>AI-enabled Telemedicine</option>
-                <option>Wearable Technology and AI-based Health Monitoring</option>
-                <option>AI in Preventive Healthcare</option>
-                <option>Medical AI – Ethics, Privacy and Patient Safety</option>
-                <option>AI in Epidemic Prediction and Disaster Management</option>
-                <option>Human Intelligence versus Artificial Intelligence in Medicine</option>
-                <option>AI in Geriatric Healthcare</option>
-                <option>AI in Rehabilitation and Assistive Healthcare</option>
-                <option>AI in Diabetes and Lifestyle Disease Management</option>
-                <option>Healthcare AI Startups and Entrepreneurship</option>
-                <option>Smart Hospitals of the Future – Vision 2050</option>
               </select>
             </div>
 
@@ -875,7 +874,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261231-paper"></script>
+  <script src="/js/main.js?v=20261231-essay"></script>
 </body>
 
 </html>

@@ -3934,7 +3934,7 @@ document.addEventListener('change', function(e) {
   const themeSelect = document.getElementById('regA03Theme');
   const subtopicSelect = document.getElementById('regA03Subtopic');
   const posterSelect = document.getElementById('regM05Topic');
-  const essaySelect = document.getElementById('regA02Topic');
+  const essaySelect = document.getElementById('regM01Topic');
   const typeSelect = document.getElementById('regA03Type');
   const picker = document.getElementById('competitionPicker');
   const pickerLabel = document.getElementById('competitionPickerLabel');
@@ -3956,7 +3956,7 @@ document.addEventListener('change', function(e) {
   const PAPER = 'AI healthcare research paper';
   const groups = [
     { match: 'M05', selects: [[posterSelect, 'Choose your poster topic']] },
-    { match: 'A02 – AI', selects: [[essaySelect, 'Choose your essay topic']] },
+    { match: 'M01', selects: [[essaySelect, 'Choose your essay topic']] },
     { match: PAPER, selects: [[themeSelect, 'Research theme'], [subtopicSelect, 'Choose your sub-topic'], [typeSelect, 'Individual or team']] }
   ];
 
@@ -4083,7 +4083,7 @@ document.addEventListener('change', function(e) {
   activeTitle = titles.find(title => title.key === params.get('group')) || null;
   fillSubtopics();
   updateSummary();
-  const entry = { m01: 'M01', m05: 'M05', a02: 'A02 – AI', a03: PAPER }[params.get('entry')];
+  const entry = { m01: 'M01', m05: 'M05', a02: 'M01', a03: PAPER }[params.get('entry')];
   if (entry) {
     const theme = Array.from(themeSelect.options).find(option => option.value && option.value.slice(0, 2) === params.get('theme'));
     register(entry, theme?.value);
