@@ -48,7 +48,7 @@ function getCategoryRegistrationFee(participantCategory) {
   return FEES.faculty;
 }
 
-// Research paper (A03) fees. All other competitions are free to enter.
+// Research paper fees. The research paper is separate from the competitions, which are free to enter.
 const PAPER_FEES = { individual: 2000, team: 2500 };
 
 function getFormAnswer(formData, label) {
@@ -61,19 +61,22 @@ function getFormAnswer(formData, label) {
 function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, formData = null }) {
   const icaihEntries = getFormAnswer(formData, 'ICAIH 2027 – AI in Healthcare Competitions');
   const motherTongueEntries = getFormAnswer(formData, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions');
-  const hasEntries = Boolean(icaihEntries || motherTongueEntries);
+  // Older copies of the form sent the paper as competition A03.
+  const hasPaper = Boolean(getFormAnswer(formData, 'Research paper presentation')) || /(^|\| )A03 /.test(icaihEntries);
+  const hasEntries = Boolean(icaihEntries || motherTongueEntries || hasPaper);
   const attendance = getFormAnswer(formData, 'Will you attend the conference?');
   const isAttending = attendance ? attendance.startsWith('Yes') : !hasEntries;
   const workshops = Number(workshopCount || 0);
 
   if (!isAttending && !hasEntries && !workshops) {
-    throw { status: 400, message: 'Please choose a competition or workshop, or select that you will attend the conference.' };
+    throw { status: 400, message: 'Please choose a competition, research paper or workshop, or select that you will attend the conference.' };
   }
 
   const conferenceFee = isAttending ? getCategoryRegistrationFee(participantCategory) : 0;
   let paperFee = 0;
-  if (/(^|\| )A03 /.test(icaihEntries)) {
-    paperFee = getFormAnswer(formData, 'A03 – Submission type').startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
+  if (hasPaper) {
+    const paperType = getFormAnswer(formData, 'Research paper – Submission type') || getFormAnswer(formData, 'A03 – Submission type');
+    paperFee = paperType.startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
   }
   const workshopFee = workshops * FEES.workshop;
   const registrationFee = conferenceFee + paperFee;
