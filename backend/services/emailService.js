@@ -15,6 +15,12 @@ const EVENT_INFO = {
   competitionEmail: 'Info@icaih.in'
 };
 
+// Pre-conference competitions: another day and place than the conference.
+const PRE_CONFERENCE_INFO = {
+  date: '20 January 2027',
+  venue: 'Government Medical College and Hospital, Omandurar Government Estate, Chennai'
+};
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -281,13 +287,25 @@ function registrationRows(data) {
     </table>`;
 }
 
-function getEventBlock() {
+function getEventBlock(applicationType) {
+  if (applicationType === 'pre-conference-competition') {
+    return `
+    <div style="margin-top:18px;padding:14px;background:#0b2d6b;color:#ffffff;border-radius:10px;">
+      <p style="margin:4px 0;"><strong>Competition date:</strong> ${escapeHtml(PRE_CONFERENCE_INFO.date)}</p>
+      <p style="margin:4px 0;"><strong>Venue:</strong> ${escapeHtml(PRE_CONFERENCE_INFO.venue)}</p>
+      <p style="margin:4px 0;"><strong>Contact:</strong> ${escapeHtml(EVENT_INFO.email)}</p>
+    </div>`;
+  }
+  const competitionLine = applicationType === 'registration'
+    ? `<p style="margin:12px 0 4px;"><strong>Pre-conference competitions:</strong> ${escapeHtml(PRE_CONFERENCE_INFO.date)}, ${escapeHtml(PRE_CONFERENCE_INFO.venue)}</p>`
+    : '';
   return `
     <div style="margin-top:18px;padding:14px;background:#0b2d6b;color:#ffffff;border-radius:10px;">
       <p style="margin:4px 0;"><strong>Date:</strong> ${escapeHtml(EVENT_INFO.date)}</p>
       <p style="margin:4px 0;"><strong>Time:</strong> ${escapeHtml(EVENT_INFO.time)}</p>
       <p style="margin:4px 0;"><strong>Venue:</strong> ${escapeHtml(EVENT_INFO.venue)}</p>
       <p style="margin:4px 0;"><strong>Contact:</strong> ${escapeHtml(EVENT_INFO.email)}</p>
+      ${competitionLine}
     </div>`;
 }
 
@@ -315,7 +333,7 @@ function buildUserHtml(data) {
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
       </div>` : ''}
       ${data.feeAmount > 0 ? `<p style="margin-top:16px;color:#4a5568;">Your payment will be verified and confirmed by the ICAIH team.</p>` : ''}
-      ${getEventBlock()}
+      ${getEventBlock('registration')}
       <p style="margin-top:18px;">Please keep this Registration ID for conference entry and future communication.</p>
       <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
@@ -343,7 +361,7 @@ function buildAdminHtml(data) {
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
       </div>` : ''}
-      ${getEventBlock()}
+      ${getEventBlock('registration')}
     </div>`;
 }
 
@@ -571,7 +589,7 @@ function buildApplicationUserHtml(data) {
       <div style="background:#fff9e6;padding:16px;border-left:4px solid #ffcf40;margin-top:18px;">
         <p style="margin:0;"><strong>Payment received:</strong> ${formatINR(data.feeAmount || 0)} (UTR: ${escapeHtml(data.utrNumber || '-')}). Your payment will be verified by the ICAIH team.</p>
       </div>` : ''}
-      ${getEventBlock()}
+      ${getEventBlock(data.applicationType)}
       <p style="margin-top:18px;">Our team will review your submission and contact you for the next steps.</p>
       <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
@@ -592,7 +610,7 @@ function buildApplicationAdminHtml(data) {
       <h3 style="margin-top:18px;">Description / Abstract</h3>
       <p style="white-space:pre-line;">${escapeHtml(data.shortDescription || data.abstractText || '-')}</p>
       ${data.expectedImpact ? `<h3 style="margin-top:18px;">${data.applicationType === 'award-nomination' ? 'Award Justification' : 'Expected Impact'}</h3><p style="white-space:pre-line;">${escapeHtml(data.expectedImpact)}</p>` : ''}
-      ${getEventBlock()}
+      ${getEventBlock(data.applicationType)}
     </div>`;
 }
 

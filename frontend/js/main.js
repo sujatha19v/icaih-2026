@@ -183,6 +183,11 @@ const EVENT_INFO = {
   emailHref: 'mailto:Info@icaih.in?subject=ICAIH%202027%20Inquiry&body=Dear%20ICAIH%202027%20Team%2C%0D%0A%0D%0A'
 };
 
+const PRE_CONFERENCE_INFO = {
+  date: '20 January 2027',
+  venue: 'Government Medical College and Hospital, Omandurar Government Estate, Chennai'
+};
+
 const SUCCESS_POPUP_DELAY_MS = 3000;
 const waitForSuccessPopup = () => new Promise(resolve => setTimeout(resolve, SUCCESS_POPUP_DELAY_MS));
 
@@ -1628,6 +1633,15 @@ function openSubmissionSuccessModal(config = {}) {
   if (title) title.textContent = config.title || 'Submission Received Successfully!';
   if (body) body.innerHTML = config.body || 'Thank you. Your form has been received successfully.';
   if (note) note.textContent = config.note || 'Your details have been saved. The ICAIH 2027 team will contact you if further information is required.';
+
+  // Competitions are held on another day and at another place than the conference.
+  const info = config.preConference ? PRE_CONFERENCE_INFO : EVENT_INFO;
+  modal.querySelectorAll('.success-event-info > div').forEach(row => {
+    const label = row.querySelector('span')?.textContent;
+    if (label === 'Date') row.querySelector('strong').textContent = info.date;
+    if (label === 'Venue') row.querySelector('strong').textContent = info.venue;
+    if (label === 'Time') row.hidden = !info.time;
+  });
 
   const rows = Array.isArray(config.details) ? config.details : [];
   if (details) {
@@ -3814,6 +3828,7 @@ async function submitApplicationForm(form) {
         tag: 'Competition Form Submitted',
         title: 'Competition Application Received!',
         body: 'Thank you for applying for the <strong>ICAIH 2027 Pre-Conference Competition</strong>. Your form has been submitted successfully.',
+        preConference: true,
         categoryLabel: 'Competition Category',
         categoryValue: submittedData.competitionCategory || submittedData.submissionTitle,
         note: 'Your competition application has been saved. The competition coordinator will review the submission and contact you if further information is required.'
