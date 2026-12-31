@@ -9489,44 +9489,6 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
   .hero-title-frame { margin-inline: -26px; padding: 24px 10px 22px; border-width: 2px; border-radius: 14px; box-shadow: 0 0 0 4px rgba(255, 207, 64, .14), 0 0 28px rgba(255, 207, 64, .28); }
 }
 
-/* First page in pastel colours (peach, lavender, mint, butter) with dark text */
-.hero-poster { background: linear-gradient(120deg, #ffe8dc 0%, #f9e6f3 36%, #f1e7fa 58%, #fdf3da 82%, #e2f6e6 100%); color: #2b2450; }
-.hero-poster-bg { display: none; }
-.hero-host-strip p { color: #4a4370; font-weight: 500; }
-.hero-presents { color: #6b3fa0; }
-.hero-title-frame { background: rgba(255, 255, 255, .78); border-color: #e6b84a; box-shadow: 0 0 0 6px rgba(255, 224, 150, .55), 0 16px 40px rgba(120, 90, 160, .16); }
-.hero-poster-title { background: none; -webkit-text-fill-color: #4a2a86; color: #4a2a86; text-shadow: none; }
-.hero-poster-title span { -webkit-text-fill-color: #b0741a; opacity: 1; }
-.hero-poster-column h2 { color: #2b2450; }
-.hero-poster-tagline { color: #5a5380; }
-.hero-poster-divider { background: linear-gradient(to bottom, transparent, #d9a63a, transparent); }
-.hero-poster-ribbon { background: #ffe9a9; }
-.hero-poster-card, .hero-countdown-card { border: 1px solid rgba(120, 100, 170, .22); box-shadow: 0 10px 26px rgba(120, 90, 160, .1); }
-.hero-venue-card { background: #d8f3e7; }
-.hero-countdown-card { background: #e9e0fb; }
-.hero-card-heading { color: #0d6b57; }
-.hero-card-row { color: #2b2450; }
-.hero-poster-card p { color: #3f4a5e; }
-.hero-card-divider { color: #0d6b57; }
-.hero-card-links a, .hero-card-links a:hover { color: #0d6b57; }
-.hero-core-ring { border-color: rgba(107, 63, 160, .35); }
-.hero-core-center { color: #6b3fa0; }
-.hero-node, .hero-live-dot { background: #e08a5b; box-shadow: none; }
-.hero-countdown-label { color: #4a4370; }
-.hero-countdown-timer strong { color: #4a2a86; }
-.hero-countdown-timer span, .hero-theme-strip span { color: #5a5380; }
-.hero-poster-register p { color: #2b2450; }
-.hero-poster-btn, .hero-poster-btn:hover { background: #6b3fa0; color: #fff; box-shadow: 0 10px 22px rgba(107, 63, 160, .25); }
-.hero-poster-btn:hover { background: #57318a; }
-.hero-poster-bottom { border-color: rgba(120, 100, 170, .25); }
-.hero-poster-bottom span { color: #4a4370; }
-.hero-poster-bottom .hero-bottom-divider { color: #b0741a; }
-.top-announcement-bar { background: #ffdfd0; border-color: #f5c8b4; box-shadow: none; }
-.top-announcement-bar::before { background: linear-gradient(90deg, #ffdfd0, rgba(255, 223, 208, 0)); }
-.top-announcement-bar::after { background: linear-gradient(270deg, #ffdfd0, rgba(255, 223, 208, 0)); }
-.top-announcement-content span { color: #3a2a5c; text-shadow: none; }
-.top-announcement-content .dot { color: #c0562a; }
-
 /* Square IATRAI logo in the menu */
 .navbar .brand img { width: 68px !important; height: 68px !important; padding: 5px !important; border-radius: 8px !important; object-fit: contain; }
 @media (max-width: 1180px) { .navbar .brand img { width: 58px !important; height: 58px !important; padding: 4px !important; border-radius: 7px !important; } }
@@ -9663,17 +9625,6 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 .section-head p.rp-last-date { display: table; margin: 18px auto 0; padding: 12px 28px; border-radius: 10px; background: #e0b04a; color: #0b2f2e; font-size: 1.35rem; font-weight: 800; line-height: 1.35; }
 @media (max-width: 480px) { .section-head p.rp-last-date { padding: 11px 18px; font-size: 1.15rem; } }
 
-/* First page: soft mint to cream pastel background */
-.hero-poster { background: linear-gradient(180deg, #d9f1ea 0%, #e9f7f1 45%, #fdf6e3 100%); }
-.hero-venue-card { background: #fff3d6; border-color: #ecc980; }
-.hero-countdown-card { background: #e8defa; border-color: #c3adec; }
-.hero-poster-ribbon { background: #ffdccb; }
-.top-announcement-bar { background: #fff0c9; border-color: #eed592; }
-.top-announcement-bar::before { background: linear-gradient(90deg, #fff0c9, rgba(255, 240, 201, 0)); }
-.top-announcement-bar::after { background: linear-gradient(270deg, #fff0c9, rgba(255, 240, 201, 0)); }
-.hero-poster-card .hero-countdown-until { margin: 14px 0 12px; color: #3a2468; font-size: .92rem; line-height: 1.45; text-align: center; }
-.hero-countdown-until strong { color: #3a2468; font-size: inherit; }
-
 /* Pre-conference heading with three names: one line on computers */
 #competitions .section-head:has(.pc-title) { max-width: 1180px; }
 #competitions .pc-title { max-width: none; font-size: clamp(1.45rem, 3.05vw, 2.4rem); line-height: 1.3; }
@@ -9759,3 +9710,20 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 .success-pass { display: grid; justify-items: center; gap: 6px; margin: 14px auto; padding: 16px; max-width: 320px; border: 2px solid #0d4745; border-radius: 12px; background: #fff; color: #0d4745; text-align: center; }
 .success-pass[hidden] { display: none; }
 .success-pass strong { font-size: 1.1rem; } .success-pass b { font-size: 1.15rem; } .success-pass span { color: #33474f; font-size: .9rem; line-height: 1.45; }
+
+/* First page in dark blue: bright, easy to read boxes */
+.hero-venue-card, .hero-countdown-card { background: rgba(6, 20, 58, .62); border: 2px solid rgba(255, 207, 64, .55); }
+.hero-card-heading { color: #ffd84d; font-size: 1.1rem; }
+.hero-dates li, .hero-countdown-timer div { background: #fff; }
+.hero-date-chip.is-main { background: #173f8f; }
+.hero-dates strong { color: #0b1f4d; }
+.hero-countdown-label { color: #fff; }
+.hero-countdown-timer div strong { color: #123a86 !important; }
+.hero-countdown-timer span { color: #33446b; }
+.hero-poster-card .hero-countdown-until { margin: 14px 0 12px; color: #e6ecfb; font-size: .92rem; line-height: 1.45; text-align: center; }
+.hero-countdown-until strong { color: #ffd84d; font-size: inherit; }
+.hero-theme-strip span { color: #cfdaf5; }
+.hero-core-ring { border-color: rgba(255, 216, 77, .45); }
+.hero-core-center { background: #ffd84d; color: #0b1f4d; }
+.hero-core-center span, .hero-core-center small { color: #0b1f4d; }
+.hero-node, .hero-live-dot { background: #ffd84d; }
