@@ -380,7 +380,7 @@ const SPONSOR_FEES = ALL_PAYMENT_TIERS.reduce((fees, pkg) => {
 }, {});
 let sponsorFormMode = 'sponsor';
 
-// Sponsorship and stall amounts are not listed on cards or in dropdowns; the payment step still shows them.
+// Sponsorship amounts are not listed on cards or in dropdowns; the payment step still shows them.
 
 function renderSponsorPackages() {
   const grid = document.getElementById('sponsorPackagesGrid');
@@ -435,7 +435,7 @@ function renderStallPackages() {
     <article class="feature-panel reveal sponsor-package-card stall-package-card" style="--sponsor-accent:${pkg.accent};">
       <div class="sponsor-card-head">
         <span class="sponsor-card-icon" aria-hidden="true" title="${pkg.title}">${pkg.icon}</span>
-        <div><h3>${pkg.title}</h3></div>
+        <div><h3>${pkg.title}</h3><p class="sponsor-card-amount">${formatSponsorFee(pkg.amount)}</p></div>
       </div>
       <ul class="sponsor-benefit-list">${pkg.benefits.map(benefit => `<li>${benefit}</li>`).join('')}</ul>
       <button class="btn secondary sponsor-card-action" type="button" data-stall-tier="${pkg.title}">Book This Stall</button>
@@ -1088,7 +1088,7 @@ function populateExhibitorPackageOptions(selectedTier = '') {
   if (!select) return;
 
   select.innerHTML = '<option value="" aria-label="Choose a stall package"></option>' + STALL_PACKAGES
-    .map(pkg => `<option value="${pkg.title}">${pkg.title}</option>`)
+    .map(pkg => `<option value="${pkg.title}">${pkg.title} – ${formatSponsorFee(pkg.amount)}</option>`)
     .join('');
 
   if (selectedTier && STALL_PACKAGES.some(pkg => pkg.title === selectedTier)) {
