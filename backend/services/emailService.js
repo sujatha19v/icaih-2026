@@ -935,7 +935,29 @@ async function sendSmtpTestEmail(toEmail) {
   return result;
 }
 
+async function sendEntryEmails(data) {
+  if (!emailConfigured()) throw new Error('Email is not configured.');
+  const sender = getBrevoSender();
+  const from = `${sender.name} <${sender.email}>`;
+  const wrap = body => `<div style="font-family:Arial,sans-serif;color:#12213f;line-height:1.6;max-width:680px;margin:auto;padding:20px;">
+      <h1 style="color:#0a2a5a;font-size:22px;text-align:center;">ICAIH 2027 • MEDUSYNAPSE 2027</h1>${body}</div>`;
+  const details = `<p><strong>Registration ID:</strong> ${escapeHtml(data.refId)}<br><strong>Competition:</strong> ${escapeHtml(data.competition)}<br><strong>File:</strong> ${escapeHtml(data.fileName)} (${escapeHtml(data.sizeMb)} MB)</p>`;
+  return sendEmailMessages([
+    { type: 'entry-user', message: {
+      from, to: data.email, replyTo: 'Info@icaih.in',
+      subject: `ICAIH 2027 ${data.competition} Received – ${data.refId}`,
+      html: wrap(`<p>Dear ${escapeHtml(data.name)},</p><p>We have received your file.</p>${details}<p>You can upload again until 15 January 2027. A new file replaces the old one.</p><p>Regards,<br><strong>ICAIH 2027 Team</strong></p>`)
+    } },
+    { type: 'entry-admin', message: {
+      from, to: getAdminEmail(), replyTo: data.email,
+      subject: `New ${data.competition} file – ${data.refId}`,
+      html: wrap(`<p>${escapeHtml(data.name)} (${escapeHtml(data.email)}) has uploaded a competition file.</p>${details}<p><a href="${escapeHtml(data.downloadUrl)}">Download the PDF</a></p><p>Anyone with this link can open the file, so please share it only with the judges. If the participant uploads again, you will get a new email and this link will stop working.</p>`)
+    } }
+  ]);
+}
+
 module.exports = {
+  sendEntryEmails,
   sendRegistrationEmails,
   sendSponsorEmails,
   sendApplicationEmails,

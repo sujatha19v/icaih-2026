@@ -2140,7 +2140,73 @@ async function submitRegistrationWizard(event) {
   });
 }
 
+const ENTRY_MAX_BYTES = 15 * 1024 * 1024;
+
+function entryFileProblem(file) {
+  if (!file) return 'Please choose your PDF file.';
+  if (!/\.pdf$/i.test(file.name)) return 'Please choose a PDF file.';
+  if (file.size > ENTRY_MAX_BYTES) return 'The file is larger than 15 MB. Please choose a smaller PDF.';
+  return '';
+}
+
+async function uploadEntryFile({ entryType, registrationId, email, file }) {
+  const data = new FormData();
+  data.append('entryType', entryType);
+  data.append('registrationId', registrationId);
+  data.append('email', email);
+  data.append('entryFile', file);
+  const response = await fetch(`${API_BASE}/api/entries`, { method: 'POST', body: data });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.message || 'The file could not be uploaded.');
+  return result;
+}
+
+// Essay and poster files chosen in the Topics step, for the selected competitions only.
+function chosenEntryFiles() {
+  return Array.from(document.querySelectorAll('[data-entry-file]'))
+    .filter(input => input.files?.[0] && !input.closest('[data-topic-for]')?.hidden)
+    .map(input => ({ entryType: input.dataset.entryFile, file: input.files[0] }));
+}
+
+function initEntryUpload() {
+  document.querySelectorAll('[data-entry-file]').forEach(input => input.addEventListener('change', () => {
+    const problem = input.files?.[0] ? entryFileProblem(input.files[0]) : '';
+    const help = input.parentElement.querySelector('.entry-file-error') || input.insertAdjacentElement('afterend', document.createElement('small'));
+    help.className = 'entry-file-error';
+    help.setAttribute('role', 'alert');
+    help.textContent = problem;
+    if (problem) input.value = '';
+  }));
+
+  const form = document.getElementById('entryUploadForm');
+  if (!form) return;
+  const message = document.getElementById('entryUploadMessage');
+  const show = (text, state = '') => { message.textContent = text; message.dataset.state = state; };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const { entryType, registrationId, email, entryFile } = form.elements;
+    const file = entryFile.files[0];
+    if (!entryType.value || !registrationId.value.trim() || !email.value.trim()) return show('Please fill in all the boxes.', 'error');
+    const problem = entryFileProblem(file);
+    if (problem) return show(problem, 'error');
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    show('Uploading… please wait.');
+    try {
+      const result = await uploadEntryFile({ entryType: entryType.value, registrationId: registrationId.value.trim(), email: email.value.trim(), file });
+      form.reset();
+      show(`${result.message} We have saved it as ${result.fileName}.`, 'ok');
+    } catch (error) {
+      show(error instanceof TypeError ? 'Could not connect. Please check your internet and try again.' : error.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+initEntryUpload();
+
 async function doSubmitRegistration() {
+  const entryFiles = chosenEntryFiles();
   const payload = buildRegistrationPayload(registrationForm);
   
   // Add UTR if payment popup was used
@@ -2190,12 +2256,27 @@ async function doSubmitRegistration() {
       utrNumber: payload.utrNumber || ''
     };
 
+    let uploadNote = '';
+    if (entryFiles.length && result?.id) {
+      showMessage('registrationMessage', 'Registration received. Uploading your file…', 'ok');
+      const failed = [];
+      for (const entry of entryFiles) {
+        try {
+          await uploadEntryFile({ ...entry, registrationId: result.id, email: payload.email });
+        } catch (_) {
+          failed.push(entry.entryType);
+        }
+      }
+      uploadNote = failed.length
+        ? ` Your ${failed.join(' and ')} file was not uploaded. Please upload it again below in “Upload your essay or poster” with your Registration ID ${result.id}.`
+        : ' Your file is uploaded.';
+    }
+
     showMessage('registrationMessage', 'Registration received. Opening confirmation in 3 seconds…', 'ok');
     await waitForSuccessPopup();
     openSuccessModal(modalData, refId, result.emailStatus);
-    showMessage('registrationMessage', result.message || 'Registration submitted successfully.', 'ok');
-
     resetRegistrationFormState(registrationForm);
+    showMessage('registrationMessage', (result.message || 'Registration submitted successfully.') + uploadNote, 'ok');
   } catch (error) {
     showMessage('registrationMessage', error.message || 'Unable to submit. Please try again.', 'error');
   } finally {
@@ -4128,6 +4209,12 @@ document.addEventListener('change', function(e) {
   if (entry) {
     const theme = Array.from(themeSelect.options).find(option => option.value && option.value.slice(0, 2) === params.get('theme'));
     register(entry, theme?.value);
+  }
+  const uploadType = params.get('upload');
+  const uploadForm = document.getElementById('entryUploadForm');
+  if (uploadForm && ['M01', 'M05'].includes(uploadType)) {
+    uploadForm.elements.entryType.value = uploadType;
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('upload-entry').scrollIntoView({ block: 'center' }), 150));
   }
   if (window.location.search) history.replaceState(null, '', window.location.pathname);
 })();

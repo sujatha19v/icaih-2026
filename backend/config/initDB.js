@@ -149,6 +149,22 @@ async function initDB() {
     `);
 
 
+    // ── competition_entries (essay and poster PDFs) ──────────────────
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS competition_entries (
+        id              INT AUTO_INCREMENT PRIMARY KEY,
+        ref_id          VARCHAR(40) NOT NULL,
+        entry_type      VARCHAR(10) NOT NULL,
+        file_name       VARCHAR(120) NOT NULL,
+        original_name   VARCHAR(255),
+        file_size       INT NOT NULL,
+        file_data       LONGBLOB NOT NULL,
+        download_token  CHAR(64) NOT NULL UNIQUE,
+        created_at      DATETIME,
+        UNIQUE KEY uniq_entry (ref_id, entry_type)
+      )
+    `);
+
     const applicationColumns = [
       ['ref_id', 'VARCHAR(40) UNIQUE'],
       ['application_type', 'VARCHAR(60) NOT NULL'],

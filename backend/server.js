@@ -9,6 +9,7 @@ const sponsorRoutes = require('./routes/sponsorRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const otpRoutes = require('./routes/otpRoutes');
+const entryRoutes = require('./routes/entryRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -28,6 +29,7 @@ app.use('/api/sponsor-inquiry', sponsorRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/otp', otpRoutes);
+app.use('/api/entries', entryRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, message: 'ICAIH 2027 API is running.', feeRules: 'separate-fees' });
