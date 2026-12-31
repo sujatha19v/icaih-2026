@@ -46,7 +46,8 @@ const RegistrationModel = {
     paymentStatus,
     paymentMethod,
     utrNumber,
-    formData
+    formData,
+    passToken
   }) {
     const conn = await pool.getConnection();
 
@@ -56,8 +57,8 @@ const RegistrationModel = {
 
       await conn.query(
         `INSERT INTO registrations
-         (ref_id, name, email, phone, organization, role, category, fee_amount, discount_percent, bulk_offer, student_count, workshop_count, registration_fee, workshop_fee, payment_confirmed, payment_status, payment_method, utr_number, form_data, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
+         (ref_id, name, email, phone, organization, role, category, fee_amount, discount_percent, bulk_offer, student_count, workshop_count, registration_fee, workshop_fee, payment_confirmed, payment_status, payment_method, utr_number, form_data, pass_token, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 330 MINUTE))`,
         [
           refId,
           name,
@@ -79,7 +80,8 @@ const RegistrationModel = {
           utrNumber || null,
           formData
             ? (typeof formData === 'string' ? formData : JSON.stringify(formData))
-            : null
+            : null,
+          passToken || null
         ]
       );
 
@@ -95,7 +97,8 @@ const RegistrationModel = {
 
   async findAll() {
     const [rows] = await pool.query('SELECT * FROM registrations ORDER BY created_at DESC');
-    return rows;
+    // The pass code is secret: it must never leave through the list.
+    return rows.map(({ pass_token, ...row }) => row);
   }
 };
 

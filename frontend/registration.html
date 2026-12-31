@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0d4745" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261231-up" />
+  <link rel="stylesheet" href="/css/style.css?v=20261231-pass" />
 </head>
 
 <body class="registration-page">
@@ -868,6 +868,12 @@
       <h2 id="successTitle">Welcome to ICAIH 2027!</h2>
       <p class="success-body">Thank you for registering for the <strong>International Conference on Artificial
           Intelligence in Healthcare</strong>. Your submission has been received successfully.</p>
+      <div class="success-pass" id="successPass" hidden>
+        <strong>Your Entry Pass</strong>
+        <img id="successPassQr" width="190" height="190" alt="Entry pass QR code">
+        <b id="successPassId"></b>
+        <span>Show this QR code at the entrance. It is also in your email, so please save it.</span>
+      </div>
       <div class="success-details" id="successDetails">
         <!-- filled dynamically -->
       </div>
@@ -972,7 +978,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261231-up"></script>
+  <script src="/js/main.js?v=20261231-pass"></script>
 </body>
 
 </html>

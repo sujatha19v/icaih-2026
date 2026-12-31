@@ -9754,3 +9754,8 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 .entry-upload-message[data-state="error"] { color: #b42318; } .entry-upload-message[data-state="ok"] { color: #0b6b57; }
 @media (max-width: 720px) { .entry-upload-grid { grid-template-columns: 1fr; } .entry-upload { padding: 20px 16px; } }
 .topic-guide-grid section:nth-last-child(2) { grid-column: 1 / -1; }
+
+/* Entry pass in the confirmation box */
+.success-pass { display: grid; justify-items: center; gap: 6px; margin: 14px auto; padding: 16px; max-width: 320px; border: 2px solid #0d4745; border-radius: 12px; background: #fff; color: #0d4745; text-align: center; }
+.success-pass[hidden] { display: none; }
+.success-pass strong { font-size: 1.1rem; } .success-pass b { font-size: 1.15rem; } .success-pass span { color: #33474f; font-size: .9rem; line-height: 1.45; }

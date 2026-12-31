@@ -1,4 +1,5 @@
 const pool = require('../config/db');
+const PassService = require('../services/passService');
 
 async function initDB() {
   const conn = await pool.getConnection();
@@ -149,6 +150,17 @@ async function initDB() {
     `);
 
 
+    // ── pass_entries (one row for each person and day at the entrance) ─
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS pass_entries (
+        id          INT AUTO_INCREMENT PRIMARY KEY,
+        ref_id      VARCHAR(40) NOT NULL,
+        entry_date  DATE NOT NULL,
+        entered_at  DATETIME NOT NULL,
+        UNIQUE KEY uniq_day (ref_id, entry_date)
+      )
+    `);
+
     // ── competition_entries (essay and poster PDFs) ──────────────────
     await conn.query(`
       CREATE TABLE IF NOT EXISTS competition_entries (
@@ -233,6 +245,7 @@ async function initDB() {
       ['payment_method', 'VARCHAR(80)'],
       ['utr_number', 'VARCHAR(20)'],
       ['form_data', 'LONGTEXT'],
+      ['pass_token', 'CHAR(24) UNIQUE'],
     ];
 
     for (const [column, definition] of registrationColumns) {
@@ -241,6 +254,12 @@ async function initDB() {
       if (existing.length === 0) {
         await conn.query(`ALTER TABLE registrations ADD COLUMN ${column} ${definition}`);
       }
+    }
+
+    // Earlier registrations also get a pass code.
+    const [withoutPass] = await conn.query('SELECT id FROM registrations WHERE pass_token IS NULL');
+    for (const row of withoutPass) {
+      await conn.query('UPDATE registrations SET pass_token = ? WHERE id = ? AND pass_token IS NULL', [PassService.newToken(), row.id]);
     }
 
 

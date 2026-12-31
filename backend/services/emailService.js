@@ -321,6 +321,14 @@ function buildUserHtml(data) {
       <p>Dear ${escapeHtml(data.name)},</p>
       <p>Thank you for registering for <strong>ICAIH 2027 • MEDUSYNAPSE 2027</strong>.</p>
       <p>Your Registration ID is <strong>${escapeHtml(data.refId)}</strong>.</p>
+      ${data.passQrUrl ? `
+      <div style="margin:18px 0;padding:18px;border:2px solid #0d4745;border-radius:12px;text-align:center;">
+        <p style="margin:0 0 4px;font-size:18px;font-weight:700;color:#0d4745;">Your Entry Pass</p>
+        <p style="margin:0 0 10px;">Show this QR code at the entrance.</p>
+        <img src="${escapeHtml(data.passQrUrl)}" width="220" height="220" alt="Entry pass QR code for ${escapeHtml(data.refId)}">
+        <p style="margin:8px 0 0;font-size:18px;"><strong>${escapeHtml(data.refId)}</strong><br>${escapeHtml(data.name)}</p>
+        <p style="margin:8px 0 0;font-size:13px;color:#4a5568;">If you cannot see the QR code, open the attached picture. Do not share it with others.</p>
+      </div>` : ''}
       ${registrationRows(data)}
       ${data.feeAmount > 0 ? `
       <div style="margin-top:20px;padding:16px;background:#f8fbff;border:1px solid #b9cbe4;border-radius:10px;">
@@ -334,7 +342,7 @@ function buildUserHtml(data) {
       </div>` : ''}
       ${data.feeAmount > 0 ? `<p style="margin-top:16px;color:#4a5568;">Your payment will be verified and confirmed by the ICAIH team.</p>` : ''}
       ${getEventBlock('registration')}
-      <p style="margin-top:18px;">Please keep this Registration ID for conference entry and future communication.</p>
+      <p style="margin-top:18px;">Please keep this email. You need the QR code or your Registration ID at the entrance.</p>
       <p>Regards,<br><strong>ICAIH 2027 Team</strong></p>
     </div>`;
 }
@@ -378,7 +386,8 @@ function createMailOptions(data) {
         to: data.email,
         replyTo: 'Info@icaih.in',
         subject: `ICAIH 2027 Registration Successful – ${data.refId}`,
-        html: buildUserHtml(data)
+        html: buildUserHtml(data),
+        ...(data.passQr ? { attachments: [{ filename: `Entry_Pass_${data.refId}.png`, content: data.passQr }] } : {})
       }
     },
     {

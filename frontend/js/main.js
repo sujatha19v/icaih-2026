@@ -1568,6 +1568,15 @@ function openSuccessModal(formData, refId, emailStatus) {
     `).join('');
   }
 
+  const passBox = document.getElementById('successPass');
+  if (passBox) {
+    passBox.hidden = !formData.passQrUrl;
+    if (formData.passQrUrl) {
+      document.getElementById('successPassQr').src = formData.passQrUrl;
+      document.getElementById('successPassId').textContent = refId;
+    }
+  }
+
   const noteEl = document.getElementById('successEmailStatus');
 
   if (noteEl) {
@@ -2253,7 +2262,8 @@ async function doSubmitRegistration() {
       category: 'ICAIH 2027 & MEDUSYNAPSE 2027',
       feeAmount: String(result.feeAmount || payload.feeAmount || 0),
       paymentStatus: result.paymentStatus || 'pending',
-      utrNumber: payload.utrNumber || ''
+      utrNumber: payload.utrNumber || '',
+      passQrUrl: result.passQrUrl || ''
     };
 
     let uploadNote = '';

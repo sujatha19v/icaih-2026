@@ -2,6 +2,7 @@ const RegistrationModel = require('../models/registrationModel');
 const SubmissionLookupModel = require('../models/submissionLookupModel');
 const { sendRegistrationEmails } = require('./emailService');
 const OtpService = require('./otpService');
+const PassService = require('./passService');
 
 function isEmail(val) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
@@ -306,10 +307,13 @@ const RegistrationService = {
         : null
     };
 
-    const { refId } = await RegistrationModel.create(registrationData);
+    const passToken = PassService.newToken();
+    const { refId } = await RegistrationModel.create({ ...registrationData, passToken });
     
     // Send email in background - don't fail the request if email fails
-    sendRegistrationEmails({ ...registrationData, refId }).catch(err => {
+    PassService.qrPng(refId, passToken).catch(() => null).then(passQr =>
+      sendRegistrationEmails({ ...registrationData, refId, passQr, passQrUrl: PassService.qrUrl(passToken) })
+    ).catch(err => {
       console.error('Registration email failed (data saved):', err);
     });
 
@@ -318,6 +322,7 @@ const RegistrationService = {
         ? `Registration submitted successfully. Amount payable: ${formatINR(payment.totalFee)}. Payment is pending.`
         : 'Registration submitted successfully.',
       id: refId,
+      passQrUrl: PassService.qrUrl(passToken),
       feeAmount: payment.feeAmount,
       paymentStatus,
       emailStatus: 'Email being sent to Info@icaih.in'
