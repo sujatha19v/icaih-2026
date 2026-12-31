@@ -1674,7 +1674,7 @@ function openCompetitionClosedModal() {
     tag: 'Research paper submission is closed.',
     title: 'Research paper submission is closed.',
     body: `
-      <p>Research paper submission for ICAIH 2027 closed on 15 January 2027. Other competitions and conference registration are still open.</p>
+      <p>Research paper submission for ICAIH 2027 closed on 10 January 2027. Other competitions and conference registration are still open.</p>
       <p>Thank you for your interest and support.</p>
     `,
     details: [],
@@ -2777,7 +2777,7 @@ const APPLICATION_CATEGORY_OPTIONS = {
 
 const APPLICATION_LABELS = {
   'pre-conference-competition': 'Pre-Conference Competitions Application Form',
-  'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 15 January 2027)',
+  'research-paper': 'Research Paper Submission Form — Individual ₹2000 | Team ₹2500 (Deadline: 10 January 2027)',
   'award-nomination': 'ICAIH 2027 International Awards Nomination Form'
 };
 
@@ -3692,7 +3692,7 @@ syncPreConferenceSubmissionTitle();
 updateApplicationFileMailLinks();
 
 // Deadline for research paper submissions only; competitions and awards stay open (end of day, Asia/Kolkata)
-const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-15T23:59:59+05:30');
+const APPLICATION_SUBMISSION_DEADLINE = new Date('2027-01-10T23:59:59+05:30');
 
 document.getElementById('applicationForm')?.addEventListener('submit', async e => {
   e.preventDefault();
@@ -3984,7 +3984,7 @@ document.addEventListener('change', function(e) {
   const titles = [
     { key: 'medusynapse', name: 'medusynapseCompetitions', label: 'MEDUSYNAPSE 2027 · Mother Tongue' },
     { key: 'icaih', name: 'icaihCompetitions', label: 'ICAIH 2027 · AI in Healthcare' },
-    { key: 'paper', name: 'researchPaper', label: 'Research paper (separate from competitions)' }
+    { key: 'paper', name: 'researchPaper', label: 'Research paper (optional, separate from competitions)' }
   ];
   let activeTitle = null;
   const fillPicker = checked => {
