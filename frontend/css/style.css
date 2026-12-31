@@ -9526,3 +9526,7 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .top-announcement-bar::after { background: linear-gradient(270deg, #ffdfd0, rgba(255, 223, 208, 0)); }
 .top-announcement-content span { color: #3a2a5c; text-shadow: none; }
 .top-announcement-content .dot { color: #c0562a; }
+
+/* Square IATRAI logo in the menu */
+.navbar .brand img { width: 68px !important; height: 68px !important; padding: 5px !important; border-radius: 8px !important; object-fit: contain; }
+@media (max-width: 1180px) { .navbar .brand img { width: 58px !important; height: 58px !important; padding: 4px !important; border-radius: 7px !important; } }
