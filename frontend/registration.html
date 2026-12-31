@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0d4745" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261231-ws" />
+  <link rel="stylesheet" href="/css/style.css?v=20261231-cg" />
 </head>
 
 <body class="registration-page">
@@ -450,6 +450,37 @@
             <legend><span class="registration-step-number">5</span> Topic Selection</legend>
             <p class="registration-step-desc" id="topicStepNote">You have not selected any competition or research paper, so there is nothing to fill in here. Click Next to continue.</p>
 
+            <template id="guide-M01">
+              <details class="topic-guide" open>
+                <summary>M01 Guidelines: Reimagining Healthcare with AI</summary>
+                <div class="topic-guide-body">
+                  <p>Step beyond the textbook and explore how Artificial Intelligence is reshaping clinical practice, diagnostics and patient care. This essay competition invites medical and engineering students to critically examine where medicine and technology meet: not just what AI can do, but how it should be used ethically, safely and effectively in real healthcare settings.</p>
+                  <div class="topic-guide-grid">
+                    <section><h5>Who can take part</h5><ul><li><strong>Open to:</strong> Undergraduate and postgraduate medical (MBBS, MD/MS) and engineering students</li><li><strong>Participation:</strong> Individual entries only</li></ul></section>
+                    <section><h5>How to prepare your essay</h5><ul><li><strong>Medical students:</strong> Focus on clinical workflows, patient safety, diagnostic limitations, bioethics and real-world feasibility rather than deep mathematical derivations</li><li><strong>Engineering students:</strong> Connect your technical concepts (e.g. neural networks, NLP, computer vision) to real clinical problems, data privacy and ease of use for clinicians</li><li><strong>Structure:</strong> A compelling title; an introduction framing the healthcare challenge; a body backed by current evidence and literature; a balanced discussion of limitations and ethics (e.g. bias, explainability, regulatory hurdles); and a forward-looking conclusion</li></ul></section>
+                    <section><h5>Originality and AI policy</h5><p>Your essay must be your own original analytical work. Submissions will be screened for plagiarism and unedited AI-generated text. Excessive reliance on generative AI to write the essay will lead to disqualification.</p></section>
+                    <section><h5>Format</h5><ul><li><strong>Word count:</strong> 1,200 – 1,500 words, excluding title and references</li><li><strong>File:</strong> PDF only</li><li><strong>Text:</strong> Times New Roman or Arial, size 12, 1.5 line spacing, 1-inch margins</li><li><strong>References:</strong> Vancouver or APA style, with at least 5–8 credible peer-reviewed references</li><li><strong>Blind review:</strong> Do <strong>not</strong> put your name, college or contact details inside the essay</li><li><strong>File name:</strong> Use your registration ID, e.g. MED_Essay_REG1234.pdf</li></ul></section>
+                    <section><h5>Judging criteria</h5><table><thead><tr><th scope="col">Criterion</th><th scope="col">Marks</th></tr></thead><tbody><tr><td>Relevance to the theme and originality of perspective</td><td>30%</td></tr><tr><td>Interdisciplinary insight (clinical and technical balance)</td><td>25%</td></tr><tr><td>Evidence, literature support and critical analysis</td><td>25%</td></tr><tr><td>Clarity, structure and writing quality</td><td>20%</td></tr></tbody></table></section>
+                  </div>
+                </div>
+              </details>
+            </template>
+            <template id="guide-M05">
+              <details class="topic-guide" open>
+                <summary>M05 Guidelines: AI in Action – Concepts, Frameworks &amp; Case Studies</summary>
+                <div class="topic-guide-body">
+                  <p>Turn complex ideas into clear, high-impact visual storytelling. Conceptualize, design or showcase an AI-driven solution, analytical framework or literature-backed review addressing modern challenges in medicine and healthcare. Your poster should communicate the problem, approach and impact at a glance.</p>
+                  <div class="topic-guide-grid">
+                    <section><h5>Who can take part</h5><ul><li><strong>Open to:</strong> Undergraduate and postgraduate medical and engineering students</li><li><strong>Participation:</strong> Individual, or a team of 2–3 students. Teams combining medical and engineering students are strongly encouraged</li></ul></section>
+                    <section><h5>Recommended sections</h5><ol><li><strong>Title banner:</strong> Clear title, authors and institutional affiliations</li><li><strong>Background / problem statement:</strong> Define the clinical or healthcare gap clearly</li><li><strong>Methodology / proposed AI architecture:</strong> Simple flowcharts or block diagrams showing data inputs, AI model logic and clinical workflow integration</li><li><strong>Results / expected impact / key insights:</strong> Data, validation metrics, prototype outputs or review findings shown visually (charts, tables, infographics)</li><li><strong>Challenges and ethics:</strong> Constraints such as data bias, interpretability or regulatory compliance</li><li><strong>Conclusion and future scope:</strong> 2–3 concise takeaway points</li></ol></section>
+                    <section><h5>Design</h5><p>Keep text minimal and readable from a distance. Use visuals, diagrams and bullet points instead of dense paragraphs, with a clean, high-contrast colour palette and clear visual hierarchy.</p></section>
+                    <section><h5>Format</h5><ul><li><strong>Size:</strong> A1 (594 × 841 mm) portrait, or 16:9 landscape for digital e-poster screens</li><li><strong>File:</strong> High-resolution PDF, at least 300 DPI, maximum 15 MB</li><li><strong>File name:</strong> MED_Poster_REG1234.pdf (use your registration ID)</li><li><strong>Presentation:</strong> Shortlisted participants give a 3-minute rapid pitch, followed by 2 minutes of Q&amp;A with the judges</li></ul></section>
+                    <section><h5>Judging criteria</h5><table><thead><tr><th scope="col">Criterion</th><th scope="col">Marks</th></tr></thead><tbody><tr><td>Innovation and practical healthcare relevance</td><td>30%</td></tr><tr><td>Scientific / technical rigor and feasibility</td><td>25%</td></tr><tr><td>Visual design, clarity and data visualization</td><td>25%</td></tr><tr><td>Oral pitch and ability to handle Q&amp;A</td><td>20%</td></tr></tbody></table></section>
+                  </div>
+                </div>
+              </details>
+            </template>
+
             <div class="registration-subsection" data-topic-for="M01" hidden>
               <h4>M01 – Medical essay in mother tongue</h4>
               <div class="registration-field" data-section="5. Topic Selection" data-label="M01 – Essay topic">
@@ -489,6 +520,7 @@
                 <label for="regM01Language"><span>M01 – Language of your essay</span></label>
                 <input id="regM01Language" name="m01Language" type="text" placeholder="e.g. Tamil">
               </div>
+              <div data-guide="M01" data-guide-select="regM01Topic" hidden></div>
             </div>
 
             <div class="registration-subsection" data-topic-for="M02" hidden>
@@ -522,6 +554,7 @@
                 <option>From mother tongue to global medical knowledge</option>
               </select>
             </div>
+              <div data-guide="M05" data-guide-select="regM05Topic" hidden></div>
 
             </div>
 
@@ -906,7 +939,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261231-ws"></script>
+  <script src="/js/main.js?v=20261231-cg"></script>
 </body>
 
 </html>

@@ -9713,3 +9713,24 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
   .abstract-format-head { flex-direction: column; align-items: flex-start; gap: 16px; }
   .abstract-format-head .abstract-download { flex: initial; max-width: 100%; }
 }
+
+/* Competition guidelines shown after a topic is chosen */
+[data-guide][hidden] { display: none !important; }
+[data-guide] { flex-basis: 100%; width: 100%; margin: 14px 0 16px; }
+.topic-guide { border: 1px solid #bcd9d6; border-radius: 10px; background: #f3faf9; overflow: hidden; text-align: left; }
+.topic-guide > summary { padding: 13px 18px; background: #0b6b6c; color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.topic-guide > summary:focus-visible { outline: 3px solid #e0b04a; outline-offset: -3px; }
+.topic-guide-body { padding: 16px 18px 18px; color: #233a42; font-size: .94rem; font-weight: 400; line-height: 1.6; }
+.topic-guide-body p { margin: 0 0 14px; color: inherit; font-size: inherit; line-height: inherit; }
+.topic-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.topic-guide-grid section { padding: 14px 16px; background: #fff; border: 1px solid #dbe9e8; border-radius: 8px; height: 100%; }
+.topic-guide-grid section:last-child { grid-column: 1 / -1; }
+.topic-guide-grid section > :last-child { margin-bottom: 0; }
+.topic-guide h5 { margin: 0 0 8px; color: #0b5a5b; font-size: 1rem; line-height: 1.35; }
+.topic-guide ul, .topic-guide ol { display: block; margin: 0; padding: 0 0 0 18px; }
+.topic-guide ul { list-style: disc; } .topic-guide ol { list-style: decimal; }
+.topic-guide li { display: list-item; margin: 0 0 6px; padding: 0; background: none; border: 0; overflow-wrap: anywhere; }
+.topic-guide table { width: 100%; border-collapse: collapse; }
+.topic-guide th, .topic-guide td { padding: 8px 10px; border-bottom: 1px solid #dbe9e8; text-align: left; font-size: .93rem; }
+.topic-guide th { color: #0b5a5b; } .topic-guide th:last-child, .topic-guide td:last-child { width: 80px; text-align: right; font-weight: 700; }
+@media (max-width: 820px) { .topic-guide-grid { grid-template-columns: 1fr; } .topic-guide-body { padding: 14px 12px; } .topic-guide > summary { padding: 12px 14px; } }

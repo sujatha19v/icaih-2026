@@ -4063,6 +4063,14 @@ document.addEventListener('change', function(e) {
           });
           label.append(text, mirror);
           item.appendChild(label);
+          const code = input.value.split(' ')[0];
+          if (document.getElementById(`guide-${code}`)) {
+            const guide = document.createElement('div');
+            guide.dataset.guide = code;
+            guide.dataset.guideSelect = select.id;
+            guide.hidden = true;
+            item.appendChild(guide);
+          }
         });
         return item;
       }));
@@ -4070,6 +4078,14 @@ document.addEventListener('change', function(e) {
     }
     summary.querySelectorAll('select[data-mirror-of]').forEach(mirror => {
       mirror.value = document.getElementById(mirror.dataset.mirrorOf).value;
+    });
+
+    // Competition guidelines open below the topic as soon as a topic is chosen.
+    document.querySelectorAll('[data-guide]').forEach(guide => {
+      const chosen = Boolean(document.getElementById(guide.dataset.guideSelect)?.value);
+      const template = document.getElementById(`guide-${guide.dataset.guide}`);
+      if (chosen && !guide.childElementCount && template) guide.append(template.content.cloneNode(true));
+      guide.hidden = !chosen;
     });
   };
 
