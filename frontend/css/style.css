@@ -9467,7 +9467,7 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 @media (min-width: 1181px) {
   .navbar .nav-links a, .navbar .nav-links .nav-link-button { gap: .28em; font-size: clamp(.64rem, .7vw, .86rem) !important; padding-inline: clamp(5px, .5vw, 11px) !important; }
 }
-@media (min-width: 1181px) and (max-width: 1339px) {
+@media (min-width: 1181px) and (max-width: 1239px) {
   .navbar .nav-links { gap: 0 !important; }
   .navbar .nav-links a:has(.nav-part) { flex-direction: column !important; gap: 0; height: auto !important; flex-shrink: 0 !important; line-height: 1.4 !important; }
 }
@@ -9583,3 +9583,29 @@ a.topic-register { display: inline-block; text-align: center; text-decoration: n
 .pc-info-box li::marker { color: #6b3fa0; }
 .about-medu { padding-top: 18px; border-top: 1px solid #cdd9f1; }
 @media (max-width: 960px) { .pc-info { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Header: deep teal from the IATRAI logo; logo box, names, menu and button on one centre line */
+nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !important; box-shadow: 0 6px 18px rgba(13, 71, 69, .18) !important; }
+.navbar .brand { align-items: center !important; }
+.navbar .brand > span { display: grid !important; gap: 2px; margin: 0 !important; padding: 0 !important; }
+.navbar .brand span strong, .navbar .brand span small { display: block; margin: 0 !important; line-height: 1.25 !important; color: #fff !important; }
+.navbar .brand img { box-shadow: none !important; border: 0 !important; background: #fff !important; }
+.navbar .nav-actions { display: flex; align-items: center; justify-content: flex-end; }
+.navbar .nav-register { background: #e0b04a !important; color: #0b2f2e !important; border-radius: 8px !important; box-shadow: none !important; }
+.navbar .nav-register:hover { background: #efc566 !important; }
+.navbar .menu-toggle { background: rgba(255, 255, 255, .12) !important; border: 1px solid rgba(255, 255, 255, .45) !important; border-radius: 8px !important; color: #fff !important; }
+.navbar .nav-links a:hover, .navbar .nav-links .nav-link-button:hover { background: rgba(255, 255, 255, .14) !important; color: #fff !important; }
+.navbar a:focus-visible, .navbar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (min-width: 1181px) {
+  .navbar { min-height: 88px !important; padding-block: 9px !important; }
+  .navbar .nav-register { display: flex !important; align-items: center; justify-content: center; width: 100px; height: 46px !important; min-height: 0 !important; padding: 0 !important; }
+}
+@media (min-width: 1181px) and (max-width: 1339px) {
+  .navbar { padding-inline: 18px !important; grid-template-columns: max-content minmax(0, 1fr) 92px !important; }
+  .navbar .nav-register { width: 92px; }
+  .navbar .nav-links { gap: 0 !important; }
+}
+@media (min-width: 1240px) and (max-width: 1339px) {
+  .navbar .nav-links a, .navbar .nav-links .nav-link-button { font-size: .625rem !important; padding-inline: 5px !important; }
+}
+@media (max-width: 1180px) { .navbar .nav-links { background: #0a3937 !important; border-color: rgba(255, 255, 255, .16) !important; } }
