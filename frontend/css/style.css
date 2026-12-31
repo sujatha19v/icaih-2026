@@ -9609,3 +9609,31 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
   .navbar .nav-links a, .navbar .nav-links .nav-link-button { font-size: .625rem !important; padding-inline: 5px !important; }
 }
 @media (max-width: 1180px) { .navbar .nav-links { background: #0a3937 !important; border-color: rgba(255, 255, 255, .16) !important; } }
+
+/* Focus areas: three equal boxes */
+.focus-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.focus-box { display: flex; flex-direction: column; padding: 28px 26px; background: #fff; border: 1px solid #d5e2e1; border-top: 6px solid var(--fb); border-radius: 12px; text-align: left; }
+.focus-box.is-icaih { --fb: #0d7f80; }
+.focus-box.is-medu { --fb: #7a4fb5; }
+.focus-box.is-robot { --fb: #c98a1b; }
+.focus-box h3 { margin: 0 0 6px; color: #0d3b4a; font-size: 1.35rem; line-height: 1.3; }
+.focus-box p { margin: 0 0 16px; color: #33474f; font-size: 1rem; line-height: 1.65; }
+.focus-box .focus-box-sub { color: #0d4745; font-weight: 700; line-height: 1.45; }
+.focus-box ul { margin: 0; padding: 16px 0 0; border-top: 1px solid #e3ecec; list-style: none; }
+.focus-box li { position: relative; margin: 0 0 9px; padding-left: 20px; color: #33474f; line-height: 1.5; }
+.focus-box li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--fb); }
+@media (min-width: 981px) {
+  .focus-boxes { grid-template-rows: repeat(4, auto); row-gap: 0; }
+  .focus-box { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+}
+@media (max-width: 980px) { .focus-boxes { grid-template-columns: 1fr; gap: 18px; } .focus-box { padding: 22px 20px; } }
+
+/* Header logo row: same visible height and equal gaps (empty borders inside the picture files are cancelled) */
+.logo-strip { --h: clamp(52px, 6.3vw, 86px); --t: clamp(84px, 10vw, 130px); --g: clamp(12px, 2.4vw, 36px); align-items: center; gap: var(--g) !important; }
+.logo-strip .logo-side { position: relative; z-index: 1; gap: var(--g) !important; }
+.logo-strip .logo-side img { flex: none; width: auto !important; max-width: none !important; height: var(--h) !important; margin: 0; object-fit: contain; }
+.logo-strip .logo-side img.logo-nhm { height: calc(var(--h) * 1.36) !important; margin: calc(var(--h) * -.18) calc(var(--h) * -.14); }
+.logo-strip .logo-side img.logo-tnhsp { height: calc(var(--h) * 1.2) !important; margin: calc(var(--h) * -.1) calc(var(--h) * -.145); }
+.logo-strip .logo-side img.logo-vit { width: calc(var(--h) * 2.05) !important; height: auto !important; }
+.logo-strip > img.logo-tn-gov { height: var(--t) !important; width: auto !important; max-width: none !important; margin: 0 calc(var(--t) * -.32); }
+@media (max-width: 768px) { .logo-strip { --h: 50px; --t: 88px; --g: 16px; } }
