@@ -2017,6 +2017,8 @@ function collectRegistrationAnswers(form) {
       }
 
       const choiceName = field.dataset.choiceGroup;
+      // Topic boxes of competitions that are not selected are hidden: never send an old answer from them
+      const unusedTopic = Boolean(field.closest('[data-topic-for][hidden]'));
       let value = '';
 
       if (choiceName) {
@@ -2036,7 +2038,7 @@ function collectRegistrationAnswers(form) {
           value = checked.map(input => input.value).join(' | ') || '-';
         }
       } else {
-        value = getRegistrationFieldValue(field) || '-';
+        value = (!unusedTopic && getRegistrationFieldValue(field)) || '-';
       }
 
       return {
@@ -4005,6 +4007,17 @@ document.addEventListener('change', function(e) {
     fillPicker(checked);
     updateFeeSummary();
     updateFeeSummary('Declaration');
+
+    // Topics step: show only the boxes of the selected competitions.
+    form.querySelectorAll('[data-topic-for]').forEach(box => {
+      const codes = box.dataset.topicFor.split(' ');
+      box.hidden = !checked.some(input => codes.includes(input.value.split(' ')[0]));
+    });
+    const ideas = checked.filter(input => input.name === 'icaihCompetitions').map(input => input.value);
+    const ideaTitle = document.getElementById('ideaTopicTitle');
+    if (ideaTitle) ideaTitle.replaceChildren(...ideas.flatMap((name, i) => (i ? [document.createElement('br'), name] : [name])));
+    const topicNote = document.getElementById('topicStepNote');
+    if (topicNote) topicNote.hidden = checked.length > 0;
 
     // A topic must be chosen for each selected competition that has a topic list.
     groups.forEach(group => {

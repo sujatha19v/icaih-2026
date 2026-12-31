@@ -9652,3 +9652,9 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 .logo-strip { --h: clamp(44px, 5.4vw, 74px); --t: clamp(96px, 11.4vw, 150px); }
 .logo-strip .logo-side img[src*="logo-mgr"] { height: calc(var(--h) * 1.1) !important; }
 @media (max-width: 768px) { .logo-strip { --h: 44px; --t: 104px; } }
+
+/* Topics step: one box for each selected competition */
+[data-topic-for] { margin: 16px 0; padding: 18px 20px 4px; border: 1px solid #d5e2e1; border-left: 5px solid #0b6b6c; border-radius: 10px; background: #fff; }
+[data-topic-for][hidden], #topicStepNote[hidden] { display: none !important; }
+[data-topic-for] h4 { margin: 0 0 12px; font-size: 1.05rem; line-height: 1.45; }
+.topic-none { margin: 0 0 14px; color: #33474f; }

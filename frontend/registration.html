@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0d4745" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20261231-logos" />
+  <link rel="stylesheet" href="/css/style.css?v=20261231-topics" />
 </head>
 
 <body class="registration-page">
@@ -443,9 +443,9 @@
 
           <fieldset class="registration-step" data-registration-step="4" hidden>
             <legend><span class="registration-step-number">5</span> Topic Selection</legend>
-            <p class="registration-step-desc">Fill in only the parts for the competitions you selected.</p>
+            <p class="registration-step-desc" id="topicStepNote">You have not selected any competition or research paper, so there is nothing to fill in here. Click Next to continue.</p>
 
-            <div class="registration-subsection">
+            <div class="registration-subsection" data-topic-for="M01" hidden>
               <h4>M01 – Medical essay in mother tongue</h4>
               <div class="registration-field" data-section="5. Topic Selection" data-label="M01 – Essay topic">
                 <label for="regM01Topic"><span>M01 – Essay topic</span></label>
@@ -486,6 +486,23 @@
               </div>
             </div>
 
+            <div class="registration-subsection" data-topic-for="M02" hidden>
+              <h4>M02 – Medical glossary: 25 new terms</h4>
+              <p class="topic-none">No topic to choose for this competition.</p>
+            </div>
+
+            <div class="registration-subsection" data-topic-for="M03" hidden>
+              <h4>M03 – Medical translation (English to mother tongue)</h4>
+              <p class="topic-none">No topic to choose for this competition.</p>
+            </div>
+
+            <div class="registration-subsection" data-topic-for="M04" hidden>
+              <h4>M04 – Video: Medicine in India 2050</h4>
+              <p class="topic-none">No topic to choose for this competition.</p>
+            </div>
+
+            <div class="registration-subsection" data-topic-for="M05" hidden>
+              <h4>M05 – Medical poster competition</h4>
             <div class="registration-field" data-section="5. Topic Selection" data-label="M05 – Poster topic">
               <label for="regM05Topic"><span>M05 – Poster topic</span></label>
               <select id="regM05Topic" name="m05PosterTopic">
@@ -501,6 +518,18 @@
               </select>
             </div>
 
+            </div>
+
+            <div class="registration-subsection" data-topic-for="A01 A02 A03 A04" hidden>
+              <h4 id="ideaTopicTitle">ICAIH 2027 competitions</h4>
+            <div class="registration-field" data-section="5. Topic Selection" data-label="Ideathon / Hackathon / Innovation – brief idea description (A01, A02, A03, A04)">
+              <label for="regIdeaDescription"><span>Brief description of your idea</span></label>
+              <textarea id="regIdeaDescription" name="ideaDescription" placeholder="Brief idea description"></textarea>
+            </div>
+            </div>
+
+            <div class="registration-subsection" data-topic-for="AI" hidden>
+              <h4>AI healthcare research paper presentation</h4>
             <div class="registration-field" data-section="5. Topic Selection" data-label="Research paper – Theme">
               <label for="regA03Theme"><span>Research paper – Theme</span></label>
               <select id="regA03Theme" name="a03ResearchTheme">
@@ -590,9 +619,6 @@
               <label for="regA03Title"><span>Research paper – Title</span></label>
               <input id="regA03Title" name="a03PaperTitle" type="text" placeholder="Research paper title">
             </div>
-            <div class="registration-field" data-section="5. Topic Selection" data-label="Ideathon / Hackathon / Innovation – brief idea description (A01, A02, A03, A04)">
-              <label for="regIdeaDescription"><span>Ideathon / Hackathon / Innovation – brief idea description (A01, A02, A03, A04)</span></label>
-              <textarea id="regIdeaDescription" name="ideaDescription" placeholder="Brief idea description"></textarea>
             </div>
 
             <div class="registration-step-nav">
@@ -875,7 +901,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261231-logos"></script>
+  <script src="/js/main.js?v=20261231-topics"></script>
 </body>
 
 </html>
