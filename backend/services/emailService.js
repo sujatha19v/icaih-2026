@@ -267,6 +267,13 @@ function registrationRows(data) {
       ['UTR Number', data.utrNumber || '-'],
       ['Payment Status', data.paymentStatus || 'not-required']
     );
+    if (data.ccare) {
+      rows.push(
+        ['CCARE ECG & CCARE ABG Workshop', '29 January 2027, 9.00 am to 3.00 pm, VIT Chennai Campus'],
+        ['CCARE Workshop Fee (paid to ZHAGARAM)', `${formatINR(data.ccare.fee)} – ${data.ccare.category}`],
+        ['CCARE Workshop UTR Number', data.ccare.utrNumber]
+      );
+    }
   } else {
     rows.push(
       ['Category', data.category],

@@ -26,7 +26,10 @@ function passDetails(row) {
     organization: row.organization,
     category: answer(answers, 'Participant Category'),
     attending: attending ? attending.startsWith('Yes') : null,
-    workshops: answer(answers, 'Workshops'),
+    workshops: [answer(answers, 'Workshops'), answer(answers, 'CCARE ECG & ABG Workshop')].filter(Boolean).join(' | '),
+    ccarePayment: answer(answers, 'CCARE workshop – UTR number')
+      ? `${answer(answers, 'CCARE workshop – Fee (paid to ZHAGARAM)')} – ${answer(answers, 'CCARE workshop – Fee category')} – UTR ${answer(answers, 'CCARE workshop – UTR number')}`
+      : '',
     competitions: [
       answer(answers, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions'),
       answer(answers, 'ICAIH 2027 – AI in Healthcare Competitions'),
