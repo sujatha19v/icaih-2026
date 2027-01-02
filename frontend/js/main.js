@@ -2344,7 +2344,7 @@ function openPaymentPopup(options = {}) {
   document.getElementById('paymentExactAmount').textContent = `₹${total}`;
 
   // Update UPI link for mobile
-  const upiLink = `upi://pay?pa=PPQR01.AWMWHL@iob&pn=ICAIH%202027&am=${total}&cu=INR&tn=${upiNote}`;
+  const upiLink = `upi://pay?pa=zhagaram@idbi&pn=ZHAGARAM&mc=8398&am=${total}&cu=INR&tn=${upiNote}`;
   const payButton = document.getElementById('payWithUpiApp');
   if (payButton) {
     payButton.href = upiLink;
@@ -2412,7 +2412,7 @@ function initPaymentPopup() {
   const copyBtn = document.getElementById('copyUpiId');
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      const upiId = 'PPQR01.AWMWHL@iob';
+      const upiId = 'zhagaram@idbi';
       navigator.clipboard.writeText(upiId).then(() => {
         const copyText = document.getElementById('copyUpiIdText');
         if (copyText) {
