@@ -27,6 +27,7 @@ function passDetails(row) {
     category: answer(answers, 'Participant Category'),
     attending: attending ? attending.startsWith('Yes') : null,
     workshops: [answer(answers, 'Workshops'), answer(answers, 'CCARE ECG & ABG Workshop')].filter(Boolean).join(' | '),
+    workshopCategory: answer(answers, 'Workshop – Fee category'),
     ccarePayment: answer(answers, 'CCARE workshop – Fee category')
       ? [
         answer(answers, 'CCARE workshop – Fee') || answer(answers, 'CCARE workshop – Fee (paid to ZHAGARAM)'),

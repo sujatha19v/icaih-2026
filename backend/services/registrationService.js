@@ -22,8 +22,7 @@ const FEES = {
   ug: 1000,
   pg: 1500,
   nursing: 500,
-  faculty: 2000,
-  workshop: 750
+  faculty: 2000
 };
 
 const UG_STUDENT_CATEGORIES = new Set([
@@ -58,16 +57,28 @@ function getFormAnswer(formData, label) {
   return value === '-' ? '' : value;
 }
 
-// The CCARE workshop has its own fees. They are part of the one total payment.
-const CCARE_FEES = { 'MBBS UG': 300, 'PG & Faculty': 500, 'Nursing & Paramedical': 200, 'Other than medical': 100 };
+// One fee for each workshop, by the person's category. The same fees apply to every workshop.
+const WORKSHOP_FEES = { 'MBBS UG': 300, 'PG & Faculty': 500, 'Nursing & Paramedical': 200, 'Other than medical': 100 };
+const workshopRate = category => (Object.prototype.hasOwnProperty.call(WORKSHOP_FEES, category) ? WORKSHOP_FEES[category] : 0);
 
-function getCcareWorkshop(formData) {
-  if (!getFormAnswer(formData, 'CCARE ECG & ABG Workshop')) return null;
-  const category = getFormAnswer(formData, 'CCARE workshop – Fee category');
-  if (!Object.prototype.hasOwnProperty.call(CCARE_FEES, category)) {
-    throw { status: 400, message: 'Please choose your fee for the CCARE workshop.' };
+function getWorkshopFees(formData, sentCount) {
+  const names = getFormAnswer(formData, 'Workshops').split(' | ').filter(Boolean);
+  const regular = names.length || Number(sentCount || 0);
+  const ccare = Boolean(getFormAnswer(formData, 'CCARE ECG & ABG Workshop'));
+  const count = regular + (ccare ? 1 : 0);
+  if (!count) return { count: 0, fee: 0, rate: 0, category: '', ccare };
+
+  // A page opened before the fees changed does not send the category: keep the fee that it showed and collected.
+  if (!Array.isArray(formData) || !formData.some(item => item?.label === 'Workshop – Fee category')) {
+    const ccareFee = ccare ? workshopRate(getFormAnswer(formData, 'CCARE workshop – Fee category')) : 0;
+    if (ccare && !ccareFee) throw { status: 400, message: 'Please choose your workshop fee.' };
+    return { count, fee: regular * 750 + ccareFee, rate: 0, category: '', ccare };
   }
-  return { category, fee: CCARE_FEES[category] };
+
+  const category = getFormAnswer(formData, 'Workshop – Fee category');
+  const rate = workshopRate(category);
+  if (!rate) throw { status: 400, message: 'Please choose your workshop fee.' };
+  return { count, fee: count * rate, rate, category, ccare };
 }
 
 // Conference attendance, research paper and workshops are charged separately.
@@ -79,9 +90,9 @@ function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, f
   const hasEntries = Boolean(icaihEntries || motherTongueEntries || hasPaper);
   const attendance = getFormAnswer(formData, 'Will you attend the conference?');
   const isAttending = attendance ? attendance.startsWith('Yes') : !hasEntries;
-  const workshops = Number(workshopCount || 0);
+  const workshops = getWorkshopFees(formData, workshopCount);
 
-  if (!isAttending && !hasEntries && !workshops && !getFormAnswer(formData, 'CCARE ECG & ABG Workshop')) {
+  if (!isAttending && !hasEntries && !workshops.count) {
     throw { status: 400, message: 'Please choose a competition, research paper or workshop, or select that you will attend the conference.' };
   }
 
@@ -91,18 +102,19 @@ function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, f
     const paperType = getFormAnswer(formData, 'Research paper – Submission type') || getFormAnswer(formData, 'A03 – Submission type');
     paperFee = paperType.startsWith('Team') ? PAPER_FEES.team : PAPER_FEES.individual;
   }
-  const workshopFee = workshops * FEES.workshop;
+  const workshopFee = workshops.fee;
   const registrationFee = conferenceFee + paperFee;
-  const ccare = getCcareWorkshop(formData);
 
   return {
     conferenceFee,
     paperFee,
     registrationFee,
     workshopFee,
-    ccare,
-    totalFee: registrationFee + workshopFee + (ccare?.fee || 0),
-    workshopCount: workshops
+    workshopRate: workshops.rate,
+    workshopCategory: workshops.category,
+    ccare: workshops.ccare,
+    totalFee: registrationFee + workshopFee,
+    workshopCount: workshops.count
   };
 }
 
@@ -250,7 +262,6 @@ const RegistrationService = {
 
     let payment;
     let requiresPayment;
-    let ccare = null;
 
     if (isWizardRegistration) {
       // Check for workshops-only registration
@@ -267,11 +278,6 @@ const RegistrationService = {
       payment = calculateNewRegistrationFee({ participantCategory, workshopCount, formData: body.formData });
       payment.feeAmount = payment.totalFee;
       requiresPayment = Number(payment.totalFee || 0) > 0;
-      ccare = payment.ccare;
-      if (ccare) {
-        const feeLabel = 'CCARE workshop – Fee';
-        body = { ...body, formData: [...body.formData.filter(item => item?.label !== feeLabel), { section: '3. Conference Registration', label: feeLabel, value: formatINR(ccare.fee) }] };
-      }
     } else {
       if (role === 'TSI Member') {
         ROLE_FEES['TSI Member'] = 500;
@@ -320,7 +326,9 @@ const RegistrationService = {
       paymentStatus,
       paymentMethod: '',
       utrNumber: utrNumber || null,
-      ccare,
+      ccare: payment.ccare || false,
+      workshopRate: payment.workshopRate || 0,
+      workshopCategory: payment.workshopCategory || '',
       formData: isWizardRegistration
         ? (phoneVerified && Array.isArray(body.formData)
           ? [...body.formData, { section: '1. Personal Details', label: 'Mobile number verified by OTP', value: 'Yes' }]

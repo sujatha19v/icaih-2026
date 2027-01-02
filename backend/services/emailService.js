@@ -262,15 +262,14 @@ function registrationRows(data) {
       ['Attending the Conference', answer('Will you attend the conference?')],
       ['Conference Fee', formatINR(data.conferenceFee || 0)],
       ['Research Paper Fee', formatINR(data.paperFee || 0)],
-      ['Workshop Fee', formatINR(data.workshopFee || 0)],
+      ['Workshop Fee', data.workshopCategory ? `${formatINR(data.workshopFee)} – ${data.workshopCategory}, ${data.workshopCount} × ${formatINR(data.workshopRate)}` : formatINR(data.workshopFee || 0)],
       ['Total Payable', formatINR(data.feeAmount || 0)],
       ['UTR Number', data.utrNumber || '-'],
       ['Payment Status', data.paymentStatus || 'not-required']
     );
     if (data.ccare) {
       rows.push(
-        ['CCARE ECG & CCARE ABG Workshop', '29 January 2027, 9.00 am to 3.00 pm, VIT Chennai Campus'],
-        ['CCARE Workshop Fee', `${formatINR(data.ccare.fee)} – ${data.ccare.category}`]
+        ['CCARE ECG & CCARE ABG Workshop', '29 January 2027, 9.00 am to 3.00 pm, VIT Chennai Campus']
       );
     }
   } else {
@@ -341,8 +340,7 @@ function buildUserHtml(data) {
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
         <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
-        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
-        ${data.ccare ? `<p style="margin:8px 0;"><strong>CCARE Workshop Fee:</strong> ${formatINR(data.ccare.fee)}</p>` : ''}
+        <p style="margin:8px 0;"><strong>Workshop Fee${data.workshopRate ? ` (${data.workshopCount} × ${formatINR(data.workshopRate)})` : ''}:</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
@@ -371,8 +369,7 @@ function buildAdminHtml(data) {
         <h3 style="margin:0 0 12px 0;color:#0b2347;">Fee Breakdown</h3>
         <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
-        <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
-        ${data.ccare ? `<p style="margin:8px 0;"><strong>CCARE Workshop Fee:</strong> ${formatINR(data.ccare.fee)}</p>` : ''}
+        <p style="margin:8px 0;"><strong>Workshop Fee${data.workshopRate ? ` (${data.workshopCount} × ${formatINR(data.workshopRate)})` : ''}:</strong> ${formatINR(data.workshopFee || 0)}</p>
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
