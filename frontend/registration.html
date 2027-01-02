@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0d4745" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20270102-robo" />
+  <link rel="stylesheet" href="/css/style.css?v=20270102-ccare" />
 </head>
 
 <body class="registration-page">
@@ -359,6 +359,66 @@
               <small class="field-help">Workshop fees are separate: ₹750 for each workshop you choose.</small>
             </div>
 
+            <div class="ccare-workshop">
+              <div class="registration-field" data-section="3. Conference Registration" data-label="CCARE ECG &amp; ABG Workshop" data-choice-group="ccareWorkshop">
+                <span class="choice-title">Critical care workshop (separate fee)</span>
+                <div class="checkbox-grid one">
+                  <label class="checkbox-line"><input type="checkbox" name="ccareWorkshop" value="CCARE ECG &amp; CCARE ABG Workshop – 29 January 2027"><span>CCARE ECG &amp; CCARE ABG Workshop – For Critical Care Medicine</span></label>
+                </div>
+              </div>
+              <div class="ccare-panel" data-ccare-panel hidden>
+                <dl class="ccare-facts">
+                  <div><dt>Date and time</dt><dd>29 January 2027, 9.00 am to 3.00 pm</dd></div>
+                  <div><dt>Venue</dt><dd>VIT Chennai Campus</dd></div>
+                  <div><dt>By</dt><dd>Dr. T. Rajini Samuel M.D, Professor of Biochemistry, Shri Sathya Sai Medical College &amp; Research Institute, SBV Chennai Campus</dd></div>
+                </dl>
+                <div class="ccare-program">
+                  <section>
+                    <h4>CCARE ECG Workshop</h4>
+                    <ul>
+                      <li><strong>9.00 – 9.45 am:</strong> Lecture on ECG: Cardiac Vector Theory and its application in understanding and interpreting ECG reports</li>
+                      <li><strong>9.45 – 10.30 am:</strong> Hands-on training with the CCAREECG mobile app</li>
+                      <li><strong>11.00 – 11.30 am:</strong> Clinical cases with patients’ ECG</li>
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>CCARE ABG Workshop</h4>
+                    <ul>
+                      <li><strong>11.30 am – 12.00 pm:</strong> Lecture on ABG: interpretation methods, 4-quadrant graphical method, hidden acid-base disorders and stepwise interpretation</li>
+                      <li><strong>12.00 – 12.30 pm:</strong> Hands-on training with the CCAREABG mobile app</li>
+                      <li><strong>12.30 – 1.00 pm:</strong> Clinical cases with patients’ ABG reports</li>
+                    </ul>
+                  </section>
+                  <section class="is-wide">
+                    <h4>Post-training test</h4>
+                    <ul><li><strong>2.00 – 3.00 pm:</strong> 50 multiple choice questions with clinical cases, ECG graphs and ABG data</li></ul>
+                  </section>
+                </div>
+                <div class="registration-field" data-section="3. Conference Registration" data-label="CCARE workshop – Fee category" data-choice-group="ccareCategory" data-required="true">
+                  <span class="choice-title">Your fee for this workshop <b class="required-star">*</b></span>
+                  <div class="checkbox-grid one">
+                    <label class="checkbox-line"><input type="radio" name="ccareCategory" value="MBBS UG" data-fee="300"><span>MBBS UG – ₹300</span></label>
+                    <label class="checkbox-line"><input type="radio" name="ccareCategory" value="PG &amp; Faculty" data-fee="500"><span>PG &amp; Faculty – ₹500</span></label>
+                    <label class="checkbox-line"><input type="radio" name="ccareCategory" value="Nursing &amp; Paramedical" data-fee="200"><span>Nursing &amp; Paramedical – ₹200</span></label>
+                    <label class="checkbox-line"><input type="radio" name="ccareCategory" value="Other than medical" data-fee="100"><span>Other than medical – ₹100</span></label>
+                  </div>
+                </div>
+                <div class="ccare-pay">
+                  <img src="/assets/payments/zhagaram-upi-qr.png" width="220" height="220" alt="UPI QR code to pay ZHAGARAM, zhagaram@idbi">
+                  <div>
+                    <strong class="ccare-amount" id="ccareAmount" aria-live="polite">Choose your fee above</strong>
+                    <p>Scan and pay with any UPI app.<br>Name: <b>ZHAGARAM</b><br>UPI ID: <b>zhagaram@idbi</b></p>
+                    <p>This payment is only for this workshop. Conference and other fees are paid separately at the end of this form.</p>
+                  </div>
+                </div>
+                <div class="registration-field" data-section="3. Conference Registration" data-label="CCARE workshop – UTR number" data-required="true" data-validate="utr">
+                  <label for="ccareUtr"><span>UTR number of this payment <b class="required-star">*</b></span></label>
+                  <input id="ccareUtr" name="ccareUtr" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12-digit UTR number">
+                  <small class="field-help">After paying, you can see the 12-digit UTR number in your UPI app.</small>
+                </div>
+              </div>
+            </div>
+
             <div class="registration-fee-summary" id="registrationFeeSummary" data-section="3. Conference Registration">
               <h4>Fee Summary</h4>
               <div class="fee-row">
@@ -378,6 +438,7 @@
                 <span id="totalFee">₹0</span>
               </div>
               <small class="field-help">Each fee is separate: conference attendance, research paper (Individual ₹2000, Team ₹2500) and workshops (₹750 each). All competitions are free.</small>
+              <small class="field-help" id="ccareFeeNote" hidden></small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -978,7 +1039,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20270102-robo"></script>
+  <script src="/js/main.js?v=20270102-ccare"></script>
 </body>
 
 </html>

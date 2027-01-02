@@ -1878,9 +1878,14 @@ function validateRegistrationField(field) {
     }
   }
 
+  if (value && validator === 'utr') {
+    valid = /^\d{12}$/.test(value);
+    if (!valid) errorMessage = 'Enter the 12-digit UTR number of this payment';
+  }
+
   // Not attending is only possible with a competition or a workshop
   if (value.startsWith('No') && validator === 'attendance'
-    && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="researchPaper"]:checked, input[name="workshops"]:checked')) {
+    && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="researchPaper"]:checked, input[name="workshops"]:checked, input[name="ccareWorkshop"]:checked')) {
     valid = false;
     errorMessage = 'Choose a competition at the top of the form or a workshop below, or select Yes';
   }
@@ -1903,7 +1908,7 @@ function findInvalidRegistrationField(step) {
 
   step.querySelectorAll('.registration-field').forEach(field => {
     // Skip hidden fields
-    if (field.hidden) return;
+    if (field.hidden || field.closest('[data-ccare-panel][hidden]')) return;
     
     if (!invalidField && !validateRegistrationField(field)) {
       invalidField = field;
@@ -2024,10 +2029,12 @@ function collectRegistrationAnswers(form) {
 
       const choiceName = field.dataset.choiceGroup;
       // Topic boxes of competitions that are not selected are hidden: never send an old answer from them
-      const unusedTopic = Boolean(field.closest('[data-topic-for][hidden]'));
+      const unusedTopic = Boolean(field.closest('[data-topic-for][hidden], [data-ccare-panel][hidden]'));
       let value = '';
 
-      if (choiceName) {
+      if (unusedTopic) {
+        value = '-';
+      } else if (choiceName) {
         const firstInput = field.querySelector(`input[name="${CSS.escape(choiceName)}"]`);
         if (firstInput && firstInput.type === 'checkbox') {
           // For checkbox groups, return the actual checkbox values
@@ -2044,7 +2051,7 @@ function collectRegistrationAnswers(form) {
           value = checked.map(input => input.value).join(' | ') || '-';
         }
       } else {
-        value = (!unusedTopic && getRegistrationFieldValue(field)) || '-';
+        value = getRegistrationFieldValue(field) || '-';
       }
 
       return {
@@ -2559,6 +2566,24 @@ function initRegistrationWizard() {
     workshopField.querySelectorAll('input[name="workshops"]').forEach(input => {
       input.addEventListener('change', updateFees);
     });
+  }
+
+  // CCARE workshop: its details, QR code and UTR box open when it is selected.
+  const ccareBox = registrationForm.querySelector('input[name="ccareWorkshop"]');
+  if (ccareBox) {
+    const updateCcare = () => {
+      const fee = registrationForm.querySelector('input[name="ccareCategory"]:checked')?.dataset.fee;
+      const note = document.getElementById('ccareFeeNote');
+      registrationForm.querySelector('[data-ccare-panel]').hidden = !ccareBox.checked;
+      document.getElementById('ccareAmount').textContent = fee ? `Pay ₹${fee}` : 'Choose your fee above';
+      note.hidden = !ccareBox.checked;
+      note.textContent = `CCARE workshop${fee ? ` ₹${fee}` : ''} is not in this total. You pay it separately with the ZHAGARAM QR code above.`;
+    };
+    registrationForm.addEventListener('change', event => {
+      if (['ccareWorkshop', 'ccareCategory'].includes(event.target.name)) updateCcare();
+    });
+    registrationForm.addEventListener('reset', () => setTimeout(updateCcare));
+    updateCcare();
   }
 
   // Initialize fee summary on page load
