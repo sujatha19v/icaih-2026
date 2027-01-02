@@ -4,6 +4,8 @@ const path = require('path');
 const controller = require('../controllers/applicationController');
 const { allowedFileTypes, allowedFileExtensions } = require('../services/applicationService');
 
+const adminAuth = require('../middleware/adminAuth');
+
 const router = express.Router();
 
 // Files are kept in memory only (Railway storage is temporary) —
@@ -36,6 +38,6 @@ router.post('/', (req, res, next) => {
   });
 });
 
-router.get('/', controller.getAll);
+router.get('/', adminAuth('admin'), controller.getAll);
 
 module.exports = router;

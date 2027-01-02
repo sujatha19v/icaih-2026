@@ -270,8 +270,7 @@ function registrationRows(data) {
     if (data.ccare) {
       rows.push(
         ['CCARE ECG & CCARE ABG Workshop', '29 January 2027, 9.00 am to 3.00 pm, VIT Chennai Campus'],
-        ['CCARE Workshop Fee (paid to ZHAGARAM)', `${formatINR(data.ccare.fee)} – ${data.ccare.category}`],
-        ['CCARE Workshop UTR Number', data.ccare.utrNumber]
+        ['CCARE Workshop Fee', `${formatINR(data.ccare.fee)} – ${data.ccare.category}`]
       );
     }
   } else {
@@ -343,6 +342,7 @@ function buildUserHtml(data) {
         <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        ${data.ccare ? `<p style="margin:8px 0;"><strong>CCARE Workshop Fee:</strong> ${formatINR(data.ccare.fee)}</p>` : ''}
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}
@@ -372,6 +372,7 @@ function buildAdminHtml(data) {
         <p style="margin:8px 0;"><strong>Conference Fee:</strong> ${formatINR(data.conferenceFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Research Paper Fee:</strong> ${formatINR(data.paperFee || 0)}</p>
         <p style="margin:8px 0;"><strong>Workshop Fee (${data.workshopCount || 0} × ₹750):</strong> ${formatINR(data.workshopFee || 0)}</p>
+        ${data.ccare ? `<p style="margin:8px 0;"><strong>CCARE Workshop Fee:</strong> ${formatINR(data.ccare.fee)}</p>` : ''}
         <p style="margin:12px 0 0 0;"><strong>Total Payable:</strong> ${formatINR(data.feeAmount || 0)}</p>
         <p style="margin:4px 0 0 0;color:#dc2626;">Payment Status: ${escapeHtml(data.paymentStatus || 'pending')}</p>
         ${data.utrNumber ? `<p style="margin:4px 0 0 0;"><strong>UTR Number:</strong> ${escapeHtml(data.utrNumber)}</p>` : ''}

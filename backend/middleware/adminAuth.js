@@ -28,7 +28,7 @@ function adminAuth(role = 'admin') {
     else if (matches(given, passwordFrom('SCANNER_PASSWORD'))) req.adminRole = 'scanner';
     else {
       if (failures.size > 5000) failures.clear();
-      failures.set(req.ip, [...recent, now]);
+      if (given) failures.set(req.ip, [...recent, now]); // just opening a closed list is not a password attempt
       return res.status(401).json({ ok: false, message: 'Wrong password.' });
     }
     if (role === 'admin' && req.adminRole !== 'admin') return res.status(403).json({ ok: false, message: 'This password can only scan passes.' });

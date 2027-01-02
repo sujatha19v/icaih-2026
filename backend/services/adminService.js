@@ -27,8 +27,13 @@ function passDetails(row) {
     category: answer(answers, 'Participant Category'),
     attending: attending ? attending.startsWith('Yes') : null,
     workshops: [answer(answers, 'Workshops'), answer(answers, 'CCARE ECG & ABG Workshop')].filter(Boolean).join(' | '),
-    ccarePayment: answer(answers, 'CCARE workshop – UTR number')
-      ? `${answer(answers, 'CCARE workshop – Fee (paid to ZHAGARAM)')} – ${answer(answers, 'CCARE workshop – Fee category')} – UTR ${answer(answers, 'CCARE workshop – UTR number')}`
+    ccarePayment: answer(answers, 'CCARE workshop – Fee category')
+      ? [
+        answer(answers, 'CCARE workshop – Fee') || answer(answers, 'CCARE workshop – Fee (paid to ZHAGARAM)'),
+        answer(answers, 'CCARE workshop – Fee category'),
+        // Only the first registrations of this workshop had a UTR number of their own.
+        answer(answers, 'CCARE workshop – UTR number') && `UTR ${answer(answers, 'CCARE workshop – UTR number')}`
+      ].filter(Boolean).join(' – ')
       : '',
     competitions: [
       answer(answers, 'MEDUSYNAPSE 2027 – Mother Tongue Competitions'),

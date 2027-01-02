@@ -58,23 +58,16 @@ function getFormAnswer(formData, label) {
   return value === '-' ? '' : value;
 }
 
-// Paid by UPI straight to ZHAGARAM (zhagaram@idbi), so it is never part of the ICAIH total.
+// The CCARE workshop has its own fees. They are part of the one total payment.
 const CCARE_FEES = { 'MBBS UG': 300, 'PG & Faculty': 500, 'Nursing & Paramedical': 200, 'Other than medical': 100 };
 
-function getCcareWorkshop(formData, mainUtr) {
+function getCcareWorkshop(formData) {
   if (!getFormAnswer(formData, 'CCARE ECG & ABG Workshop')) return null;
   const category = getFormAnswer(formData, 'CCARE workshop – Fee category');
-  const utrNumber = getFormAnswer(formData, 'CCARE workshop – UTR number');
   if (!Object.prototype.hasOwnProperty.call(CCARE_FEES, category)) {
     throw { status: 400, message: 'Please choose your fee for the CCARE workshop.' };
   }
-  if (!/^\d{12}$/.test(utrNumber)) {
-    throw { status: 400, message: 'Please enter the 12-digit UTR number of your CCARE workshop payment.' };
-  }
-  if (mainUtr && mainUtr === utrNumber) {
-    throw { status: 400, message: 'The CCARE workshop is a separate payment, so its UTR number must be different.' };
-  }
-  return { category, utrNumber, fee: CCARE_FEES[category] };
+  return { category, fee: CCARE_FEES[category] };
 }
 
 // Conference attendance, research paper and workshops are charged separately.
@@ -100,13 +93,15 @@ function calculateNewRegistrationFee({ participantCategory, workshopCount = 0, f
   }
   const workshopFee = workshops * FEES.workshop;
   const registrationFee = conferenceFee + paperFee;
+  const ccare = getCcareWorkshop(formData);
 
   return {
     conferenceFee,
     paperFee,
     registrationFee,
     workshopFee,
-    totalFee: registrationFee + workshopFee,
+    ccare,
+    totalFee: registrationFee + workshopFee + (ccare?.fee || 0),
     workshopCount: workshops
   };
 }
@@ -272,9 +267,9 @@ const RegistrationService = {
       payment = calculateNewRegistrationFee({ participantCategory, workshopCount, formData: body.formData });
       payment.feeAmount = payment.totalFee;
       requiresPayment = Number(payment.totalFee || 0) > 0;
-      ccare = getCcareWorkshop(body.formData, utrNumber);
+      ccare = payment.ccare;
       if (ccare) {
-        const feeLabel = 'CCARE workshop – Fee (paid to ZHAGARAM)';
+        const feeLabel = 'CCARE workshop – Fee';
         body = { ...body, formData: [...body.formData.filter(item => item?.label !== feeLabel), { section: '3. Conference Registration', label: feeLabel, value: formatINR(ccare.fee) }] };
       }
     } else {
