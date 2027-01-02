@@ -1736,7 +1736,6 @@ const FEES = {
   pg: 1500,
   nursing: 500,
   faculty: 2000,
-  workshop: 750,
   paperIndividual: 2000,
   paperTeam: 2500
 };
@@ -1903,7 +1902,7 @@ function findInvalidRegistrationField(step) {
 
   step.querySelectorAll('.registration-field').forEach(field => {
     // Skip hidden fields
-    if (field.hidden || field.closest('[data-ccare-panel][hidden]')) return;
+    if (field.hidden || field.closest('[data-optional-panel][hidden]')) return;
     
     if (!invalidField && !validateRegistrationField(field)) {
       invalidField = field;
@@ -1962,16 +1961,14 @@ function calculateRegistrationFee() {
   // Get workshop count
   const workshopField = registrationForm.querySelector('.registration-field[data-label="Workshops"]');
   const workshopCount = workshopField 
-    ? workshopField.querySelectorAll('input[name="workshops"]:checked').length 
+    ? registrationForm.querySelectorAll('input[name="workshops"]:checked, input[name="ccareWorkshop"]:checked').length 
     : 0;
-  const workshopFee = workshopCount * FEES.workshop;
+  const workshopRate = Number(registrationForm.querySelector('input[name="workshopCategory"]:checked')?.dataset.fee || 0);
+  const workshopFee = workshopCount * workshopRate;
   
-  const hasCcare = Boolean(registrationForm.querySelector('input[name="ccareWorkshop"]:checked'));
-  const ccareFee = hasCcare ? Number(registrationForm.querySelector('input[name="ccareCategory"]:checked')?.dataset.fee || 0) : 0;
+  const totalFee = registrationFee + workshopFee;
 
-  const totalFee = registrationFee + workshopFee + ccareFee;
-
-  return { hasCcare, ccareFee, registrationFee, workshopFee, totalFee, workshopCount, conferenceFee, conferenceLabel, paperFee, paperLabel };
+  return { workshopRate, registrationFee, workshopFee, totalFee, workshopCount, conferenceFee, conferenceLabel, paperFee, paperLabel };
 }
 
 function updateFeeSummary(suffix = '') {
@@ -1989,13 +1986,8 @@ function updateFeeSummary(suffix = '') {
   const paperFeeEl = document.getElementById(`paperFee${suffix}`);
   if (paperLabelEl) paperLabelEl.textContent = `${fees.paperLabel}:`;
   if (paperFeeEl) paperFeeEl.textContent = `₹${fees.paperFee}`;
-  if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
-  if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
-  const ccareRow = document.getElementById(`ccareFeeRow${suffix}`);
-  if (ccareRow) {
-    ccareRow.hidden = !fees.hasCcare;
-    document.getElementById(`ccareFee${suffix}`).textContent = fees.ccareFee ? `₹${fees.ccareFee}` : 'Choose your fee';
-  }
+  if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount && fees.workshopRate ? `${fees.workshopCount} × ₹${fees.workshopRate}` : fees.workshopCount;
+  if (workshopFeeEl) workshopFeeEl.textContent = fees.workshopCount && !fees.workshopRate ? 'Choose your fee' : `₹${fees.workshopFee}`;
   if (totalFeeEl) totalFeeEl.textContent = `₹${fees.totalFee}`;
   if (feeAmountEl) feeAmountEl.value = fees.totalFee;
 }
@@ -2032,7 +2024,7 @@ function collectRegistrationAnswers(form) {
 
       const choiceName = field.dataset.choiceGroup;
       // Topic boxes of competitions that are not selected are hidden: never send an old answer from them
-      const unusedTopic = Boolean(field.closest('[data-topic-for][hidden], [data-ccare-panel][hidden]'));
+      const unusedTopic = Boolean(field.closest('[data-topic-for][hidden], [data-optional-panel][hidden]'));
       let value = '';
 
       if (unusedTopic) {
@@ -2145,8 +2137,7 @@ async function submitRegistrationWizard(event) {
     lines: [
       fees.conferenceFee && [`${fees.conferenceLabel}:`, `₹${fees.conferenceFee}`],
       fees.paperFee && [`${fees.paperLabel}:`, `₹${fees.paperFee}`],
-      fees.workshopFee && [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`],
-      fees.ccareFee && ['CCARE ECG & ABG workshop:', `₹${fees.ccareFee}`]
+      fees.workshopFee && [`Workshops (${fees.workshopCount} × ₹${fees.workshopRate}):`, `₹${fees.workshopFee}`]
     ].filter(Boolean),
     total: fees.totalFee,
     submitLabel: 'I have paid – Submit Registration',
@@ -2572,15 +2563,16 @@ function initRegistrationWizard() {
     });
   }
 
-  // CCARE workshop: its details and fee choice open when it is selected.
+  // The fee choice opens when any workshop is selected, and the CCARE details with that workshop.
   const ccareBox = registrationForm.querySelector('input[name="ccareWorkshop"]');
   if (ccareBox) {
     const updateCcare = () => {
+      registrationForm.querySelector('[data-workshop-fee]').hidden = !registrationForm.querySelector('input[name="workshops"]:checked, input[name="ccareWorkshop"]:checked');
       registrationForm.querySelector('[data-ccare-panel]').hidden = !ccareBox.checked;
       updateFees();
     };
     registrationForm.addEventListener('change', event => {
-      if (['ccareWorkshop', 'ccareCategory'].includes(event.target.name)) updateCcare();
+      if (['workshops', 'ccareWorkshop', 'workshopCategory'].includes(event.target.name)) updateCcare();
     });
     registrationForm.addEventListener('reset', () => setTimeout(updateCcare));
     updateCcare();

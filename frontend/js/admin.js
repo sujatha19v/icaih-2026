@@ -86,7 +86,7 @@
         ['ID', person.refId], ['Organization', person.organization], ['Category', person.category],
         ['Conference', person.attending === null ? '' : person.attending ? 'Attending' : 'Not attending – no conference fee'],
         ['Workshops', person.workshops], ['Competitions', person.competitions],
-        ['Fee', person.feeAmount ? `₹${person.feeAmount} – ${person.paymentStatus || 'pending'}` : 'No fee'], ['UTR', person.utrNumber], ['CCARE fee', person.ccarePayment]
+        ['Fee', person.feeAmount ? `₹${person.feeAmount} – ${person.paymentStatus || 'pending'}` : 'No fee'], ['UTR', person.utrNumber], ['Workshop fee type', person.workshopCategory], ['CCARE fee', person.ccarePayment]
       ];
       rows.filter(([, value]) => value).forEach(([label, value]) => list.append(element('dt', label), element('dd', value)));
       box.append(list);
