@@ -1878,11 +1878,6 @@ function validateRegistrationField(field) {
     }
   }
 
-  if (value && validator === 'utr') {
-    valid = /^\d{12}$/.test(value);
-    if (!valid) errorMessage = 'Enter the 12-digit UTR number of this payment';
-  }
-
   // Not attending is only possible with a competition or a workshop
   if (value.startsWith('No') && validator === 'attendance'
     && !registrationForm.querySelector('input[name="medusynapseCompetitions"]:checked, input[name="icaihCompetitions"]:checked, input[name="researchPaper"]:checked, input[name="workshops"]:checked, input[name="ccareWorkshop"]:checked')) {
@@ -1971,9 +1966,12 @@ function calculateRegistrationFee() {
     : 0;
   const workshopFee = workshopCount * FEES.workshop;
   
-  const totalFee = registrationFee + workshopFee;
+  const hasCcare = Boolean(registrationForm.querySelector('input[name="ccareWorkshop"]:checked'));
+  const ccareFee = hasCcare ? Number(registrationForm.querySelector('input[name="ccareCategory"]:checked')?.dataset.fee || 0) : 0;
 
-  return { registrationFee, workshopFee, totalFee, workshopCount, conferenceFee, conferenceLabel, paperFee, paperLabel };
+  const totalFee = registrationFee + workshopFee + ccareFee;
+
+  return { hasCcare, ccareFee, registrationFee, workshopFee, totalFee, workshopCount, conferenceFee, conferenceLabel, paperFee, paperLabel };
 }
 
 function updateFeeSummary(suffix = '') {
@@ -1993,6 +1991,11 @@ function updateFeeSummary(suffix = '') {
   if (paperFeeEl) paperFeeEl.textContent = `₹${fees.paperFee}`;
   if (workshopCountEl) workshopCountEl.textContent = fees.workshopCount;
   if (workshopFeeEl) workshopFeeEl.textContent = `₹${fees.workshopFee}`;
+  const ccareRow = document.getElementById(`ccareFeeRow${suffix}`);
+  if (ccareRow) {
+    ccareRow.hidden = !fees.hasCcare;
+    document.getElementById(`ccareFee${suffix}`).textContent = fees.ccareFee ? `₹${fees.ccareFee}` : 'Choose your fee';
+  }
   if (totalFeeEl) totalFeeEl.textContent = `₹${fees.totalFee}`;
   if (feeAmountEl) feeAmountEl.value = fees.totalFee;
 }
@@ -2142,7 +2145,8 @@ async function submitRegistrationWizard(event) {
     lines: [
       fees.conferenceFee && [`${fees.conferenceLabel}:`, `₹${fees.conferenceFee}`],
       fees.paperFee && [`${fees.paperLabel}:`, `₹${fees.paperFee}`],
-      fees.workshopFee && [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`]
+      fees.workshopFee && [`Workshops (${fees.workshopCount} × ₹${FEES.workshop}):`, `₹${fees.workshopFee}`],
+      fees.ccareFee && ['CCARE ECG & ABG workshop:', `₹${fees.ccareFee}`]
     ].filter(Boolean),
     total: fees.totalFee,
     submitLabel: 'I have paid – Submit Registration',
@@ -2568,16 +2572,12 @@ function initRegistrationWizard() {
     });
   }
 
-  // CCARE workshop: its details, QR code and UTR box open when it is selected.
+  // CCARE workshop: its details and fee choice open when it is selected.
   const ccareBox = registrationForm.querySelector('input[name="ccareWorkshop"]');
   if (ccareBox) {
     const updateCcare = () => {
-      const fee = registrationForm.querySelector('input[name="ccareCategory"]:checked')?.dataset.fee;
-      const note = document.getElementById('ccareFeeNote');
       registrationForm.querySelector('[data-ccare-panel]').hidden = !ccareBox.checked;
-      document.getElementById('ccareAmount').textContent = fee ? `Pay ₹${fee}` : 'Choose your fee above';
-      note.hidden = !ccareBox.checked;
-      note.textContent = `CCARE workshop${fee ? ` ₹${fee}` : ''} is not in this total. You pay it separately with the ZHAGARAM QR code above.`;
+      updateFees();
     };
     registrationForm.addEventListener('change', event => {
       if (['ccareWorkshop', 'ccareCategory'].includes(event.target.name)) updateCcare();
@@ -4097,19 +4097,24 @@ document.addEventListener('change', function(e) {
   /* Dropdown of the competitions that are not chosen yet. When a main title's
      Register button was used, only that title's competitions are listed. */
   const titles = [
-    { key: 'medusynapse', name: 'medusynapseCompetitions', label: 'MEDUSYNAPSE 2027 · Mother Tongue' },
-    { key: 'icaih', name: 'icaihCompetitions', label: 'ICAIH 2027 · AI in Healthcare' },
-    { key: 'paper', name: 'researchPaper', label: 'Research paper (optional, separate from competitions)' }
+    { key: 'medusynapse', names: ['medusynapseCompetitions'], label: 'MEDUSYNAPSE 2027 · Mother Tongue' },
+    { key: 'workshops', names: ['workshops', 'ccareWorkshop'], label: 'Workshops' },
+    { key: 'icaih', names: ['icaihCompetitions'], label: 'ICAIH 2027 · AI in Healthcare' },
+    { key: 'paper', names: ['researchPaper'], label: 'Research paper (optional, separate from competitions)' }
   ];
   let activeTitle = null;
   const fillPicker = checked => {
     const shown = activeTitle ? [activeTitle] : titles;
     if (checked.length) pickerLabel.textContent = 'Add another choice (optional)';
-    else pickerLabel.textContent = activeTitle ? `Choose your competition – ${activeTitle.label}` : 'Choose a competition or research paper';
-    picker.replaceChildren(new Option('Select competition', ''), ...shown.map(title => {
+    else pickerLabel.textContent = activeTitle ? (activeTitle.key === 'workshops' ? 'Choose your workshop' : `Choose your competition – ${activeTitle.label}`) : 'Choose a competition, workshop or research paper';
+    picker.replaceChildren(new Option(activeTitle?.key === 'workshops' ? 'Select workshop' : 'Select', ''), ...shown.map(title => {
       const group = document.createElement('optgroup');
       group.label = title.label;
-      form.querySelectorAll(`input[name="${title.name}"]:not(:checked)`).forEach(input => group.append(new Option(input.value, input.value)));
+      title.names.forEach(name => form.querySelectorAll(`input[name="${name}"]:not(:checked)`).forEach(input => {
+        const option = new Option(input.value, input.value);
+        option.dataset.field = name;
+        group.append(option);
+      }));
       return group;
     }).filter(group => group.children.length));
   };
@@ -4117,7 +4122,8 @@ document.addEventListener('change', function(e) {
   let shownKey = '';
   const updateSummary = () => {
     const checked = checkedCompetitions();
-    fillPicker(checked);
+    const choices = [...checked, ...form.querySelectorAll('input[name="workshops"]:checked, input[name="ccareWorkshop"]:checked')];
+    fillPicker(choices);
     updateFeeSummary();
     updateFeeSummary('Declaration');
 
@@ -4143,11 +4149,11 @@ document.addEventListener('change', function(e) {
       });
     });
 
-    const key = `${checked.map(input => input.value).join('|')}#${themeSelect.value}`;
+    const key = `${choices.map(input => input.value).join('|')}#${themeSelect.value}`;
     if (key !== shownKey) {
       shownKey = key;
       const focusedId = document.activeElement?.dataset?.mirrorOf;
-      summary.querySelector('ul').replaceChildren(...checked.map(input => {
+      summary.querySelector('ul').replaceChildren(...choices.map(input => {
         const item = document.createElement('li');
         const name = document.createElement('b');
         name.textContent = input.value;
@@ -4227,13 +4233,22 @@ document.addEventListener('change', function(e) {
     updateSummary();
   };
 
+  const registerWorkshop = (field, value = '') => {
+    if (!form.querySelector('input[name="conferences"]:checked')) tick('conferences', 'ICAIH');
+    tick(field, value);
+    updateSummary();
+  };
+
   // Runs before the summary refresh, so its dropdown shows the new sub-topics.
   themeSelect.addEventListener('change', fillSubtopics);
   form.addEventListener('change', updateSummary);
   form.addEventListener('reset', () => setTimeout(() => { fillSubtopics(); updateSummary(); }));
   picker.addEventListener('change', event => {
     event.stopPropagation();
-    if (picker.value) register(picker.value);
+    if (!picker.value) return;
+    const field = picker.selectedOptions[0].dataset.field;
+    if (['workshops', 'ccareWorkshop'].includes(field)) registerWorkshop(field, picker.value);
+    else register(picker.value);
   });
 
   const params = new URLSearchParams(window.location.search);
@@ -4245,6 +4260,7 @@ document.addEventListener('change', function(e) {
     const theme = Array.from(themeSelect.options).find(option => option.value && option.value.slice(0, 2) === params.get('theme'));
     register(entry, theme?.value);
   }
+  if (params.get('workshop') === 'ccare') registerWorkshop('ccareWorkshop');
   const uploadType = params.get('upload');
   const uploadForm = document.getElementById('entryUploadForm');
   if (uploadForm && ['M01', 'M05'].includes(uploadType)) {

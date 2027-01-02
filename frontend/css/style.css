@@ -9745,3 +9745,10 @@ nav.navbar { background: #0d4745 !important; border-bottom: 3px solid #e0b04a !i
 
 /* Payment window: QR in the centre of its card */
 .payment-qr-card .payment-qr-image { display: block; margin-left: auto; margin-right: auto; }
+
+/* Workshops on the first page, and the CCARE fee note in the form */
+.pc-workshop-facts { margin: 0; padding: 0; list-style: none; color: #33415c; }
+.pc-workshop-facts li { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 8px 0; line-height: 1.6; }
+.pc-workshop-facts b { color: var(--pc-accent); }
+.ccare-note { margin: 0; font-weight: 600; line-height: 1.6; color: #0b5a5b; }
+.fee-row[hidden] { display: none !important; }

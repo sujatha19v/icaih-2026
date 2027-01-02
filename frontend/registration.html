@@ -31,7 +31,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0d4745" />
 
-  <link rel="stylesheet" href="/css/style.css?v=20270102-zpay" />
+  <link rel="stylesheet" href="/css/style.css?v=20270102-work" />
 </head>
 
 <body class="registration-page">
@@ -123,7 +123,7 @@
             <label class="registration-picker"><span id="competitionPickerLabel">Choose a competition</span>
               <select id="competitionPicker"></select>
             </label>
-            <small>Only attending the conference? Leave this blank. You can also change your choices in sections 4 and 5.</small>
+            <small>Only attending the conference? Leave this blank. You can also change your choices in sections 3, 4 and 5.</small>
           </div>
 
           <div class="registration-progress" id="registrationProgress" aria-label="Registration progress">
@@ -361,7 +361,7 @@
 
             <div class="ccare-workshop">
               <div class="registration-field" data-section="3. Conference Registration" data-label="CCARE ECG &amp; ABG Workshop" data-choice-group="ccareWorkshop">
-                <span class="choice-title">Critical care workshop (separate fee)</span>
+                <span class="choice-title">Critical care workshop (₹100 to ₹500)</span>
                 <div class="checkbox-grid one">
                   <label class="checkbox-line"><input type="checkbox" name="ccareWorkshop" value="CCARE ECG &amp; CCARE ABG Workshop – 29 January 2027"><span>CCARE ECG &amp; CCARE ABG Workshop – For Critical Care Medicine</span></label>
                 </div>
@@ -403,19 +403,7 @@
                     <label class="checkbox-line"><input type="radio" name="ccareCategory" value="Other than medical" data-fee="100"><span>Other than medical – ₹100</span></label>
                   </div>
                 </div>
-                <div class="ccare-pay">
-                  <img src="/assets/payments/zhagaram-upi-qr.png" width="220" height="220" alt="UPI QR code to pay ZHAGARAM, zhagaram@idbi">
-                  <div>
-                    <strong class="ccare-amount" id="ccareAmount" aria-live="polite">Choose your fee above</strong>
-                    <p>Scan and pay with any UPI app.<br>Name: <b>ZHAGARAM</b><br>UPI ID: <b>zhagaram@idbi</b></p>
-                    <p>This payment is only for this workshop. Conference and other fees are paid separately at the end of this form.</p>
-                  </div>
-                </div>
-                <div class="registration-field" data-section="3. Conference Registration" data-label="CCARE workshop – UTR number" data-required="true" data-validate="utr">
-                  <label for="ccareUtr"><span>UTR number of this payment <b class="required-star">*</b></span></label>
-                  <input id="ccareUtr" name="ccareUtr" type="text" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="12-digit UTR number">
-                  <small class="field-help">After paying, you can see the 12-digit UTR number in your UPI app.</small>
-                </div>
+                <p class="ccare-note">This fee is added to your total. You pay everything together at the end of the form, with one UTR number.</p>
               </div>
             </div>
 
@@ -433,12 +421,15 @@
                 <span>Workshops (<span id="workshopCount">0</span> × ₹750):</span>
                 <span id="workshopFee">₹0</span>
               </div>
+              <div class="fee-row" id="ccareFeeRow" hidden>
+                <span>CCARE ECG &amp; ABG workshop:</span>
+                <span id="ccareFee">₹0</span>
+              </div>
               <div class="fee-row fee-total">
                 <span>Total payable:</span>
                 <span id="totalFee">₹0</span>
               </div>
-              <small class="field-help">Each fee is separate: conference attendance, research paper (Individual ₹2000, Team ₹2500) and workshops (₹750 each). All competitions are free.</small>
-              <small class="field-help" id="ccareFeeNote" hidden></small>
+              <small class="field-help">All competitions are free. You pay the total once, at the end of this form, with one UTR number.</small>
             </div>
 
             <div class="registration-field" data-section="3. Conference Registration" data-label="Mode of attendance – Pre-conference competitions" data-choice-group="attendancePre">
@@ -809,6 +800,10 @@
                 <span>Workshops (<span id="workshopCountDeclaration">0</span> × ₹750):</span>
                 <span id="workshopFeeDeclaration">₹0</span>
               </div>
+              <div class="fee-row" id="ccareFeeRowDeclaration" hidden>
+                <span>CCARE ECG &amp; ABG workshop:</span>
+                <span id="ccareFeeDeclaration">₹0</span>
+              </div>
               <div class="fee-row fee-total">
                 <span>Total payable:</span>
                 <span id="totalFeeDeclaration">₹0</span>
@@ -1039,7 +1034,7 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20270102-zpay"></script>
+  <script src="/js/main.js?v=20270102-work"></script>
 </body>
 
 </html>
